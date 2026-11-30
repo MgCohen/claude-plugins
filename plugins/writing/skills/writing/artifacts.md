@@ -11,11 +11,34 @@ page contract of that guide: title, safe areas, dark mode, phone width and allow
 
 1. Copy `starter.html`. Keep its CSS and its script without changes.
 2. Choose the page type in the table below. Make the tabs of that type.
-3. Replace the sample content. Delete each component that the page does not use.
+3. For each part of the content, find its component in "Which component" below. Copy the sample
+   from the starter tab that the table names. Delete each component that the page does not use.
 4. Write all visible text in STE (`language.md`). Apply `documents.md` for length and structure.
 5. Examine the page with the check list at the end of this file.
 
-Decisions and values: `house-style-decisions.md`.
+Decisions and values: `house-style-decisions.md`. All components on one page: `gallery/gallery.html`.
+
+## Which component
+
+| Content | Component | Starter tab |
+|---|---|---|
+| The decision or the answer | Recommendation card | Summary |
+| 3 or 4 key figures | Stat tiles | Summary |
+| 2 to 12 values to compare | Bar rows | Summary |
+| A status, a risk or an example | Note banner | Details |
+| Items with the same attributes | Table, marks for states | Details |
+| Findings, decisions, proposals | Foldable list | Details |
+| Code from a file, an API shape | Code block | Details |
+| Steps of a plan, progress | Status tiles and roadmap | Plan |
+| Dated answers and decisions | Decision log table | Plan |
+| Folders, projects, types | Tree: each branch folds, a note bar under it | Structure |
+| A tree about states | Tree with state squares and a legend | Structure |
+| The calls of one code path | Call stack | Structure |
+| The fields of one item | Properties table | Structure |
+| A list of 20 items or more | Inventory: filter bar, share bar, group rows | Inventory |
+| Open questions | Question form | Questions |
+
+Do not make a new component for content that this table covers.
 
 ## Page types
 
