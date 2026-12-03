@@ -255,6 +255,19 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:va
             <div class="body"><p>Content of the item.</p></div></details>
         </div></div></details>
     </div>
+    <div class="fl" data-g="rulecase">
+      <details><summary><span class="id">M1</span><span class="tt"><b>Rule title, 6 words maximum</b><small>2 of 2 cases pass</small></span><i class="mk done">✓</i></summary>
+        <div class="body">
+          <div class="note ok"><b>Result.</b> One sentence: what the check found.</div>
+          <div class="fl">
+            <details><summary><span class="tt"><b>Case 1 · short name</b><small>Why the case is allowed</small></span><span class="chips"><span class="chip ok">allowed</span><i class="mk done">✓</i></span></summary>
+              <div class="body"><div class="cb"><div class="bar-top"><span>Notes.razor</span><span>Razor</span></div><div class="scroll"><pre data-lang="cs">&lt;NoteCard Note="note" /&gt;</pre></div></div></div></details>
+            <details><summary><span class="tt"><b>Case 2 · short name</b><small>Why the case is not allowed</small></span><span class="chips"><span class="chip bad">not allowed</span><i class="mk done">✓</i></span></summary>
+              <div class="body"><div class="cb"><div class="bar-top"><span>Notes.razor</span><span>Razor</span></div><div class="scroll"><pre data-lang="cs">&lt;div class="card"&gt;@note.Title&lt;/div&gt;</pre></div></div>
+                <div><div class="lbl">Finding</div><p>The message that the check gives, and its line.</p></div></div></details>
+          </div>
+        </div></details>
+    </div>
     <div class="cb" data-g="code"><div class="bar-top"><span>Block.cs</span><span>C#</span></div><div class="scroll"><pre data-lang="cs">// Only the lines that make the point
 public abstract record Block : Concept {
     public string Folder => "Kernel";

@@ -336,6 +336,36 @@
    "rule": "Foldable list"
   },
   {
+   "id": "rulecase",
+   "area": "lists",
+   "name": "Rule case",
+   "what": "A rule with its test cases. Each case is a child foldable with a code block.",
+   "g": "rulecase",
+   "parts": [
+    [
+     "Rule",
+     "Foldable: ID, title, count, one mark"
+    ],
+    [
+     "Result",
+     "Note banner at the top"
+    ],
+    [
+     "Case",
+     "Child foldable, chip allowed or not allowed"
+    ],
+    [
+     "Code",
+     "Code block in each case"
+    ],
+    [
+     "Finding",
+     ".lbl and the check message"
+    ]
+   ],
+   "rule": "Rule case"
+  },
+  {
    "id": "questions",
    "area": "lists",
    "name": "Question form",

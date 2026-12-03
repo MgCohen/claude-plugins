@@ -10,6 +10,17 @@
         ]
       }
     ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/context/session-compact.json\""
+          }
+        ]
+      }
+    ],
     "SubagentStart": [
       {
         "matcher": "*",
@@ -21,13 +32,24 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "PreToolUse": [
       {
-        "matcher": "Artifact",
+        "matcher": "^(Artifact|mcp__claude-artifacts__(publish_files|publish_version|edit_version))$",
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/context/post-artifact-review.json\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/artifact-check.sh\" pre"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Artifact|mcp__claude-artifacts__(publish_files|publish_version|edit_version))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/artifact-check.sh\" post"
           }
         ]
       },
@@ -48,6 +70,16 @@
             "type": "command",
             "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/context/post-write-review.json\"",
             "if": "Write(*.txt)"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/artifact-check.sh\" stop"
           }
         ]
       }

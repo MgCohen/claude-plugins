@@ -28,6 +28,7 @@ Decisions and values: `house-style-decisions.md`. All components on one page: `g
 | A status, a risk or an example | Note banner | Details |
 | Items with the same attributes | Table, marks for states | Details |
 | Findings, decisions, proposals | Foldable list | Details |
+| A rule or a check with test cases | Rule case | Details |
 | Code from a file, an API shape | Code block | Details |
 | Steps of a plan, progress | Status tiles and roadmap | Plan |
 | Dated answers and decisions | Decision log table | Plan |
@@ -69,6 +70,7 @@ Do not make a new component for content that this table covers.
 | Stat tiles | `.stats`, `.stat` | 3 or 4 key figures |
 | Bar rows | `.bars`, `.bar` | 2 to 12 values to compare |
 | Foldable list | `.fl` | 3 or more items of one type |
+| Rule case | `.fl` with child `.fl`, `.note`, `.cb` | A rule with its test cases |
 | Code block | `.cb` | Code from a file, or an API shape |
 | Code in a sentence | `code` | A name in normal text |
 | Inventory | `.inv`, `.fbar`, `.sbar` | 20 items or more, with filters |
@@ -145,6 +147,22 @@ One component for all lists of items: findings, decisions, proposals, questions 
 - **Question:** ID `Q1`, key fact "Default: …", mark `you ?` while open, mark `done ✓` when answered.
 - **Plan phase:** ID = phase number, key fact = decisions and issue, chip = PR number or "open".
   The open content gives the changes, then the tests to run.
+
+### Rule case
+
+A rule, a check or a test, with the cases that prove it. Use it for analyzer rules, lint rules,
+audits of a spike and test results.
+
+| Part | Rule |
+|---|---|
+| Rule | One foldable item: ID, rule title, key fact with the count ("2 of 3 cases pass"), one mark for the result |
+| Result | A note banner at the top of the open item: what the check found, in one sentence |
+| Case | One child foldable for each case. Title "Case N · short name", key fact = why. Chip `allowed` (ok) or `not allowed` (bad), then a mark: does the check give the expected result |
+| Code | Each case holds its code in a code block, never in a sentence or a box |
+| Finding | Under the code, a `.lbl` "Finding": the message of the check and its line |
+
+- Give each rule at least one allowed case and one not allowed case.
+- Do not make boxes, grids or columns for cases. Each case is a child foldable.
 
 ### Inventory
 
@@ -226,9 +244,24 @@ The diagram rules are not decided. Until then:
 - Content shrinks before it wraps. Text does not wrap in table cells or in closed foldable titles.
 - If content is too much for the screen, put it in a foldable list.
 
+## Checks
+
+Two checks run on each publish of an artifact.
+
+| Check | When | Result |
+|---|---|---|
+| Lint (`hooks/artifact_check.py`) | Before the publish | Blocks the publish with a list of failures |
+| Reviewer (`writing:artifact-reviewer`) | After the publish, in the background | Findings from `review-guide.md` |
+
+- If the lint blocks a publish, fix each failure at once, then publish again.
+- The lint blocks only when it ran and found failures. If it cannot run, it warns.
+- After 3 blocks of the same page, the lint warns. Then tell the user which rules still fail.
+- When the reviewer findings come, fix each one, or ask the user about it.
+- A page that is not a work page has `<meta name="writing" content="exempt">`. The checks skip it.
+
 ## Check list
 
-- The page starts from `starter.html`, and its CSS and script have no changes.
+- The page starts from `starter.html`, and its CSS and script have no changes. The lint checks this.
 - The page type matches the tabs and the first tab.
 - No font, color or size outside the house tokens.
 - Each table, foldable, chip and banner follows its rules above.
