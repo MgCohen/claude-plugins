@@ -11,13 +11,18 @@ Do the steps in this order. The rules are in `artifacts.md`, `documents.md` and 
 | Reviewed copy, and the diff adds or removes a tab or a section | Full review |
 | Reviewed copy, small diff | Only the changed components, and the components around them |
 
-To get the diff, compare the page with the reviewed copy (`git diff --no-index --word-diff`).
+To get the diff, run `python outline.py` on the page and on the reviewed copy, and compare the two
+outlines (`git diff --no-index`). Do not diff the HTML: long lines make it unreadable.
 
-## Step 2: render
+## Step 2: read and render
 
-1. Run `python render.py <page> <out folder>`. It writes screenshots at 1280 px and 390 px, in light and dark mode, and a list of the elements that make the page scroll sideways.
-2. Open each screenshot with `Read`. Look at the page as a reader.
-3. If the script cannot run, do a source review only, and write "Not rendered" in the verdict.
+1. Run `python outline.py <page>`. It prints each tab as a text outline, without the CSS, the script
+   and the code, and a summary with the words, the prose share and the code blocks of each tab.
+   Read the page through the outline. Read the HTML only for the parts that you must see in detail.
+2. Run `python render.py <page> <out folder>`. It writes screenshots at 1280 px and 390 px, in light and dark mode, and a list of the elements that make the page scroll sideways.
+3. Open each screenshot with `Read`. Look at the page as a reader.
+4. If `render.py` cannot run, do a source review only, and write "Not rendered" in the verdict.
+   Do not report the checks that need a render: phone, dark mode and how diagrams show.
 
 ## Step 3: examine the page
 
@@ -35,7 +40,8 @@ Examine each item. Give one finding for each problem.
 | Foldables | Title 6 words maximum. The main message and warnings are not inside a foldable |
 | Tables | Cells are fragments. A cell that needs a sentence is a foldable list |
 | Marks and chips | A legend for marks. 3 chips maximum on a row. Chips are not decoration |
-| Visuals first | Prose is 50% of the words maximum. Prose that a visual repeats is a problem |
+| Visuals first | Prose is 50% of the words of a tab maximum (the "Share" column of the outline). Prose that a visual repeats is a problem |
+| Length | A tab has 1,500 words maximum (the "Words" column of the outline). A foldable item has about 300 words |
 | Current state | No change words: "now", "new", "old", "no longer", "instead of", "we decided". No reference to the session |
 | Language | STE: one term for each idea, sentence lengths, no phrasal verbs |
 | Phone | At 390 px: no side scroll, no wrapped table cells, no cut text |
@@ -48,7 +54,7 @@ and give the "Good" example as the fix.
 ## Step 5: report
 
 Give the verdict first: "Pass", "Pass with findings" or "Fail". Then the findings, most severe first,
-15 maximum.
+15 maximum. If there are more, put the rest in a "More" list, one line each.
 
 | Field | Content |
 |---|---|
@@ -57,10 +63,9 @@ Give the verdict first: "Pass", "Pass with findings" or "Fail". Then the finding
 | Rule | File and section, for example `artifacts.md`, "Rule case" |
 | Fix | The change to make, in one sentence |
 
-At the end, copy the page to the reviewed-copy path that you got. The next review uses it for the diff.
-
 ## Do not
 
 - Do not edit the page. Report the findings only.
-- Do not report a problem that the lint catches: CSS, script, unknown classes, inline styles, tab count.
+- Do not report a problem only because the lint catches it: CSS, script, unknown classes, inline
+  styles, tab count. A problem of a review case is always a finding, also when the lint sees the same class.
 - Do not give a finding without a rule from the rule files or a review case.

@@ -25,7 +25,8 @@ If the prompt does not give the skill folder, find `review-guide.md` with `Glob`
 2. Read the rule files that the guide names: `artifacts.md`, `documents.md`, `language.md`.
 3. Read each file in `review-cases/`.
 4. Write the report in the format of the guide, step 5.
-5. Copy the page to the reviewed-copy path. Make the folder if it does not exist.
+5. Copy the page to the reviewed-copy path. Make the folder if it does not exist. The next review
+   uses this copy for the diff.
 
 ## Report
 

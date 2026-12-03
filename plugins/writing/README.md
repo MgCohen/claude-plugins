@@ -20,6 +20,7 @@ Each rule is in one file that Claude reads.
 | Review guide | `skills/writing/review-guide.md` | Reviewer agent | Review steps and checks |
 | Review cases | `skills/writing/review-cases/` | Reviewer agent | Bad and good examples from user corrections |
 | Render script | `skills/writing/render.py` | Reviewer agent | Screenshots, side-scroll check |
+| Outline script | `skills/writing/outline.py` | Reviewer agent | Text outline, words and prose share of each tab |
 | Reviewer agent | `agents/artifact-reviewer.md` | After each publish | Review of an artifact |
 | Commits and PRs | `skills/writing/commits-prs.md` | Commits, PRs | Change record |
 | Code comments | `skills/writing/code-comments.md` | Comments, docstrings | Comment rules |
