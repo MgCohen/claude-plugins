@@ -44,7 +44,7 @@ flowchart LR
 | SessionStart (`compact`) | Read `artifacts.md` and `starter.html` again before the next artifact change |
 | SubagentStart | The output style rules, from `hooks/subagent-start.sh` (subagents do not get the output style) |
 | PreToolUse (artifact publish) | The lint. It blocks a page that breaks the house style, with a fix order |
-| PostToolUse (artifact publish) | Start the reviewer agent in the background |
+| PostToolUse (artifact publish or `edit_version`) | Start the reviewer agent in the background |
 | PostToolUse (`Write` of `.md`, `.html`, `.txt`) | One-line check |
 | Stop | Blocks the end of a turn while a blocked page has no passed publish |
 

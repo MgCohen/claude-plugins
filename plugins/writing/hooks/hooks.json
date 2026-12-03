@@ -45,7 +45,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "^(Artifact|mcp__claude-artifacts__(publish_files|publish_version))$",
+        "matcher": "^(Artifact|mcp__claude-artifacts__(publish_files|publish_version|edit_version))$",
         "hooks": [
           {
             "type": "command",

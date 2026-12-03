@@ -214,6 +214,11 @@ def pre(data):
 
 def post(data):
     tool, inp = data.get('tool_name', ''), data.get('tool_input') or {}
+    if tool == EDIT and inp.get('slug'):
+        context('PostToolUse', 'House style review: read the page of artifact `' + inp['slug'] + '` with read_artifact, '
+                'save it to a file, then start the `writing:artifact-reviewer` agent in the background for that file, '
+                f'with the skill folder `{os.path.normpath(os.path.join(HERE, "..", "skills", "writing"))}`. '
+                'If a review of this page still runs, start no other. When the findings come, fix each one, or ask the user about it.')
     found = page_of(tool, inp) if tool in PUBLISH else None
     if not found:
         sys.exit(0)

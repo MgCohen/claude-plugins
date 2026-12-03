@@ -3,10 +3,12 @@
 Run: python render.py <page.html> <out folder>
 Writes desktop-light.png, desktop-dark.png, phone-light.png and phone-dark.png, then prints a JSON
 summary: the screenshot paths and, for each size, the elements that are wider than the screen.
-Needs Playwright with Chromium (pip install playwright; python -m playwright install chromium).
+Needs the Playwright package for Python (pip install playwright). It uses the Playwright Chromium,
+or else the newest Chromium in the Playwright browser folder, so a browser from another Playwright
+install (Node or .NET) works too.
 Exit code 2: Playwright is not installed.
 """
-import json, os, pathlib, sys
+import glob, json, os, pathlib, sys
 
 try:
     from playwright.sync_api import sync_playwright
@@ -22,12 +24,25 @@ WIDE = """() => { const w = document.documentElement.clientWidth, out = [];
   return { sideScroll: document.documentElement.scrollWidth > w, wide: out.slice(0, 10) }; }"""
 
 
+def launch(p):
+    try:
+        return p.chromium.launch()
+    except Exception:
+        root = os.environ.get('PLAYWRIGHT_BROWSERS_PATH') or os.path.join(
+            os.environ.get('LOCALAPPDATA') or os.path.expanduser('~/.cache'), 'ms-playwright')
+        found = sorted(glob.glob(os.path.join(root, 'chromium-*', '*', 'chrome.exe'))
+                       + glob.glob(os.path.join(root, 'chromium-*', '*', 'chrome')))
+        if not found:
+            raise
+        return p.chromium.launch(executable_path=found[-1])
+
+
 def main(page, folder):
     os.makedirs(folder, exist_ok=True)
     url = pathlib.Path(page).resolve().as_uri()
     result = {'shots': [], 'checks': {}}
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = launch(p)
         for name, (w, h) in SIZES.items():
             for scheme in ('light', 'dark'):
                 ctx = browser.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme)
