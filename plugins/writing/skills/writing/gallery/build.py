@@ -119,6 +119,7 @@ first = spec.get('built', [spec['areas'][0][0]])[0]
 areas = sorted(spec['areas'], key=lambda x: x[0] != first)
 page = f'''<title>{esc(spec['title'])}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="writing" content="exempt">
 {fonts}
 <style>
 /* Built by gallery/build.py from starter.html, artifacts.md and gallery.json. Do not edit by hand. */

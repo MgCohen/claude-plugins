@@ -131,7 +131,7 @@ An item can set `health` (fine, run, wait, block, plan, off, ext) or `stage` (me
 
 ## Make a new copy
 
-1. Write a shell file `index.html` with three lines: `<title>NAME Stream Map</title>`, `<div id="app"></div>` and `<script src="tracker.js"></script>`.
+1. Write a shell file `index.html` with four lines: `<title>NAME Stream Map</title>`, `<meta name="writing" content="exempt">`, `<div id="app"></div>` and `<script src="tracker.js"></script>`. The meta line stops the house style lint of the `writing` plugin, because `tracker.js` draws the page.
 2. Publish it with the `Artifact` tool:
    - `files: { "tracker.js": { "artifact": "<template URL>", "path": "tracker.js" } }`
    - `capabilities: { "db": { "rules": [{ "path": "", "read": "view", "write": "admin" }] } }`
@@ -144,5 +144,5 @@ An item can set `health` (fine, run, wait, block, plan, off, ext) or `stage` (me
 1. Read `tracker.js` from the template: `Artifact` action `read`, `path: "tracker.js"`.
 2. Edit the saved file. Check it with sample data on a phone width and a desktop width before you publish.
 3. Publish the template with `files: { "tracker.js": "<local path>" }`.
-4. For each copy: read its `tracker.js` (a publish needs it), then publish its shell again with `files: { "tracker.js": { "artifact": "<template URL>", "path": "tracker.js" } }`.
+4. For each copy: read its `tracker.js` (a publish needs it), then publish its shell again (with the meta line of step 1) with `files: { "tracker.js": { "artifact": "<template URL>", "path": "tracker.js" } }`.
 5. Tell each owner session what changed.

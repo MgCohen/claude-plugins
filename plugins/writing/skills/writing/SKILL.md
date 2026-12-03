@@ -14,6 +14,7 @@ Each kind of text has its own content rules. All kinds use the same language rul
 | A chat reply | Nothing more. The output style has the rules. |
 | A document, README, report or slides | `language.md`, then `documents.md` |
 | An HTML artifact | `language.md`, `documents.md`, then `artifacts.md`. Start from `starter.html` |
+| A review of an HTML artifact | `review-guide.md`, or start the `writing:artifact-reviewer` agent |
 | A commit message or a PR description | `language.md`, then `commits-prs.md` |
 | Code comments or docstrings | `language.md`, then `code-comments.md` |
 | A prompt for a subagent or another session | `language.md` |

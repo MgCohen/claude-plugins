@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "The context was compacted, so the text of the writing skill is gone. Before the next artifact change, read `artifacts.md` and `starter.html` of the `writing` skill again, and use only the components in its \"Which component\" table."
+  }
+}

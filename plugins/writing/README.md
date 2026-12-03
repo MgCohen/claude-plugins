@@ -17,10 +17,15 @@ Each rule is in one file that Claude reads.
 | Artifacts | `skills/writing/artifacts.md` | HTML artifacts | House style, page types, components |
 | Starter page | `skills/writing/starter.html` | HTML artifacts | House CSS, components, script |
 | House style decisions | `skills/writing/house-style-decisions.md` | When necessary | Approved values |
+| Review guide | `skills/writing/review-guide.md` | Reviewer agent | Review steps and checks |
+| Review cases | `skills/writing/review-cases/` | Reviewer agent | Bad and good examples from user corrections |
+| Render script | `skills/writing/render.py` | Reviewer agent | Screenshots, side-scroll check |
+| Reviewer agent | `agents/artifact-reviewer.md` | After each publish | Review of an artifact |
 | Commits and PRs | `skills/writing/commits-prs.md` | Commits, PRs | Change record |
 | Code comments | `skills/writing/code-comments.md` | Comments, docstrings | Comment rules |
 | Word list | `skills/writing/words.md` | When necessary | Word substitutions |
-| Hooks | `hooks/hooks.json` | See the hook table | Short pointers |
+| Hooks | `hooks/hooks.json` | See the hook table | Pointers, the lint, the stop guard |
+| Artifact checks | `hooks/artifact_check.py` | Each publish of an artifact | Lint, review pointer, stop guard |
 
 ```mermaid
 flowchart LR
@@ -35,11 +40,29 @@ flowchart LR
 | Hook | Text |
 |---|---|
 | UserPromptSubmit | One-line reminder |
+| SessionStart (`compact`) | Read `artifacts.md` and `starter.html` again before the next artifact change |
 | SubagentStart | The output style rules, from `hooks/subagent-start.sh` (subagents do not get the output style) |
+| PreToolUse (artifact publish) | The lint. It blocks a page that breaks the house style, with a fix order |
+| PostToolUse (artifact publish) | Start the reviewer agent in the background |
 | PostToolUse (`Write` of `.md`, `.html`, `.txt`) | One-line check |
-| PostToolUse (`Artifact`) | One-line check |
+| Stop | Blocks the end of a turn while a blocked page has no passed publish |
 
-The hooks use `cat` on prepared JSON files, and `sh` with `awk` for the subagent rules. They work
+### Artifact checks
+
+| Case | Result |
+|---|---|
+| The lint ran and found failures | Block, with the failures and the fix order |
+| The lint cannot run (no Python, no file, an error) | Warning, the publish goes through |
+| `edit_version` | Warning, because the tool sends only the changed text |
+| The same page blocked 3 times | Warning, and the session tells the user which rules still fail |
+| `<meta name="writing" content="exempt">` on the page | No check |
+
+The lint rules: the CSS and the script of `starter.html` without changes, only classes of the
+starter CSS, no color, font or size in `style=`, `pre` only in a code block, no bare list, 2 to 6
+tabs with names of 2 words maximum. The state is one JSON file for each session in the temp folder.
+
+The hooks use `cat` on prepared JSON files, `sh` with `awk` for the subagent rules, and Python 3.8
+or later for the artifact checks. They work
 on macOS, Linux and Windows (Git Bash).
 
 ## Change the rules
@@ -51,6 +74,9 @@ on macOS, Linux and Windows (Git Bash).
 | Rules for one kind of text | The file of that kind in `skills/writing/` |
 | Words | `skills/writing/words.md` |
 | Other hook text | `hooks/context/*.json` |
+| Lint rules | `lint()` in `hooks/artifact_check.py` |
+| Review checks | `skills/writing/review-guide.md` |
+| A user correction of a page style | A new file in `skills/writing/review-cases/` |
 
 To add a kind of text, add a file in `skills/writing/` and a row in the table of `SKILL.md`.
 
