@@ -60,7 +60,8 @@ flowchart LR
 
 The lint rules: the CSS and the script of `starter.html` without changes, only classes of the
 starter CSS, no color, font or size in `style=`, `pre` only in a code block, no bare list, 2 to 6
-tabs with names of 2 words maximum. The state is one JSON file for each session in the temp folder.
+tabs with names of 2 words maximum. The state is one JSON file for each session in the plugin data folder (`CLAUDE_PLUGIN_DATA`),
+or else in the temp folder.
 
 The hooks use `cat` on prepared JSON files, `sh` with `awk` for the subagent rules, and Python 3.8
 or later for the artifact checks. They work

@@ -8,7 +8,8 @@ Modes (first argument):
   stop  Stop. Blocks the end of the turn while a denied page has no passed publish.
 
 The script never blocks because of its own error: each error becomes a warning.
-State: one JSON file for each session in the temp folder.
+State: one JSON file for each session in the plugin data folder (CLAUDE_PLUGIN_DATA), or else
+in the temp folder.
 """
 import hashlib, html.parser, json, os, re, sys, tempfile
 
@@ -19,6 +20,7 @@ MAX_STOP = 2        # stop blocks for one page before the turn can end
 EXEMPT = re.compile(r'<meta\s+name=["\']writing["\']\s+content=["\']exempt["\']', re.I)
 PUBLISH = ('Artifact', 'mcp__claude-artifacts__publish_files', 'mcp__claude-artifacts__publish_version')
 EDIT = 'mcp__claude-artifacts__edit_version'
+DATA = os.path.join(os.environ.get('CLAUDE_PLUGIN_DATA') or tempfile.gettempdir(), 'claude-writing-check')
 EXTRA_CLASSES = {'mermaid', 'tree'}  # classes that a library reads, not the starter CSS
 
 
@@ -35,7 +37,7 @@ def context(event, text):
 
 def state_path(data):
     sid = re.sub(r'[^\w-]', '', str(data.get('session_id') or 'none'))
-    folder = os.path.join(tempfile.gettempdir(), 'claude-writing-check')
+    folder = DATA
     os.makedirs(folder, exist_ok=True)
     return os.path.join(folder, sid + '.json')
 
@@ -225,7 +227,7 @@ def post(data):
     key, page, path = found
     if EXEMPT.search(page):
         sys.exit(0)
-    review = os.path.join(tempfile.gettempdir(), 'claude-writing-check', 'reviewed',
+    review = os.path.join(DATA, 'reviewed',
                           hashlib.sha1(key.encode()).hexdigest()[:16] + '.html')
     prev = f' The last reviewed copy is `{review}`: review the diff.' if os.path.exists(review) else ' No earlier review: review the full page.'
     src = f'the page file `{path}`' if path else 'the page (read it with read_artifact)'
