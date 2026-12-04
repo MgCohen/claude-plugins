@@ -12,7 +12,7 @@ A stream tracker is an Artifact page with its own database. The page code comes 
 | Page | URL | Owner session (writes the data) |
 |---|---|---|
 | Template (sample data) | https://claude.ai/artifact/SZPxucxEj6rHCbjrLVmLQD | The session that changes the template |
-| Umpire (vsa-template) | https://claude.ai/artifact/6W18kfHNc1MTa5FA1Vi5AA | Run Orchestrator (local_21ecf451) |
+| Umpire (vsa-template) | https://claude.ai/artifact/6W18kfHNc1MTa5FA1Vi5AA | vsa-template cleanup (local_21b08b8d) |
 | Session orchestrator (playground) | https://claude.ai/artifact/CemHkpNcXTfe6d6kHhLrBV | Orchestrator: root (local_ab9acae5) |
 | vsa-unity test suite | https://claude.ai/artifact/5W7EdkKmdTBedXtnTG5f3T | Unity testing automation (local_3cd7ba6c) |
 | vsa-unity | https://claude.ai/artifact/XgxVDhQihS7TQHV8Fe4xTH | VSA project preview review (local_b2d473a6) |
