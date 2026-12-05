@@ -89,7 +89,7 @@ An item can set `health` (fine, run, wait, block, plan, off, ext) or `stage` (me
 ## Timeline model
 
 - **Points:** an item of kind `release` is a square on lane 0 (main). An item of kind `integration` is a diamond on lane 1 (the integration line). Integration points with no `into` chain on lane 1. An integration point with `into` = a later release merges there. With `into` = another integration point, it is a nested point on its own lane.
-- **Items:** `in` is the point where the line merges. The timeline shows only items with `in`. `from` is the point where the line starts, when it is not the point before. `after` is one parent item or a list of parents. `merge: false` ends a side line that does not merge.
+- **Items:** `in` is the point where the line merges. An item with no `in` and a `phase` shows under the last point of its step. If its step has no point, the item shows after the last point, on an open line. An item with no `in` and no `phase` shows only in the inventory. `from` is the point where the line starts, when it is not the point before. `after` is one parent item or a list of parents. `merge: false` ends a side line that does not merge.
 - **Lanes:** the page computes them. A line that an item of the same point continues does not merge on its own.
 - **Headings:** a step heading shows when the step (`phase`) changes. `section` on an item shows a free heading in its place. `timelineHeadings: "sections"` in settings shows only the free headings.
 - **Position:** `hereAfter` (a point id) and `hereLabel` place the "You are here" line.
