@@ -67,6 +67,9 @@ Write prose only for the parts that a visual cannot show.
 ## Structure
 
 - Start with a summary of 3 sentences maximum. Give the result or the decision first.
+- Then give the context: the problem, the current situation, the purpose and the expected output.
+  In an artifact, this is the context block of `artifacts.md`.
+- Write each name in full at its first use. Give an ID only after the name: "the typed tags build (D6)".
 - Use 3 heading levels maximum.
 - Give blocks of the same type the same structure (for example: Purpose, Path, Contains, Uses).
 - All visible text follows STE: titles, buttons, tooltips, SVG labels and `aria-label` text.
@@ -103,7 +106,8 @@ Use a foldable for each item of a repeated segment: three or more items with the
 for example layers, findings or endpoints.
 
 - Title: the item name and one key fact: "Domain · VSA.Domain, Notes.Domain".
-- Put a summary of all items (a table or a graph) before the foldables.
+- Do not repeat the items in a table before the foldables. The closed titles are the summary. A
+  graph before the foldables is correct when it shows relations, for example order or dependencies.
 - Keep the foldables closed. Do not put the main message or a warning in a foldable.
 
 | Format | Foldable |
@@ -116,4 +120,5 @@ for example layers, findings or endpoints.
 
 - Read each sentence. If it only makes sense to a reader of an earlier version, delete or rewrite it.
 - No change words in the body. No references to the session.
-- Prose that a visual can replace. The limits table. Repeats.
+- Prose that a visual can replace. The limits table. Repeats: each list in one form, each decision in one place.
+- The context: problem, situation, purpose and expected output, with no unexplained IDs.

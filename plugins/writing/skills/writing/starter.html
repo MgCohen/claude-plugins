@@ -211,10 +211,27 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:va
   </nav>
 
   <section class="tab" data-p="summary">
+    <div class="card" data-g="context">
+      <h2>Why this page</h2>
+      <div><div class="lbl">Problem</div><p>1 to 3 sentences: what is wrong or what is missing. Names in full, no bare IDs.</p></div>
+      <div><div class="lbl">Current situation</div><p>1 to 3 sentences: the state today, with figures.</p></div>
+      <div><div class="lbl">Purpose</div><p>One sentence: what this page does.</p></div>
+      <div><div class="lbl">Expected output</div>
+        <ul>
+          <li>What the reader gets, for example a plan.</li>
+          <li>What the reader must give, for example answers to 3 questions.</li>
+        </ul></div>
+    </div>
+    <div class="card" data-g="waits">
+      <h2>Waits for you</h2>
+      <ul>
+        <li><b>Q1, the question in a few words:</b> default, the answer if you do not reply.</li>
+      </ul>
+    </div>
     <div class="card rec" data-g="rec">
       <h2>Recommendation</h2>
       <ul>
-        <li><b>K1:</b> one line for each decision.</li>
+        <li><b>Decision name (K1):</b> the choice. Details: its question or plan step.</li>
         <li><b>Not recommended:</b> the rejected option, last.</li>
       </ul>
     </div>

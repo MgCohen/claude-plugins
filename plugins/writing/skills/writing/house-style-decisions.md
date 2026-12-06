@@ -25,7 +25,10 @@ starter page come from this file.
 | P3 | Tab numbers | No numbers |
 | P4 | Page status | No status mark |
 | P5 | Note banner | Left edge in a status color, bold first words |
-| P6 | Recommendation card | Green left edge, one line for each decision, rejected option last |
+| P6 | Recommendation card | Green left edge, one line for each decision, rejected option last. Each line refers to the home of the decision |
+| P7 | Context block | First on the first tab: problem, current situation, purpose, expected output. The one place where prose is the default |
+| P8 | Waits card | After the context block when the page waits for the reader. One line for each decision, with its default |
+| P9 | Note banner use | Status, risk or warning only. One in a section maximum, never two in a row |
 
 ## Data
 
@@ -65,9 +68,20 @@ Question lists (R2) and phase lists (R3) use the foldable.
 | A1 | Nested items | Child items as boxes on a grey area inside the parent |
 | A2 | Nesting depth | 3 levels maximum |
 | A3 | Groups in a long list | One parent item for each group, with the item count as key fact |
-| A4 | Sections in an item | A label above each part. Items of one list use the same labels |
+| A4 | Sections in an item | A label above each part. Items of one list use the same labels, in the same order. A label with no new content is left out |
 | A5 | Rich content | Text, table, code and note at full width. About 300 words in one item |
 | A6 | Chips on one row | Up to 3 chips at the right, for a state or a reference (K4, P7) |
+
+## Page structure
+
+| ID | Decision | Value |
+|---|---|---|
+| S1 | One form for each list | A table or a foldable list, never both for the same items |
+| S2 | One home for each decision | The question item or the plan step. Other parts refer to it by name |
+| S3 | IDs | Name first, ID second, at the first use on each tab. No bare ID in the lead, the context block or the cards |
+| S4 | Section framing | One sentence at the start of each section. Blocks of one topic in a card with an `h2` |
+| S5 | Change of page type | Make the first tab and the tab order of the new type |
+| S6 | Table cell length | 8 words maximum. The lint fails a longer cell |
 
 ## Inventory
 

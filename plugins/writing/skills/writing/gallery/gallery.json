@@ -106,6 +106,46 @@
    "rule": "Page header"
   },
   {
+   "id": "context",
+   "area": "frame",
+   "name": "Context block",
+   "what": "Why the page exists, first on the first tab.",
+   "g": "context",
+   "parts": [
+    [
+     "Heading",
+     "Why this page"
+    ],
+    [
+     "Labels",
+     "Problem, Current situation, Purpose, Expected output"
+    ],
+    [
+     "Expected output",
+     "A short list"
+    ]
+   ],
+   "rule": "Context block"
+  },
+  {
+   "id": "waits",
+   "area": "frame",
+   "name": "Waits card",
+   "what": "The decisions that wait for the reader, on the first tab.",
+   "g": "waits",
+   "parts": [
+    [
+     "Heading",
+     "Waits for you"
+    ],
+    [
+     "Lines",
+     "One for each decision, with its default"
+    ]
+   ],
+   "rule": "Waits card"
+  },
+  {
    "id": "tabs",
    "area": "frame",
    "name": "Tabs",
