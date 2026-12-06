@@ -104,11 +104,11 @@ An item can set `health` (fine, run, wait, block, plan, off, ext) or `stage` (me
 | `repo` | The GitHub repository URL; numbers link to it |
 | `repos` | Other repositories by short name, for example `{ tpl: "https://github.com/owner/repo" }`; a link `"tpl#230"` uses it |
 | `updated` | Date of the last data change |
-| `here` | Optional note for writers; the page does not show it |
+| `here` | The current situation in 1 to 3 sentences, with names in full, not codes. The Context tab shows it first, above the "Waits for you" list. Keep it current after each update |
 | `hereAfter`, `hereLabel` | Timeline position (see above) |
 | `since` | Optional: hide the points before this point id |
 | `streams` | `{ id, name, desc, session, external, prs, issues, artifacts }` in display order; `external: true` marks a stream that another team owns |
-| `phases` | Roadmap steps in order: `{ id, name, content, current, waits, state, prs, issues, artifacts }`. The step number is the place in the list: 1 to N, with no restart and no labels. Do not add milestone headings or groups |
+| `phases` | Roadmap steps in order: `{ id, name, content, current, waits, state, prs, issues, artifacts }`. The step number is the place in the list: 1 to N, with no restart and no labels. Do not add milestone headings or groups. The roadmap shows `content` under the step name. The Context tab lists each `waits` under "Waits for you"; clear it when the person answers |
 | `states` | Optional: state code → `[health, stage]`, merged over the defaults |
 | `timelineHeadings` | Optional: `"sections"` |
 | `owner` | Footer line: who keeps the data |
