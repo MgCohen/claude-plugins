@@ -5,9 +5,11 @@ import { enable, isEnabled, log, readSession, readSessionVersioned, sessionDir, 
 import { emitRow } from './events.ts'
 import { beat, findProcess, mayTakeLease, releaseLease, turnOpen, writeLease } from './lease.ts'
 import { deliver, tick, watchLoop } from './deliver.ts'
+import { reportRefusal } from './refusal.ts'
 import { NUDGE, post } from './stream.ts'
 import {
   ANSWER_TOOL,
+  ANSWER_OWN_TOOL,
   ASK_TOOL,
   PLAN_TOOL,
   QUESTIONS_TOOL,
@@ -16,6 +18,7 @@ import {
   SPAWN_TOOL,
   UPDATE_TOOL,
   answerChild,
+  answerOwn,
   answerFromChat,
   askUser,
   listQuestions,
@@ -46,6 +49,8 @@ async function postMetaUpdate($: any, session: string, field: string, value: unk
 }
 
 const MIRROR_DOORS = ['prompt', 'response', 'tool-result']
+// The activation events that come inside an open turn of the session (see activate).
+const INSIDE_TURN = ['orch enable', 'turn.start']
 const ASK_IN_TEXT =
   'The user does not use this tool, because it allows only a click on fixed options. Write each question in your reply text: the question, the context, the options and your recommendation. Then end your turn. The user answers in free text.'
 const MERGE_IN_ORCH =
@@ -74,9 +79,11 @@ async function versionOk($: any): Promise<boolean> {
 }
 
 // H5: with ORCH_URL the session is a cloud worker. The orch command calls the store API of the supervisor, and the
-// hooks write nothing, because a store folder in the VM is not the store (C0-2).
+// hooks write nothing, because a store folder in the VM is not the store (C0-2). N1: a notion: store root is the same
+// case. The hooks have no Notion backend, so the session uses the orch command.
 export async function storeApiMode($: any): Promise<boolean> {
-  return Boolean(await $.env.get('ORCH_URL'))
+  if (await $.env.get('ORCH_URL')) return true
+  return /^notion:/i.test((await $.env.get('ORCH_STORE')) ?? '')
 }
 
 // True when the plugin may activate in this process: no store API mode, and a store of this contract version.
@@ -94,7 +101,9 @@ async function activate($: any, dir: string, reason: unknown): Promise<void> {
   S.holder = (await $.env.get('ORCH_HOLDER')) ?? 'live'
   S.wanted = true
   const status = await readSession($, 'status.json', dir)
-  S.idle = status?.state !== 'running'
+  // O1-2: an activation from a tool result (orch join, orch enable) is inside a turn whose turn.start came before the
+  // plugin was active. That turn is open: the brief waits for its turn.complete, so no prompt arrives in a running turn.
+  S.idle = INSIDE_TURN.includes((reason as any)?.event) ? false : status?.state !== 'running'
   await writeHeartbeat($, dir)
   await findProcess($)
   const open = await turnOpen($)
@@ -204,7 +213,7 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'orch-enable' }, async ($, e: any) => {
-    if (await storeApiMode($)) return { text: 'This session uses the store API of the supervisor (ORCH_URL). The plugin stays off. Use the orch command.' }
+    if (await storeApiMode($)) return { text: 'This session uses a remote store (ORCH_URL, or a notion: ORCH_STORE). The plugin stays off. Use the orch command.' }
     const dir = await sessionDir($)
     const title = String(e.args ?? '').trim()
     await writeEntry($, dir, title)
@@ -237,6 +246,7 @@ export const register: Register = on => {
   on('session.append', async ($, e, next) => {
     if (!S.dir && e.agentId === undefined && e.door === 'tool-result') await activateIfEnabled($, 'orch enable')
     if (S.dir && e.agentId === undefined && MIRROR_DOORS.includes(e.door)) await mirror($, e)
+    if (S.dir && e.agentId === undefined && e.door === 'tool-result') reportRefusal($, e.message).catch((error: unknown) => log($, `refusal post failed: ${String(error)}`))
     if (S.dir && e.agentId === undefined && e.door === 'prompt') answerFromChat($, e).catch((error: unknown) => log($, `chat answer failed: ${String(error)}`))
     return next(e)
   })
@@ -273,6 +283,8 @@ export const register: Register = on => {
   on('tool.call', { tool: SPAWN_TOOL }, async ($, e: any) => spawnChild($, e)).catch((_$: any, _e: any) => ({ result: 'orch: spawn_child failed. Do the work yourself or report blocked.' }))
 
   on('tool.call', { tool: ANSWER_TOOL }, async ($, e: any) => answerChild($, e)).catch((_$: any, _e: any) => ({ result: 'orch: answer failed. Tell the user to answer with orch answer.' }))
+
+  on('tool.call', { tool: ANSWER_OWN_TOOL }, async ($, e: any) => answerOwn($, e)).catch((_$: any, _e: any) => ({ result: 'orch: answer_own failed. Tell the user to answer in the parent session.' }))
 
   on('tool.call', { tool: SEND_TOOL }, async ($, e: any) => send($, e)).catch((_$: any, _e: any) => ({ result: 'orch: send failed. Tell the user.' }))
 
