@@ -84,6 +84,7 @@ def read(path):
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 STYLE_BAD = re.compile(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|\bfont|(?<![-\w])color\s*:|\d+(\.\d+)?(px|em|rem)\b')
 LIST_OK = {'card', 'note', 'body', 'rec', 'box', 'tnote'}
+CELL_WORDS = 8  # documents.md, "Limits": a table cell is a fragment of 8 words maximum
 
 
 class Walker(html.parser.HTMLParser):
@@ -91,6 +92,7 @@ class Walker(html.parser.HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack, self.fail, self.classes, self.tabs, self.tab_names = [], [], set(), 0, []
         self.in_tabbtn = False
+        self.cell = None  # [line, text] of the open table cell
 
     def line(self):
         return self.getpos()[0]
@@ -111,18 +113,28 @@ class Walker(html.parser.HTMLParser):
             self.tabs += 1
             self.in_tabbtn = True
             self.tab_names.append('')
+        if tag == 'td':
+            self.cell = [self.line(), '']
         if tag not in VOID:
             self.stack.append((tag, cls))
 
     def handle_endtag(self, tag):
         if tag == 'button':
             self.in_tabbtn = False
+        if tag == 'td' and self.cell:
+            words = len(self.cell[1].split())
+            if words > CELL_WORDS:
+                text = ' '.join(self.cell[1].split()[:6])
+                self.fail.append((self.cell[0], f'A table cell with {words} words: "{text} …". A cell has {CELL_WORDS} words maximum. Use a foldable list (artifacts.md, "Table").'))
+            self.cell = None
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
                 break
 
     def handle_data(self, d):
+        if self.cell is not None:
+            self.cell[1] += d
         if self.in_tabbtn:
             self.tab_names[-1] += d
 

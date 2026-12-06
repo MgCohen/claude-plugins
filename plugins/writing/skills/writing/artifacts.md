@@ -22,10 +22,12 @@ Decisions and values: `house-style-decisions.md`. All components on one page: `g
 
 | Content | Component | Starter tab |
 |---|---|---|
+| The problem, the current situation, the purpose and the expected output | Context block | Summary |
+| The decisions that wait for the reader | Waits card | Summary |
 | The decision or the answer | Recommendation card | Summary |
 | 3 or 4 key figures | Stat tiles | Summary |
 | 2 to 12 values to compare | Bar rows | Summary |
-| A status, a risk or an example | Note banner | Details |
+| A status, a risk or a warning | Note banner | Details |
 | Items with the same attributes | Table, marks for states | Details |
 | Findings, decisions, proposals | Foldable list | Details |
 | A rule or a check with test cases | Rule case | Details |
@@ -43,26 +45,36 @@ Do not make a new component for content that this table covers.
 
 ## Page types
 
-| Type | First tab | Other tabs |
+Each type starts its first tab with the context block.
+
+| Type | First tab, after the context block | Other tabs |
 |---|---|---|
-| Decision | Recommendation card, questions | One tab for each option, Questions |
-| Audit or research | Summary note, stat tiles, main visual | Findings, Options, Prior art |
-| Plan | Scope, phase list | Details, Questions |
+| Decision | Waits card, recommendation card | One tab for each option, Questions |
+| Audit or research | Stat tiles, main visual | Findings, Options, Prior art |
+| Plan | Status tiles, roadmap | Details, Questions |
 | Architecture or reference | Main diagram, parts table | One tab for each part |
 
 - Use tabs when the page has more than about 1,500 words. 2 to 6 tabs.
 - Tab names: 2 words maximum, no numbers.
-- Put open questions on the last tab, as a question list.
+- Put open questions on the last tab, as a question list. Put a question that other answers
+  depend on first.
+- If the page waits for the reader, the first tab has a waits card after the context block, also
+  when the full questions are on the last tab.
+- When a page changes type, for example from Decision to Plan, make the first tab and the tab
+  order of the new type. Each count in the lead and the cards must agree with the tiles and the
+  questions.
 
 ## Components
 
 | Component | Class | Use for |
 |---|---|---|
 | Page header | `header`, `.eyebrow`, `.lead` | Each page |
+| Context block | `.card` with four `.lbl` parts | The top of the first tab |
+| Waits card | `.card` with a list | The decisions that wait for the reader |
 | Tabs | `nav.tabs`, `section.tab` | Long pages |
 | Card | `.card` | A group with a heading |
-| Recommendation card | `.card.rec` | The decision, at the top of the first tab |
-| Note banner | `.note`, `.ok`, `.warn`, `.bad` | A status, an example, a risk |
+| Recommendation card | `.card.rec` | The decisions, on the first tab |
+| Note banner | `.note`, `.ok`, `.warn`, `.bad` | A status, a risk, a warning |
 | Table | `.tw` | Items with the same attributes |
 | Mark | `.mk` with a health class and a stage symbol | The state of an item |
 | Chip | `.chip`, `.ok`, `.warn`, `.bad`, `.info` | A reference or a category in one word |
@@ -86,11 +98,63 @@ Do not make a new component for content that this table covers.
   with the reason.
 - The lead gives the result or the decision in 1 to 3 sentences.
 
+### Context block
+
+The one place on the page where prose is the default. It tells a reader who never saw the session
+why the page exists.
+
+| Part | Content |
+|---|---|
+| Card | `.card` with the heading "Why this page", first on the first tab |
+| Problem | 1 to 3 sentences: what is wrong or what is missing |
+| Current situation | 1 to 3 sentences: the state today, with figures |
+| Purpose | 1 sentence: what the page does |
+| Expected output | A short list: what the reader gets or must give, for example "A plan", "Your answers to 5 questions" |
+
+- Each part has a `.lbl` label above it, in this order.
+- Write each name in full. No ID or code that the reader must look up (see "IDs and codes").
+- The recommendation card, the tiles and the main visual come after the context block.
+
+### Waits card
+
+- A `.card` with the heading "Waits for you", after the context block on the first tab.
+- One line for each decision that waits for the reader: the ID, the question in a few words and the
+  default.
+- Use it when the page waits for the reader. The full questions stay on the last tab.
+
+### Sections and framing
+
+- Start each section with one sentence that says what the reader sees and what matters in it.
+- Group the blocks of one topic in a card with an `h2` that states the point. Use `.lbl` only
+  inside a card or a foldable.
+- One topic in each card, table and section. Each table column holds one kind of value, and its
+  header names that kind.
+- Put the sources in one `.src` line at the end of the section that uses them, not in a table with
+  content.
+- Put instructions for the session that writes the page in one closed foldable at the end of the
+  page, not between the reader content.
+
+### IDs and codes
+
+- At the first use on each tab, write the name first and the ID second: "the typed tags build (D6)".
+- No bare ID in the lead, the context block, the waits card or a recommendation card line.
+- If the page needs a glossary, show it open on the first tab, not in a closed foldable.
+
+### One home for each fact
+
+- Each decision has one home: its question item, or its plan step when there is no question.
+- Other parts refer to the home by name. They do not repeat the list or the reasons.
+- A decision log records only changes to decisions. It does not repeat the answers.
+
 ### Note banner and recommendation card
 
+- Use a note banner only for a status, a risk or a warning. A definition or an explanation is a
+  paragraph. An example goes in a code block or a card.
+- One note banner in a section maximum. Never two note banners in a row.
 - Start a note banner with bold words that give the point: "**Risk.** …".
 - Edge color: blue for information, green for done, amber for a draft or a risk, red for a failure.
-- A recommendation card has one line for each decision, with the decision key in bold. The rejected
+- A recommendation card has one line for each decision, with the decision name in bold. Each line
+  gives the choice and refers to the home of the decision. No reasons in the card. The rejected
   option comes last, as "**Not recommended:** …".
 
 ### Table
@@ -99,7 +163,9 @@ Do not make a new component for content that this table covers.
 - Cell text never wraps. Write short cells.
 - On a narrow screen, the script shrinks the table to fit. If the table must shrink below 70%, the
   script shows one card for each row.
-- If a cell needs a sentence, the content is too much for a table. Use a foldable list.
+- If a cell needs a sentence, the content is too much for a table. Use a foldable list. The lint
+  fails a cell with more than 8 words.
+- A column that holds one value in most rows becomes a group row or a key fact.
 
 ### Mark
 
@@ -116,6 +182,7 @@ A mark gives the state of an item. It is the mark of the stream tracker.
 ### Chip
 
 - A chip gives a reference to a decision or a phase ("K4", "P7"), or a category ("answer", "decision").
+- An ID chip is correct only when the same item has a name on the page.
 - One fixed word for each category on a page.
 - Up to 3 chips on one row. No chips for decoration.
 
@@ -133,14 +200,21 @@ One component for all lists of items: findings, decisions, proposals, questions 
 | Open content | Full width, under a line |
 | Sizes | Title 15 bold, key fact 13, ID 12 code font, chip 11 code font |
 
-- Put a table or a diagram of all items before the list.
+- One list has one form. Use a table when each item fits in one row. Use a foldable list when items
+  need more. Do not show the same items in a table and in a foldable list: the closed titles and
+  key facts are the summary.
+- A diagram before the list is correct only when it shows relations that the list cannot show,
+  for example the order or the dependencies.
 - Keep the items closed. Do not put the main message or a warning in an item.
 - **Nested items:** an open item can hold a child list (`.fl` in `.body`). The children show as
   boxes on a grey area. 3 levels maximum.
 - **Groups:** split a long list into one parent item for each group, for example "Gaps". The key
   fact gives the count: "9 items".
 - **Sections:** split a long item into parts, each with a `.lbl` label above it: "Where",
-  "Why it matters", "Fix". All items of one list use the same labels, in the same order.
+  "Why it matters", "Fix". All items of one list use the same labels, in the same order. Leave out
+  a label that has no new content. A part that only refers to another part of the item is a fault.
+- **Empty items:** an item with no content after its title and key fact is not an item. Make it a
+  line in a list, or delete it.
 - **Rich content:** text, tables, code blocks and notes use the full width of the item.
 - **Length:** about 300 words in one item. If an item is longer, split it into child items, or
   give it its own tab.
@@ -262,7 +336,10 @@ Two checks run on each publish of an artifact.
 ## Check list
 
 - The page starts from `starter.html`, and its CSS and script have no changes. The lint checks this.
-- The page type matches the tabs and the first tab.
+- The page type matches the tabs and the first tab. The first tab starts with the context block.
+- No bare ID in the lead, the context block or the recommendation card.
+- Each list of items shows in one form only. Each decision has one home.
+- Each section starts with a sentence that frames it. No note banners in a row.
 - No font, color or size outside the house tokens.
 - Each table, foldable, chip and banner follows its rules above.
 - No status mark in the header.

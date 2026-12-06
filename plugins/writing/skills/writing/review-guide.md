@@ -31,7 +31,14 @@ Examine each item. Give one finding for each problem.
 | Area | Check |
 |---|---|
 | Header | The lead gives the result or the decision first, in 1 to 3 sentences. No status mark |
-| Page type | The tabs and the first tab match the page type table |
+| Context block | The first tab starts with the context block: problem, current situation, purpose, expected output |
+| IDs and codes | No bare ID in the lead, the context block, the waits card or the recommendation card. Name first, ID second |
+| Waits | If the page waits for the reader, the first tab has a waits card. A question that others depend on comes first |
+| Page type | The tabs and the first tab match the page type table, also after the page changed type. Counts in the lead and cards agree with the tiles and questions |
+| Repeats | Each list of items shows in one form only: no table that repeats the foldables. Each decision has one home |
+| Framing | Each section starts with a sentence that frames it. No more than 3 blocks in a row without an `h2`. One topic in each card, table and section |
+| Note banners | Only a status, a risk or a warning. One in a section maximum, never two in a row |
+| Empty parts | No foldable part that only refers to another part. No item with only a title and a key fact |
 | Component choice | Each block of content uses the component that the "Which component" table gives for it |
 | Hand-made structure | No boxes, grids or columns made from cards for content that a component covers |
 | Lists | No wall of bullets. 3 or more items of one type are a table or a foldable list |
@@ -42,7 +49,7 @@ Examine each item. Give one finding for each problem.
 | Marks and chips | A legend for marks. 3 chips maximum on a row. Chips are not decoration |
 | Visuals first | Prose is 50% of the words of a tab maximum (the "Share" column of the outline). Prose that a visual repeats is a problem |
 | Length | A tab has 1,500 words maximum (the "Words" column of the outline). A foldable item has about 300 words |
-| Current state | No change words: "now", "new", "old", "no longer", "instead of", "we decided". No reference to the session |
+| Current state | No change words: "now", "new", "old", "no longer", "instead of", "we decided". No history: "round", "earlier", "was", "changed to", or dates in body text, notes and data fields. No reference to the session |
 | Language | STE: one term for each idea, sentence lengths, no phrasal verbs |
 | Phone | At 390 px: no side scroll, no wrapped table cells, no cut text |
 
