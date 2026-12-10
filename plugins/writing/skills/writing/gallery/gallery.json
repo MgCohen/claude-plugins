@@ -162,7 +162,7 @@
     ],
     [
      "Count",
-     "2 to 6"
+     "2 minimum, no maximum"
     ],
     [
      "Phone",
@@ -170,6 +170,36 @@
     ]
    ],
    "rule": "Page types"
+  },
+  {
+   "id": "tab-group",
+   "area": "frame",
+   "name": "Tab group",
+   "what": "One tab with a row of sub-tabs, for tabs of one type.",
+   "g": "tabgroup",
+   "parts": [
+    [
+     "Group tab",
+     "The name of the type"
+    ],
+    [
+     "Sub-tab row",
+     "Pills that wrap"
+    ],
+    [
+     "Open sub-tab",
+     "Accent color and tint"
+    ],
+    [
+     "Names",
+     "2 words maximum, no numbers"
+    ],
+    [
+     "Count",
+     "2 sub-tabs minimum"
+    ]
+   ],
+   "rule": "Tab group"
   },
   {
    "id": "note",

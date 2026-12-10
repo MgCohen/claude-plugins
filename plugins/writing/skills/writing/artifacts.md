@@ -39,6 +39,7 @@ Decisions and values: `house-style-decisions.md`. All components on one page: `g
 | The calls of one code path | Call stack | Structure |
 | The fields of one item | Properties table | Structure |
 | A list of 20 items or more | Inventory: filter bar, share bar, group rows | Inventory |
+| Tabs of one type: instances, variants or parts | Tab group: a row of sub-tabs | Parts |
 | Open questions | Question form | Questions |
 
 Do not make a new component for content that this table covers.
@@ -54,7 +55,8 @@ Each type starts its first tab with the context block.
 | Plan | Status tiles, roadmap | Details, Questions |
 | Architecture or reference | Main diagram, parts table | One tab for each part |
 
-- Use tabs when the page has more than about 1,500 words. 2 to 6 tabs.
+- Use tabs when the page has more than about 1,500 words. 2 tabs minimum, no maximum.
+- If the page has 6 tabs or more, examine the tabs for groups (see "Tab group").
 - Tab names: 2 words maximum, no numbers.
 - Put open questions on the last tab, as a question list. Put a question that other answers
   depend on first.
@@ -72,6 +74,7 @@ Each type starts its first tab with the context block.
 | Context block | `.card` with four `.lbl` parts | The top of the first tab |
 | Waits card | `.card` with a list | The decisions that wait for the reader |
 | Tabs | `nav.tabs`, `section.tab` | Long pages |
+| Tab group | `nav.subtabs`, `section.sub` | Tabs of one type |
 | Card | `.card` | A group with a heading |
 | Recommendation card | `.card.rec` | The decisions, on the first tab |
 | Note banner | `.note`, `.ok`, `.warn`, `.bad` | A status, a risk, a warning |
@@ -121,6 +124,29 @@ why the page exists.
 - One line for each decision that waits for the reader: the ID, the question in a few words and the
   default.
 - Use it when the page waits for the reader. The full questions stay on the last tab.
+
+### Tab group
+
+A tab group is one tab with a row of sub-tabs. It keeps the tab bar short when tabs of one type
+repeat.
+
+| Part | Content |
+|---|---|
+| Group tab | One `section.tab` with the name of the type: "Elements", "Options", "Parts" |
+| Frame sentence | One sentence: what the sub-tabs have in common |
+| Sub-tab row | `nav.subtabs` with one button for each sub-tab, `data-t="group/name"` |
+| Sub-tab | `section.sub` with `data-p="group/name"`. Each sub-tab but the first has `hidden` |
+
+- Tabs belong to one group when they are instances, variants or parts of one thing, or when they
+  use the same template.
+- If the page has 6 tabs or more, move each set of such tabs into a tab group.
+- Make a group only for tabs that belong together. Do not make a group only to decrease the
+  number of tabs.
+- A page with more than 6 tabs is correct when the tabs that remain do not belong together.
+- A group has 2 sub-tabs minimum. A page can have more than one group, and tabs outside a group.
+- Keep the first tab and the Questions tab outside the groups.
+- Sub-tab names: 2 words maximum, no numbers. The word limit of a tab applies to each sub-tab.
+- If the sub-tabs use one template, give each sub-tab the same sections in the same sequence.
 
 ### Sections and framing
 
@@ -337,6 +363,7 @@ Two checks run on each publish of an artifact.
 
 - The page starts from `starter.html`, and its CSS and script have no changes. The lint checks this.
 - The page type matches the tabs and the first tab. The first tab starts with the context block.
+- On a page with 6 tabs or more, each set of tabs of one type is a tab group.
 - No bare ID in the lead, the context block or the recommendation card.
 - Each list of items shows in one form only. Each decision has one home.
 - Each section starts with a sentence that frames it. No note banners in a row.

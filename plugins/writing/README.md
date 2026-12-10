@@ -20,7 +20,7 @@ Each rule is in one file that Claude reads.
 | Review guide | `skills/writing/review-guide.md` | Reviewer agent | Review steps and checks |
 | Review cases | `skills/writing/review-cases/` | Reviewer agent | Bad and good examples from user corrections |
 | Render script | `skills/writing/render.py` | Reviewer agent | Screenshots, side-scroll check |
-| Outline script | `skills/writing/outline.py` | Reviewer agent | Text outline, words and prose share of each tab |
+| Outline script | `skills/writing/outline.py` | Reviewer agent | Text outline, words and prose share of each tab and sub-tab |
 | Reviewer agent | `agents/artifact-reviewer.md` | After each publish | Review of an artifact |
 | Commits and PRs | `skills/writing/commits-prs.md` | Commits, PRs | Change record |
 | Code comments | `skills/writing/code-comments.md` | Comments, docstrings | Comment rules |
@@ -60,7 +60,7 @@ flowchart LR
 
 The lint rules: the CSS and the script of `starter.html` without changes, only classes of the
 starter CSS, no color, font or size in `style=`, `pre` only in a code block, no bare list, no table
-cell of more than 8 words, 2 to 6 tabs with names of 2 words maximum. The state is one JSON file for each session in the plugin data folder (`CLAUDE_PLUGIN_DATA`),
+cell of more than 8 words, 2 tabs minimum, 2 sub-tabs minimum in a tab group, tab names of 2 words maximum. The state is one JSON file for each session in the plugin data folder (`CLAUDE_PLUGIN_DATA`),
 or else in the temp folder.
 
 The hooks use `cat` on prepared JSON files, `sh` with `awk` for the subagent rules, and Python 3.8

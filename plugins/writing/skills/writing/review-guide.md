@@ -16,7 +16,7 @@ outlines (`git diff --no-index`). Do not diff the HTML: long lines make it unrea
 
 ## Step 2: read and render
 
-1. Run `python outline.py <page>`. It prints each tab as a text outline, without the CSS, the script
+1. Run `python outline.py <page>`. It prints each tab and each sub-tab as a text outline, without the CSS, the script
    and the code, and a summary with the words, the prose share and the code blocks of each tab.
    Read the page through the outline. Read the HTML only for the parts that you must see in detail.
 2. Run `python render.py <page> <out folder>`. It writes screenshots at 1280 px and 390 px, in light and dark mode, and a list of the elements that make the page scroll sideways.
@@ -35,6 +35,7 @@ Examine each item. Give one finding for each problem.
 | IDs and codes | No bare ID in the lead, the context block, the waits card or the recommendation card. Name first, ID second |
 | Waits | If the page waits for the reader, the first tab has a waits card. A question that others depend on comes first |
 | Page type | The tabs and the first tab match the page type table, also after the page changed type. Counts in the lead and cards agree with the tiles and questions |
+| Tab groups | At 6 tabs or more, each set of tabs of one type (instances, variants or parts of one thing) is a tab group. No group of tabs that do not belong together. More than 6 tabs is not a problem |
 | Repeats | Each list of items shows in one form only: no table that repeats the foldables. Each decision has one home |
 | Framing | Each section starts with a sentence that frames it. No more than 3 blocks in a row without an `h2`. One topic in each card, table and section |
 | Note banners | Only a status, a risk or a warning. One in a section maximum, never two in a row |
@@ -48,7 +49,7 @@ Examine each item. Give one finding for each problem.
 | Tables | Cells are fragments. A cell that needs a sentence is a foldable list |
 | Marks and chips | A legend for marks. 3 chips maximum on a row. Chips are not decoration |
 | Visuals first | Prose is 50% of the words of a tab maximum (the "Share" column of the outline). Prose that a visual repeats is a problem |
-| Length | A tab has 1,500 words maximum (the "Words" column of the outline). A foldable item has about 300 words |
+| Length | A tab or a sub-tab has 1,500 words maximum (the "Words" column of the outline). A foldable item has about 300 words |
 | Current state | No change words: "now", "new", "old", "no longer", "instead of", "we decided". No history: "round", "earlier", "was", "changed to", or dates in body text, notes and data fields. No reference to the session |
 | Language | STE: one term for each idea, sentence lengths, no phrasal verbs |
 | Phone | At 390 px: no side scroll, no wrapped table cells, no cut text |

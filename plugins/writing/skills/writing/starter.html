@@ -43,6 +43,11 @@ header{display:flex;flex-direction:column;gap:6px}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:16px}
 nav.tabs button{flex-shrink:0;font:500 14px var(--body);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:10px 10px 8px;cursor:pointer;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+/* tab group: a row of sub-tabs at the top of a group tab */
+nav.subtabs{display:flex;flex-wrap:wrap;gap:6px}
+nav.subtabs button{font:500 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+nav.subtabs button[aria-selected="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+section.sub{display:flex;flex-direction:column;gap:18px}
 
 /* card, note banner, recommendation card */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -207,6 +212,7 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:va
     <button role="tab" data-t="plan">Plan</button>
     <button role="tab" data-t="structure">Structure</button>
     <button role="tab" data-t="inventory">Inventory</button>
+    <button role="tab" data-t="parts">Parts</button>
     <button role="tab" data-t="questions">Questions</button>
   </nav>
 
@@ -391,6 +397,24 @@ public abstract record Block : Concept {
     </div>
   </section>
 
+  <section class="tab" data-p="parts" hidden data-g="tabgroup">
+    <p>One sentence that tells what the parts of this group have in common.</p>
+    <nav class="subtabs" role="tablist">
+      <button role="tab" data-t="parts/kernel">Kernel</button>
+      <button role="tab" data-t="parts/features">Features</button>
+      <button role="tab" data-t="parts/host">Host</button>
+    </nav>
+    <section class="sub" data-p="parts/kernel">
+      <div class="card"><h2>Kernel</h2><p>Each sub-tab has the same sections in the same sequence.</p></div>
+    </section>
+    <section class="sub" data-p="parts/features" hidden>
+      <div class="card"><h2>Features</h2><p>Each sub-tab has the same sections in the same sequence.</p></div>
+    </section>
+    <section class="sub" data-p="parts/host" hidden>
+      <div class="card"><h2>Host</h2><p>Each sub-tab has the same sections in the same sequence.</p></div>
+    </section>
+  </section>
+
   <section class="tab" data-p="questions" hidden>
     <div class="fl" data-g="questions">
       <details><summary><span class="id">Q1</span><span class="tt"><b>The question in one sentence?</b><small>Default: the answer if you do not reply</small></span><i class="mk you">?</i></summary>
@@ -401,10 +425,17 @@ public abstract record Block : Concept {
 
 <script>
 {
-/* tabs with #hash routing */
+/* tabs with #hash routing. A group tab has sub-tabs: the hash is "group/sub" */
 const tabs=document.getElementById("tabs");
-const show=t=>{if(!tabs){fitAll();return;}if(!document.querySelector(`section.tab[data-p="${t}"]`))t=tabs.querySelector("button").dataset.t;document.querySelectorAll("section.tab").forEach(s=>s.hidden=s.dataset.p!==t);tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t?"true":"false"));fitAll();};
+const mark=(n,v)=>n.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===v?"true":"false"));
+const show=t=>{if(!tabs){fitAll();return;}const all=[...document.querySelectorAll("section.tab")];
+ const p=all.find(s=>s.dataset.p===t.split("/")[0])||all.find(s=>s.dataset.p===tabs.querySelector("button").dataset.t);
+ all.forEach(s=>s.hidden=s!==p);mark(tabs,p.dataset.p);
+ const subs=[...p.querySelectorAll("section.sub")];
+ if(subs.length){const c=subs.find(s=>s.dataset.p===t)||subs[0];subs.forEach(s=>s.hidden=s!==c);p.querySelectorAll("nav.subtabs").forEach(n=>mark(n,c.dataset.p));}
+ fitAll();};
 if(tabs)tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t;});
+document.addEventListener("click",e=>{const b=e.target.closest("section.tab nav.subtabs button");if(b)location.hash=b.dataset.t;});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 /* tables: label each cell for the stacked form; shrink to fit, or stack below 70% */

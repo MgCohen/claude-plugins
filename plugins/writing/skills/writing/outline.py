@@ -1,8 +1,8 @@
 """Print a text outline of an HTML artifact for review, without the CSS, the script and the code.
 
 Run: python outline.py <page.html>
-For each tab: the components in order, with headings, foldable titles and short text, then the
-word count and the prose share. Code blocks, SVG and images show as one line each.
+For each tab and each sub-tab of a tab group: the components in order, with headings, foldable
+titles and short text, then the word count and the prose share. Code blocks, SVG and images show as one line each.
 To review a change, run it on the page and on the reviewed copy, and diff the two outlines.
 
 Prose: words in p, li, .note and .lead, outside code, tables and foldable titles.
@@ -64,10 +64,10 @@ class Outline(html.parser.HTMLParser):
             self.stack.append((tag, cls))
             return
         self.flush()
-        if tag == 'section' and 'tab' in cls:
+        if tag == 'section' and cls & {'tab', 'sub'}:
             self.tab = {'name': a.get('data-p', '?'), 'words': 0, 'prose': 0, 'code': 0, 'start': len(self.lines)}
             self.tabs.append(self.tab)
-            self.lines.append(f'\n== TAB {self.tab["name"]}')
+            self.lines.append(f'\n== {"TAB" if "tab" in cls else "SUB-TAB"} {self.tab["name"]}')
         if tag == 'img':
             self.add('[image]')
         if cls & SHOW:
@@ -93,18 +93,19 @@ class Outline(html.parser.HTMLParser):
 
 
 def main(path):
+    sys.stdout.reconfigure(encoding='utf-8')  # the Windows console code page cannot print the marks
     page = open(path, encoding='utf-8').read()
     o = Outline()
     o.feed(page)
     o.flush()
     print('\n'.join(x for x in o.lines if x.strip()))
     print('\n== SUMMARY')
-    print(f'{"Tab":<16}{"Words":>7}{"Prose":>7}{"Share":>7}{"Code":>6}')
+    print(f'{"Tab":<24}{"Words":>7}{"Prose":>7}{"Share":>7}{"Code":>6}')
     for t in o.tabs:
         share = f'{100 * t["prose"] // t["words"]}%' if t['words'] else '-'
         flag = '  over 1,500 words' if t['words'] > 1500 else ''
         flag += '  prose over 50%' if t['words'] and t['prose'] * 2 > t['words'] else ''
-        print(f'{t["name"]:<16}{t["words"]:>7}{t["prose"]:>7}{share:>7}{t["code"]:>6}{flag}')
+        print(f'{t["name"]:<24}{t["words"]:>7}{t["prose"]:>7}{share:>7}{t["code"]:>6}{flag}')
 
 
 if __name__ == '__main__':

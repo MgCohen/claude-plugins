@@ -29,6 +29,8 @@ starter page come from this file.
 | P7 | Context block | First on the first tab: problem, current situation, purpose, expected output. The one place where prose is the default |
 | P8 | Waits card | After the context block when the page waits for the reader. One line for each decision, with its default |
 | P9 | Note banner use | Status, risk or warning only. One in a section maximum, never two in a row |
+| P10 | Tab count | 2 minimum, no maximum. At 6 tabs or more, tabs of one type go into a tab group. No group for tabs that do not belong together |
+| P11 | Tab group | One tab with a row of sub-tabs. Sub-tabs are pills that wrap; the open sub-tab has the accent color and the tint |
 
 ## Data
 

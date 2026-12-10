@@ -91,6 +91,7 @@ class Walker(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.fail, self.classes, self.tabs, self.tab_names = [], [], set(), 0, []
+        self.groups = []  # the number of sub-tabs of each sub-tab row
         self.in_tabbtn = False
         self.cell = None  # [line, text] of the open table cell
 
@@ -109,8 +110,13 @@ class Walker(html.parser.HTMLParser):
             self.fail.append((self.line(), 'A <pre> outside a code block. Put code in a .cb block (artifacts.md, "Code block").'))
         if tag in ('ul', 'ol') and 'tree' not in cls and not (LIST_OK & set(anc)) and 'li' not in [t for t, _ in self.stack]:
             self.fail.append((self.line(), f'A bare <{tag}> in the page. Put the list in a card or a note, or use a table or a foldable list.'))
+        if tag == 'nav' and 'subtabs' in cls:
+            self.groups.append(0)
         if tag == 'button' and a.get('role') == 'tab':
-            self.tabs += 1
+            if 'subtabs' in anc and self.groups:
+                self.groups[-1] += 1
+            else:
+                self.tabs += 1
             self.in_tabbtn = True
             self.tab_names.append('')
         if tag == 'td':
@@ -169,8 +175,11 @@ def lint(page):
         if c not in known and c not in seen:
             seen.add(c)
             fails.append((ln, f'Class "{c}" is not in the starter CSS. Use the component of artifacts.md, "Which component".'))
-    if w.tabs and not 2 <= w.tabs <= 6:
-        fails.append((0, f'{w.tabs} tabs. Use 2 to 6 tabs.'))
+    if w.tabs == 1:
+        fails.append((0, '1 tab. A page with tabs has 2 tabs minimum.'))
+    for n in w.groups:
+        if n < 2:
+            fails.append((0, f'A tab group with {n} sub-tabs. A group has 2 sub-tabs minimum (artifacts.md, "Tab group").'))
     for n in w.tab_names:
         if len(n.split()) > 2:
             fails.append((0, f'Tab name "{n.strip()}" has more than 2 words.'))
