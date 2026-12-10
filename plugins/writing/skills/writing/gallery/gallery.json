@@ -447,12 +447,16 @@
      "Q1, Q2"
     ],
     [
-     "Key fact",
-     "Default: the answer"
+     "Open",
+     "Key fact Default: the answer, mark you ?"
     ],
     [
-     "Mark",
-     "you ? while open, done ✓ when answered"
+     "Answered",
+     "Key fact Answer: the answer, mark done ✓"
+    ],
+    [
+     "Answered questions",
+     "One closed item, last in the list"
     ]
    ],
    "rule": "Foldable list"

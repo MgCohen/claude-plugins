@@ -176,10 +176,10 @@ repeat.
 
 | Decision | Home |
 |---|---|
-| A decision with a question | The question item, in the ledger |
-| A decision for the full page with no question: an architecture decision, a rule | An item of the Decisions list, in the ledger |
-| A decision for one step of a plan with no question | The plan step |
+| A decision for the full page: an architecture decision, a rule | An item of the Decisions list, in the ledger |
+| A decision for one step of a plan | The plan step |
 
+- A question item is not the home of a decision. It shows the answer in its key fact.
 - Other parts refer to the home by name. They do not repeat the list or the reasons.
 - A decision log records only changes to decisions. It does not repeat the answers.
 
@@ -191,8 +191,8 @@ repeat.
 - Start a note banner with bold words that give the point: "**Risk.** …".
 - Edge color: blue for information, green for done, amber for a draft or a risk, red for a failure.
 - A recommendation card has one line for each decision, with the decision name in bold. Each line
-  gives the choice and refers to the home of the decision. No reasons in the card. The rejected
-  option comes last, as "**Not recommended:** …".
+  gives the choice and refers to the home of the decision, or to its question while the decision
+  is open. No reasons in the card. The rejected option comes last, as "**Not recommended:** …".
 
 ### Table
 
@@ -255,7 +255,8 @@ One component for all lists of items: findings, decisions, proposals, questions 
 - **Rich content:** text, tables, code blocks and notes use the full width of the item.
 - **Length:** about 300 words in one item. If an item is longer, split it into child items, or
   give it its own tab.
-- **Question:** ID `Q1`, key fact "Default: …", mark `you ?` while open, mark `done ✓` when answered.
+- **Question:** ID `Q1`. Open: key fact "Default: …", mark `you ?`. Answered: key fact "Answer: …",
+  mark `done ✓`, in the "Answered questions" item (see "Ledger").
 - **Plan phase:** ID = phase number, key fact = decisions and issue, chip = PR number or "open".
   The open content gives the changes, then the tests to run.
 
@@ -266,7 +267,7 @@ tab, with the name "Ledger".
 
 | List | Content | Usual form |
 |---|---|---|
-| Questions | Open and answered questions | Child items in the question form, ID `Q1` |
+| Questions | Open questions, then the answered questions | Child items in the question form, ID `Q1` |
 | Decisions | Decisions for the full page: architecture decisions, rules | Child items, ID `D1`, parts "Decision" and "Reason" |
 | Vocabulary | The terms of the page | Table: term, meaning |
 | Sources | The documents, pages and files behind the page | Table: source, used for |
@@ -282,6 +283,10 @@ tab, with the name "Ledger".
   of one chart.
 - Other parts refer to a ledger item by name. They do not repeat it.
 - Keep the Questions list open while a question waits for the reader. Keep the other lists closed.
+- Put the answered questions in one child item "Answered questions", last in the Questions list.
+  Keep it closed. Its key fact is the count.
+- An answer is not always a decision. If an answer makes a decision, put the decision in its home
+  (see "One home for each fact").
 - On a page without tabs, the ledger is the last section.
 
 ### Rule case
