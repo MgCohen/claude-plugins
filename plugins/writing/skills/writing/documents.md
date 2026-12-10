@@ -20,8 +20,8 @@ chat or an earlier version of the document.
   "instead of", "we decided".
 - A "Non-goals" item is a rule with a reason. It is not a record of a change.
 - An "Open questions" item is an open question. When it is decided, put the answer in the body
-  and delete the item. In an HTML artifact, the question list of `artifacts.md` applies instead:
-  the item goes to "Answered questions", with the answer as its key fact and the mark `done ✓`.
+  and delete the item. In an HTML artifact, put the answer in the body too, but keep the item:
+  it goes to "Answered questions", with the answer as its key fact and the mark `done ✓`.
 - Do not refer to the session or the chat. Give the source name.
 
 ## Visuals first

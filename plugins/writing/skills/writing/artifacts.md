@@ -179,7 +179,8 @@ repeat.
 | A decision for the full page: an architecture decision, a rule | An item of the Decisions list, in the ledger |
 | A decision for one step of a plan | The plan step |
 
-- A question item is not the home of a decision. It shows the answer in its key fact.
+- A question item is not the home of a decision. It shows the answer in its key fact. Most
+  answers change the content and need no decision item (see "Ledger").
 - Other parts refer to the home by name. They do not repeat the list or the reasons.
 - A decision log records only changes to decisions. It does not repeat the answers.
 
@@ -285,8 +286,11 @@ tab, with the name "Ledger".
 - Keep the Questions list open while a question waits for the reader. Keep the other lists closed.
 - Put the answered questions in one child item "Answered questions", last in the Questions list.
   Keep it closed. Its key fact is the count.
-- An answer is not always a decision. If an answer makes a decision, put the decision in its home
-  (see "One home for each fact").
+- When a question gets an answer, first change the content of the page to agree with the answer:
+  the text, the values, the plan. The answered question is the record of the answer.
+- Make a decision item only when the answer is a rule or an architecture decision that the reader
+  must find again. Example: the answer gives a value. Change the value on the page, and make no
+  decision item.
 - On a page without tabs, the ledger is the last section.
 
 ### Rule case

@@ -85,7 +85,7 @@ Question lists (R2) and phase lists (R3) use the foldable.
 | S5 | Change of page type | Make the first tab and the tab order of the new type |
 | S6 | Table cell length | 8 words maximum. The lint fails a longer cell |
 | S7 | Ledger | The last tab. One foldable list with one parent item for each list for the full page: questions, decisions, vocabulary, sources. Each list has its own form |
-| S8 | Answered questions | One closed child item, last in the Questions list. An answer is not always a decision |
+| S8 | Answered questions | One closed child item, last in the Questions list. An answer changes the page content first, and the answered question is its record. A decision item only for a rule or an architecture decision |
 
 ## Inventory
 
