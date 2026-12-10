@@ -40,7 +40,8 @@ Decisions and values: `house-style-decisions.md`. All components on one page: `g
 | The fields of one item | Properties table | Structure |
 | A list of 20 items or more | Inventory: filter bar, share bar, group rows | Inventory |
 | Tabs of one type: instances, variants or parts | Tab group: a row of sub-tabs | Parts |
-| Open questions | Question form | Questions |
+| A list for the full page: questions, decisions, vocabulary, sources | Ledger: one parent item for each list | Ledger |
+| Open questions | Question form, in the ledger | Ledger |
 
 Do not make a new component for content that this table covers.
 
@@ -50,18 +51,19 @@ Each type starts its first tab with the context block.
 
 | Type | First tab, after the context block | Other tabs |
 |---|---|---|
-| Decision | Waits card, recommendation card | One tab for each option, Questions |
+| Decision | Waits card, recommendation card | One tab for each option, Ledger |
 | Audit or research | Stat tiles, main visual | Findings, Options, Prior art |
-| Plan | Status tiles, roadmap | Details, Questions |
+| Plan | Status tiles, roadmap | Details, Ledger |
 | Architecture or reference | Main diagram, parts table | One tab for each part |
 
 - Use tabs when the page has more than about 1,500 words. 2 tabs minimum, no maximum.
 - If the page has 6 tabs or more, examine the tabs for groups (see "Tab group").
 - Tab names: 2 words maximum, no numbers.
-- Put open questions on the last tab, as a question list. Put a question that other answers
+- If the page has a list for the full page, the last tab is the Ledger tab (see "Ledger").
+- Put open questions in the ledger, as a question list. Put a question that other answers
   depend on first.
 - If the page waits for the reader, the first tab has a waits card after the context block, also
-  when the full questions are on the last tab.
+  when the full questions are in the ledger.
 - When a page changes type, for example from Decision to Plan, make the first tab and the tab
   order of the new type. Each count in the lead and the cards must agree with the tiles and the
   questions.
@@ -75,6 +77,7 @@ Each type starts its first tab with the context block.
 | Waits card | `.card` with a list | The decisions that wait for the reader |
 | Tabs | `nav.tabs`, `section.tab` | Long pages |
 | Tab group | `nav.subtabs`, `section.sub` | Tabs of one type |
+| Ledger | `.fl` with one parent item for each list | The lists for the full page, on the last tab |
 | Card | `.card` | A group with a heading |
 | Recommendation card | `.card.rec` | The decisions, on the first tab |
 | Note banner | `.note`, `.ok`, `.warn`, `.bad` | A status, a risk, a warning |
@@ -123,7 +126,7 @@ why the page exists.
 - A `.card` with the heading "Waits for you", after the context block on the first tab.
 - One line for each decision that waits for the reader: the ID, the question in a few words and the
   default.
-- Use it when the page waits for the reader. The full questions stay on the last tab.
+- Use it when the page waits for the reader. The full questions stay in the ledger.
 
 ### Tab group
 
@@ -144,7 +147,7 @@ repeat.
   number of tabs.
 - A page with more than 6 tabs is correct when the tabs that remain do not belong together.
 - A group has 2 sub-tabs minimum. A page can have more than one group, and tabs outside a group.
-- Keep the first tab and the Questions tab outside the groups.
+- Keep the first tab and the Ledger tab outside the groups.
 - Sub-tab names: 2 words maximum, no numbers. The word limit of a tab applies to each sub-tab.
 - If the sub-tabs use one template, give each sub-tab the same sections in the same sequence.
 
@@ -155,8 +158,8 @@ repeat.
   inside a card or a foldable.
 - One topic in each card, table and section. Each table column holds one kind of value, and its
   header names that kind.
-- Put the sources in one `.src` line at the end of the section that uses them, not in a table with
-  content.
+- Put the sources of one section in one `.src` line at the end of that section, not in a table
+  with content. The sources of the full page go in the ledger.
 - Put instructions for the session that writes the page in one closed foldable at the end of the
   page, not between the reader content.
 
@@ -164,11 +167,19 @@ repeat.
 
 - At the first use on each tab, write the name first and the ID second: "the typed tags build (D6)".
 - No bare ID in the lead, the context block, the waits card or a recommendation card line.
-- If the page needs a glossary, show it open on the first tab, not in a closed foldable.
+- If the page needs a vocabulary, put it in the ledger. Write each name in full at its first use,
+  so that the reader can read the first tab without the vocabulary.
 
 ### One home for each fact
 
-- Each decision has one home: its question item, or its plan step when there is no question.
+- Each decision has one home:
+
+| Decision | Home |
+|---|---|
+| A decision with a question | The question item, in the ledger |
+| A decision for the full page with no question: an architecture decision, a rule | An item of the Decisions list, in the ledger |
+| A decision for one step of a plan with no question | The plan step |
+
 - Other parts refer to the home by name. They do not repeat the list or the reasons.
 - A decision log records only changes to decisions. It does not repeat the answers.
 
@@ -247,6 +258,31 @@ One component for all lists of items: findings, decisions, proposals, questions 
 - **Question:** ID `Q1`, key fact "Default: …", mark `you ?` while open, mark `done ✓` when answered.
 - **Plan phase:** ID = phase number, key fact = decisions and issue, chip = PR number or "open".
   The open content gives the changes, then the tests to run.
+
+### Ledger
+
+The ledger is the one place for the lists that the reader tracks for the full page. It is the last
+tab, with the name "Ledger".
+
+| List | Content | Usual form |
+|---|---|---|
+| Questions | Open and answered questions | Child items in the question form, ID `Q1` |
+| Decisions | Decisions for the full page: architecture decisions, rules | Child items, ID `D1`, parts "Decision" and "Reason" |
+| Vocabulary | The terms of the page | Table: term, meaning |
+| Sources | The documents, pages and files behind the page | Table: source, used for |
+
+- The ledger is one foldable list. Each list is one parent item: the title is the list name, and
+  the key fact is the count ("3 open, 2 answered", "8 terms").
+- Each list has the form that its items need: a table when each item fits in one row, child items
+  when items need more.
+- Show only the lists that the page has, in the sequence of the table.
+- Put each other list for the full page in the ledger too, for example risks. Do not make a tab
+  for one list, and do not put such a list between other content.
+- An item for one step or one section stays there: a decision for one step of a plan, the source
+  of one chart.
+- Other parts refer to a ledger item by name. They do not repeat it.
+- Keep the Questions list open while a question waits for the reader. Keep the other lists closed.
+- On a page without tabs, the ledger is the last section.
 
 ### Rule case
 
@@ -363,6 +399,7 @@ Two checks run on each publish of an artifact.
 
 - The page starts from `starter.html`, and its CSS and script have no changes. The lint checks this.
 - The page type matches the tabs and the first tab. The first tab starts with the context block.
+- Each list for the full page (questions, decisions, vocabulary, sources) is in the ledger.
 - On a page with 6 tabs or more, each set of tabs of one type is a tab group.
 - No bare ID in the lead, the context block or the recommendation card.
 - Each list of items shows in one form only. Each decision has one home.

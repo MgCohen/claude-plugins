@@ -439,7 +439,7 @@
    "id": "questions",
    "area": "lists",
    "name": "Question form",
-   "what": "Open questions as foldables, with the default answer.",
+   "what": "Open questions as foldables in the ledger, with the default answer.",
    "g": "questions",
    "parts": [
     [
@@ -456,6 +456,32 @@
     ]
    ],
    "rule": "Foldable list"
+  },
+  {
+   "id": "ledger",
+   "area": "lists",
+   "name": "Ledger",
+   "what": "The lists for the full page, on the last tab.",
+   "g": "ledger",
+   "parts": [
+    [
+     "List",
+     "One parent item, key fact = the count"
+    ],
+    [
+     "Sequence",
+     "Questions, Decisions, Vocabulary, Sources"
+    ],
+    [
+     "Forms",
+     "Child items or a table"
+    ],
+    [
+     "Open list",
+     "Questions, while a question waits"
+    ]
+   ],
+   "rule": "Ledger"
   },
   {
    "id": "inventory",

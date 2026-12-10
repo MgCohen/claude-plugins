@@ -36,6 +36,7 @@ Examine each item. Give one finding for each problem.
 | Waits | If the page waits for the reader, the first tab has a waits card. A question that others depend on comes first |
 | Page type | The tabs and the first tab match the page type table, also after the page changed type. Counts in the lead and cards agree with the tiles and questions |
 | Tab groups | At 6 tabs or more, each set of tabs of one type (instances, variants or parts of one thing) is a tab group. No group of tabs that do not belong together. More than 6 tabs is not a problem |
+| Ledger | Each list for the full page (questions, decisions, vocabulary, sources) is a parent item of the ledger, on the last tab. No tab for one such list, and no such list between other content. A decision or a source for one step or one section stays there |
 | Repeats | Each list of items shows in one form only: no table that repeats the foldables. Each decision has one home |
 | Framing | Each section starts with a sentence that frames it. No more than 3 blocks in a row without an `h2`. One topic in each card, table and section |
 | Note banners | Only a status, a risk or a warning. One in a section maximum, never two in a row |

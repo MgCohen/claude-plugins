@@ -213,7 +213,7 @@ section.sub{display:flex;flex-direction:column;gap:18px}
     <button role="tab" data-t="structure">Structure</button>
     <button role="tab" data-t="inventory">Inventory</button>
     <button role="tab" data-t="parts">Parts</button>
-    <button role="tab" data-t="questions">Questions</button>
+    <button role="tab" data-t="ledger">Ledger</button>
   </nav>
 
   <section class="tab" data-p="summary">
@@ -415,10 +415,35 @@ public abstract record Block : Concept {
     </section>
   </section>
 
-  <section class="tab" data-p="questions" hidden>
-    <div class="fl" data-g="questions">
-      <details><summary><span class="id">Q1</span><span class="tt"><b>The question in one sentence?</b><small>Default: the answer if you do not reply</small></span><i class="mk you">?</i></summary>
-        <div class="body"><p>Context and options.</p></div></details>
+  <section class="tab" data-p="ledger" hidden>
+    <p>The lists for the full page. Each list is one item.</p>
+    <div class="fl" data-g="ledger">
+      <details open><summary><span class="tt"><b>Questions</b><small>1 open</small></span></summary>
+        <div class="body"><div class="fl" data-g="questions">
+          <details><summary><span class="id">Q1</span><span class="tt"><b>The question in one sentence?</b><small>Default: the answer if you do not reply</small></span><i class="mk you">?</i></summary>
+            <div class="body"><p>Context and options.</p></div></details>
+        </div></div></details>
+      <details><summary><span class="tt"><b>Decisions</b><small>1 decision</small></span></summary>
+        <div class="body"><div class="fl">
+          <details><summary><span class="id">D1</span><span class="tt"><b>Decision title, 6 words maximum</b><small>The decision in one line</small></span></summary>
+            <div class="body"><div><div class="lbl">Decision</div><p>The rule that applies to the full page.</p></div><div><div class="lbl">Reason</div><p>Why this rule, and which option it rejects.</p></div></div></details>
+        </div></div></details>
+      <details><summary><span class="tt"><b>Vocabulary</b><small>2 terms</small></span></summary>
+        <div class="body"><div class="tw"><table>
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Slice</td><td>One feature with its own folder</td></tr>
+            <tr><td>Port</td><td>The interface of one outside system</td></tr>
+          </tbody>
+        </table></div></div></details>
+      <details><summary><span class="tt"><b>Sources</b><small>2 sources</small></span></summary>
+        <div class="body"><div class="tw"><table>
+          <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Name of the source</a></td><td>The figures of the summary</td></tr>
+            <tr><td><code>docs/architecture.md</code></td><td>The parts and their names</td></tr>
+          </tbody>
+        </table></div></div></details>
     </div>
   </section>
 </div>

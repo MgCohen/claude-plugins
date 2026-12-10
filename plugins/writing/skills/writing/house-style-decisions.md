@@ -79,11 +79,12 @@ Question lists (R2) and phase lists (R3) use the foldable.
 | ID | Decision | Value |
 |---|---|---|
 | S1 | One form for each list | A table or a foldable list, never both for the same items |
-| S2 | One home for each decision | The question item or the plan step. Other parts refer to it by name |
+| S2 | One home for each decision | The question item, or with no question: the Decisions list of the ledger (full page) or the plan step (one step). Other parts refer to it by name |
 | S3 | IDs | Name first, ID second, at the first use on each tab. No bare ID in the lead, the context block or the cards |
 | S4 | Section framing | One sentence at the start of each section. Blocks of one topic in a card with an `h2` |
 | S5 | Change of page type | Make the first tab and the tab order of the new type |
 | S6 | Table cell length | 8 words maximum. The lint fails a longer cell |
+| S7 | Ledger | The last tab. One foldable list with one parent item for each list for the full page: questions, decisions, vocabulary, sources. Each list has its own form |
 
 ## Inventory
 
