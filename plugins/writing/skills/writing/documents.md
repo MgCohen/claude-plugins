@@ -20,8 +20,8 @@ chat or an earlier version of the document.
   "instead of", "we decided".
 - A "Non-goals" item is a rule with a reason. It is not a record of a change.
 - An "Open questions" item is an open question. When it is decided, put the answer in the body
-  and delete the item. In an HTML artifact, the question list of `artifacts.md` applies instead:
-  the item stays, with the answer as its key fact and the mark `done ✓`.
+  and delete the item. In an HTML artifact, put the answer in the body too, but keep the item:
+  it goes to "Answered questions", with the answer as its key fact and the mark `done ✓`.
 - Do not refer to the session or the chat. Give the source name.
 
 ## Visuals first
@@ -58,7 +58,7 @@ Write prose only for the parts that a visual cannot show.
 | Heading interval | 250 words | Add a heading |
 | Chat reply | 150 words (target) | Above 400 words: a file or an artifact |
 | Document | 1,500 words, 7 top-level sections | Use the decision flow |
-| Artifact tab | 1,500 words | Split the tab, or move items to their own tab |
+| Artifact tab or sub-tab | 1,500 words | Split the tab, or move items to their own tab |
 
 - Put the unit in the table header: "Size (KB)".
 - Graph edge labels: one verb in the simple present ("sends", "reads").
@@ -93,7 +93,7 @@ flowchart TD
 
 | Result | Rules |
 |---|---|
-| Tabs | 2 to 6 tabs. Tab names: 2 words maximum. First tab: summary and main visual. |
+| Tabs | 2 tabs minimum. At 6 tabs or more, put tabs of one type in a tab group (`artifacts.md`). Tab names: 2 words maximum. First tab: summary and main visual. |
 | Linked files | One folder. `README.md` index with summary, main visual and links. A link back to the index in each file. |
 | One file | Keep the summary and the main visual open. Each section of more than 300 words in a foldable. |
 

@@ -162,7 +162,7 @@
     ],
     [
      "Count",
-     "2 to 6"
+     "2 minimum, no maximum"
     ],
     [
      "Phone",
@@ -170,6 +170,36 @@
     ]
    ],
    "rule": "Page types"
+  },
+  {
+   "id": "tab-group",
+   "area": "frame",
+   "name": "Tab group",
+   "what": "One tab with a row of sub-tabs, for tabs of one type.",
+   "g": "tabgroup",
+   "parts": [
+    [
+     "Group tab",
+     "The name of the type"
+    ],
+    [
+     "Sub-tab row",
+     "Pills that wrap"
+    ],
+    [
+     "Open sub-tab",
+     "Accent color and tint"
+    ],
+    [
+     "Names",
+     "2 words maximum, no numbers"
+    ],
+    [
+     "Count",
+     "2 sub-tabs minimum"
+    ]
+   ],
+   "rule": "Tab group"
   },
   {
    "id": "note",
@@ -409,7 +439,7 @@
    "id": "questions",
    "area": "lists",
    "name": "Question form",
-   "what": "Open questions as foldables, with the default answer.",
+   "what": "Open questions as foldables in the ledger, with the default answer.",
    "g": "questions",
    "parts": [
     [
@@ -417,15 +447,45 @@
      "Q1, Q2"
     ],
     [
-     "Key fact",
-     "Default: the answer"
+     "Open",
+     "Key fact Default: the answer, mark you ?"
     ],
     [
-     "Mark",
-     "you ? while open, done ✓ when answered"
+     "Answered",
+     "Key fact Answer: the answer, mark done ✓"
+    ],
+    [
+     "Answered questions",
+     "One closed item, last in the list"
     ]
    ],
    "rule": "Foldable list"
+  },
+  {
+   "id": "ledger",
+   "area": "lists",
+   "name": "Ledger",
+   "what": "The lists for the full page, on the last tab.",
+   "g": "ledger",
+   "parts": [
+    [
+     "List",
+     "One parent item, key fact = the count"
+    ],
+    [
+     "Sequence",
+     "Questions, Decisions, Vocabulary, Sources"
+    ],
+    [
+     "Forms",
+     "Child items or a table"
+    ],
+    [
+     "Open list",
+     "Questions, while a question waits"
+    ]
+   ],
+   "rule": "Ledger"
   },
   {
    "id": "inventory",

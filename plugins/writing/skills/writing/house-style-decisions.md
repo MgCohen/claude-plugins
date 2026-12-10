@@ -25,10 +25,12 @@ starter page come from this file.
 | P3 | Tab numbers | No numbers |
 | P4 | Page status | No status mark |
 | P5 | Note banner | Left edge in a status color, bold first words |
-| P6 | Recommendation card | Green left edge, one line for each decision, rejected option last. Each line refers to the home of the decision |
+| P6 | Recommendation card | Green left edge, one line for each decision, rejected option last. Each line refers to the home of the decision, or to its question while the decision is open |
 | P7 | Context block | First on the first tab: problem, current situation, purpose, expected output. The one place where prose is the default |
 | P8 | Waits card | After the context block when the page waits for the reader. One line for each decision, with its default |
 | P9 | Note banner use | Status, risk or warning only. One in a section maximum, never two in a row |
+| P10 | Tab count | 2 minimum, no maximum. At 6 tabs or more, tabs of one type go into a tab group. No group for tabs that do not belong together |
+| P11 | Tab group | One tab with a row of sub-tabs. Sub-tabs are pills that wrap; the open sub-tab has the accent color and the tint |
 
 ## Data
 
@@ -77,11 +79,13 @@ Question lists (R2) and phase lists (R3) use the foldable.
 | ID | Decision | Value |
 |---|---|---|
 | S1 | One form for each list | A table or a foldable list, never both for the same items |
-| S2 | One home for each decision | The question item or the plan step. Other parts refer to it by name |
+| S2 | One home for each decision | The Decisions list of the ledger (full page) or the plan step (one step). A question item is not a home. Other parts refer to the home by name |
 | S3 | IDs | Name first, ID second, at the first use on each tab. No bare ID in the lead, the context block or the cards |
 | S4 | Section framing | One sentence at the start of each section. Blocks of one topic in a card with an `h2` |
 | S5 | Change of page type | Make the first tab and the tab order of the new type |
 | S6 | Table cell length | 8 words maximum. The lint fails a longer cell |
+| S7 | Ledger | The last tab. One foldable list with one parent item for each list for the full page: questions, decisions, vocabulary, sources. Each list has its own form |
+| S8 | Answered questions | One closed child item, last in the Questions list. An answer changes the page content first, and the answered question is its record. A decision item only for a rule or an architecture decision |
 
 ## Inventory
 
