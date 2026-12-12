@@ -56,7 +56,7 @@ Write prose only for the parts that a visual cannot show.
 | List | 7 items, 2 levels | Use a table |
 | Section | 300 words | Split into two sections |
 | Heading interval | 250 words | Add a heading |
-| Chat reply | 150 words (target) | Above 400 words: a file or an artifact |
+| Chat reply (plain text) | 150 words (ideal), 300 maximum | Update the open artifact, or summarize and ask |
 | Document | 1,500 words, 7 top-level sections | Use the decision flow |
 | Artifact tab or sub-tab | 1,500 words | Split the tab, or move items to their own tab |
 
