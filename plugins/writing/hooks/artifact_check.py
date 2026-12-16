@@ -6,6 +6,8 @@ Modes (first argument):
         after 3 denies of the same page.
   post  PostToolUse on a publish. Tells the session to start the reviewer agent.
   stop  Stop. Blocks the end of the turn while a denied page has no passed publish.
+  compact  SessionStart after a compaction. Prints the compact context, and marks the session, so
+        that the first publish after it is denied once with an order to read the rules again.
 
 The script never blocks because of its own error: each error becomes a warning.
 State: one JSON file for each session in the plugin data folder (CLAUDE_PLUGIN_DATA), or else
@@ -22,6 +24,12 @@ PUBLISH = ('Artifact', 'mcp__claude-artifacts__publish_files', 'mcp__claude-arti
 EDIT = 'mcp__claude-artifacts__edit_version'
 DATA = os.path.join(os.environ.get('CLAUDE_PLUGIN_DATA') or tempfile.gettempdir(), 'claude-writing-check')
 EXTRA_CLASSES = {'mermaid', 'tree'}  # classes that a library reads, not the starter CSS
+SKILL = os.path.normpath(os.path.join(HERE, '..', 'skills', 'writing'))
+COMPACT = os.path.join(HERE, 'context', 'session-compact.json')
+REVIEW_STEPS = ('When the findings come: for each finding, read the full component that holds it and fix the cause there. '
+                'Fix all findings, do "Before you publish" (artifacts.md), then publish one time. '
+                'If the findings are only nits, fix them with no new review, or keep them for the next change. '
+                'If a finding is not correct, ask the user about it.')
 
 
 def out(obj):
@@ -214,8 +222,14 @@ def pre(data):
     key, page, path = found
     if EXEMPT.search(page):
         sys.exit(0)
-    fails = lint(page)
     state = load_state(data)
+    if state.pop('compacted', False):
+        save_state(data, state)
+        out({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
+                                    'permissionDecisionReason': 'House style: the context was compacted, so the text of the rules is gone. '
+                                    f'The publish did not run. Read `artifacts.md` and `starter.html` in `{SKILL}` now. '
+                                    'Then do "Before you publish" (artifacts.md) on each changed component, and publish again.'}})
+    fails = lint(page)
     pages = state.setdefault('pages', {})
     rec = pages.setdefault(key, {'denies': 0, 'stops': 0})
     rec['path'] = path
@@ -240,8 +254,9 @@ def post(data):
     if tool == EDIT and inp.get('slug'):
         context('PostToolUse', 'House style review: read the page of artifact `' + inp['slug'] + '` with read_artifact, '
                 'save it to a file, then start the `writing:artifact-reviewer` agent in the background for that file, '
-                f'with the skill folder `{os.path.normpath(os.path.join(HERE, "..", "skills", "writing"))}`. '
-                'If a review of this page still runs, start no other. When the findings come, fix each one, or ask the user about it.')
+                f'with the skill folder `{SKILL}`. Tell it to review each changed component in full. '
+                'If this edit only fixes nits of the last review, start no review. '
+                'If a review of this page still runs, start no other. ' + REVIEW_STEPS)
     found = page_of(tool, inp) if tool in PUBLISH else None
     if not found:
         sys.exit(0)
@@ -250,13 +265,15 @@ def post(data):
         sys.exit(0)
     review = os.path.join(DATA, 'reviewed',
                           hashlib.sha1(key.encode()).hexdigest()[:16] + '.html')
-    prev = f' The last reviewed copy is `{review}`: review the diff.' if os.path.exists(review) else ' No earlier review: review the full page.'
+    prev = (f' The last reviewed copy is `{review}`: use the diff to find the changed components, '
+            'and review each changed component in full (the card, section, table or foldable item), not only the changed lines.'
+            if os.path.exists(review) else ' No earlier review: review the full page.')
     src = f'the page file `{path}`' if path else 'the page (read it with read_artifact)'
     context('PostToolUse', 'House style review: start the `writing:artifact-reviewer` agent in the background for '
             f'{src}, artifact `{key}`.{prev} Give it the reviewed-copy path `{review}` '
-            f'and the skill folder `{os.path.normpath(os.path.join(HERE, "..", "skills", "writing"))}`. '
-            'If a review of this page still runs, start no other; when it ends, start one review for all later changes. '
-            'When the findings come, fix each one, or ask the user about it.')
+            f'and the skill folder `{SKILL}`. '
+            'If this publish only fixes nits of the last review, start no review. '
+            'If a review of this page still runs, start no other; when it ends, start one review for all later changes. ' + REVIEW_STEPS)
 
 
 def stop(data):
@@ -273,16 +290,30 @@ def stop(data):
          'If you cannot fix a rule, tell the user which rule and why.'})
 
 
+def compact(data):
+    try:
+        state = load_state(data)
+        state['compacted'] = True
+        save_state(data, state)
+    except Exception:  # the context text comes out also when the state cannot be saved
+        pass
+    sys.stdout.write(read(COMPACT))
+    sys.exit(0)
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     event = {'pre': 'PreToolUse', 'post': 'PostToolUse', 'stop': 'Stop'}.get(mode, 'PreToolUse')
     try:
         data = json.load(sys.stdin)
-        {'pre': pre, 'post': post, 'stop': stop}[mode](data)
+        {'pre': pre, 'post': post, 'stop': stop, 'compact': compact}[mode](data)
     except SystemExit:
         raise
     except Exception as e:  # never block because of an error in this script
         if mode == 'stop':
+            sys.exit(0)
+        if mode == 'compact':
+            sys.stdout.write(read(COMPACT))
             sys.exit(0)
         context(event, f'House style check could not run ({type(e).__name__}: {e}). Examine the page against artifacts.md yourself.')
 

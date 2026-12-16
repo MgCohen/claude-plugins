@@ -1,6 +1,6 @@
 {
   "hookSpecificOutput": {
     "hookEventName": "SessionStart",
-    "additionalContext": "The context was compacted, so the text of the writing skill is gone. Before the next artifact change, read `artifacts.md` and `starter.html` of the `writing` skill again, and use only the components in its \"Which component\" table."
+    "additionalContext": "The context was compacted, so the text of the writing skill is gone. Before the next artifact change, read `artifacts.md` and `starter.html` of the `writing` skill again, and use only the components in its \"Which component\" table. The first publish of an artifact after this compaction is denied one time, so that you read them first. Before each publish, read each changed component (card, section, table or foldable item) from start to end, and check: each heading states what its table or visual shows; each fact has one home; one term for each idea, and references use the exact item title; names in `code`; all items of one list in the same form."
   }
 }

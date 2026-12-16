@@ -41,10 +41,10 @@ flowchart LR
 | Hook | Text |
 |---|---|
 | UserPromptSubmit | One-line reminder |
-| SessionStart (`compact`) | Read `artifacts.md` and `starter.html` again before the next artifact change |
+| SessionStart (`compact`) | Read `artifacts.md` and `starter.html` again, and the pre-publish checks. The first publish after it is denied one time |
 | SubagentStart | The output style rules, from `hooks/subagent-start.sh` (subagents do not get the output style) |
 | PreToolUse (artifact publish) | The lint. It blocks a page that breaks the house style, with a fix order |
-| PostToolUse (artifact publish or `edit_version`) | Start the reviewer agent in the background |
+| PostToolUse (artifact publish or `edit_version`) | Start the reviewer agent in the background for each changed component in full. No new review for a publish that only fixes nits |
 | PostToolUse (`Write` of `.md`, `.html`, `.txt`) | One-line check |
 | Stop | Blocks the end of a turn while a blocked page has no passed publish |
 
@@ -56,6 +56,7 @@ flowchart LR
 | The lint cannot run (no Python, no file, an error) | Warning, the publish goes through |
 | `edit_version` | Warning, because the tool sends only the changed text |
 | The same page blocked 3 times | Warning, and the session tells the user which rules still fail |
+| The first publish after a compaction | Block one time, with an order to read `artifacts.md` and `starter.html` again |
 | `<meta name="writing" content="exempt">` on the page | No check |
 
 The lint rules: the CSS and the script of `starter.html` without changes, only classes of the
