@@ -14,7 +14,27 @@ page contract of that guide: title, safe areas, dark mode, phone width and allow
 3. For each part of the content, find its component in "Which component" below. Copy the sample
    from the starter tab that the table names. Delete each component that the page does not use.
 4. Write all visible text in STE (`language.md`). Apply `documents.md` for length and structure.
-5. Examine the page with the check list at the end of this file.
+5. Do "Before you publish" below on each changed component, then publish.
+6. Examine the page with the check list at the end of this file.
+
+## Before you publish
+
+Do this check before each publish, also for a publish that only fixes review findings. A changed
+component is the full card, section, table or foldable item that holds a changed line.
+
+1. Read each changed component from its heading to its last line. Do not read only the changed line.
+2. **Heading and visual.** Each heading, title and caption states what its table, list or visual
+   shows. When you delete or change a row, a column or an item, change the heading too. A claim
+   with "only", "all" or "no" must be true for each row.
+3. **One home.** Each fact is in one place: a key fact and its bullet, a paragraph and a foldable,
+   a table and a foldable do not repeat it.
+4. **One term.** One term for each idea in the component. A reference uses the exact title of the
+   item that it refers to, for example a ledger item.
+5. **Names.** Each name of a file, a type, a command or a setting is in `code`, in all parts.
+6. **Same form.** All items of one list have the same form: all fragments or all sentences, the
+   same start, the same labels.
+7. **Neighbors.** Find each other part that refers to the changed facts: the lead, the cards, the
+   tiles, the ledger. Make them agree.
 
 Decisions and values: `house-style-decisions.md`. All components on one page: `gallery/gallery.html`.
 
@@ -401,12 +421,26 @@ Two checks run on each publish of an artifact.
 - If the lint blocks a publish, fix each failure at once, then publish again.
 - The lint blocks only when it ran and found failures. If it cannot run, it warns.
 - After 3 blocks of the same page, the lint warns. Then tell the user which rules still fail.
-- When the reviewer findings come, fix each one, or ask the user about it.
+- The reviewer examines each changed component in full, and gives all its findings in one round.
+
+### Review findings
+
+1. For each finding, read the full component that holds it. Fix the cause in the component, not
+   only the line that the finding names.
+2. Fix all findings of one review, then do "Before you publish" one time, then publish one time.
+3. If a finding is not correct, or needs a decision, ask the user about it.
+
+| Findings of the review | Next step |
+|---|---|
+| One or more `fail` or `fix` | Fix all findings, then publish. A new review starts |
+| Only `nit` | Fix them and publish with no new review, or keep them for the next change |
+| None | No step |
 - A page that is not a work page has `<meta name="writing" content="exempt">`. The checks skip it.
 
 ## Check list
 
 - The page starts from `starter.html`, and its CSS and script have no changes. The lint checks this.
+- Each changed component passed "Before you publish".
 - The page type matches the tabs and the first tab. The first tab starts with the context block.
 - Each list for the full page (questions, decisions, vocabulary, sources) is in the ledger.
 - On a page with 6 tabs or more, each set of tabs of one type is a tab group.

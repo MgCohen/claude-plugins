@@ -1,6 +1,7 @@
 #!/bin/sh
-# Run artifact_check.py with the first Python that works. Argument: pre, post or stop.
-# If no Python works, a publish goes through with a warning, and the stop check does nothing.
+# Run artifact_check.py with the first Python that works. Argument: pre, post, stop or compact.
+# If no Python works, a publish goes through with a warning, the stop check does nothing, and
+# compact prints only its context text.
 mode="$1"
 input=$(cat)
 for py in python3 python py; do
@@ -10,6 +11,7 @@ for py in python3 python py; do
   fi
 done
 case "$mode" in
+  compact) cat "$CLAUDE_PLUGIN_ROOT/hooks/context/session-compact.json"; exit 0 ;;
   pre) event=PreToolUse ;;
   post) event=PostToolUse ;;
   *) exit 0 ;;

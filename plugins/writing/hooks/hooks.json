@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/context/session-compact.json\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/artifact-check.sh\" compact"
           }
         ]
       }
