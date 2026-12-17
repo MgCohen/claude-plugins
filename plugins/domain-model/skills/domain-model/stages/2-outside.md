@@ -10,7 +10,7 @@ Show the system as one box with its neighbors and its border.
 
 1. Write one `neighbors` record for each tool, system or person that touches the border (see `schema.md`). Give `sends`, `gets` and `usecases`.
 2. Write one `ports` record for each border input and each border output. Give the ports names of 1 to 3 words.
-3. Write one `keypoints` record (`area: outside`) for each constraint or high-level idea of the border. One topic for each key point.
+3. Write one `keypoints` record (`area: outside`) for each limit or high-level idea of the border. One topic for each key point.
 4. Leave `ports.element` empty until stage 3.
 
 ## Ask

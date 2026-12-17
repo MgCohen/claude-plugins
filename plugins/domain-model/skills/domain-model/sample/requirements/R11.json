@@ -1,12 +1,9 @@
 {
-  "id": "T4",
-  "order": 4,
-  "kind": "domain",
-  "source": "UC4",
-  "state": "approved",
-  "element": "E1",
+  "id": "R11",
+  "order": 11,
   "title": "A system is a participant",
-  "statement": "The help desk MUST give a system the same rights as a person.",
+  "kind": "domain",
+  "statement": "The help desk SHALL give a system the same rights as a person.",
   "scenarios": [
     {
       "name": "Tool closes its ticket",
@@ -18,5 +15,8 @@
         "a ticket that the monitoring tool opened"
       ]
     }
-  ]
+  ],
+  "element": "E1",
+  "usecase": "UC4",
+  "state": "approved"
 }

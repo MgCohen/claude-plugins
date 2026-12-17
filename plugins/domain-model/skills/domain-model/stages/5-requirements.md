@@ -1,6 +1,6 @@
-# Stage 5: Rules
+# Stage 5: Requirements
 
-Make requirements and constraints from the use cases and the concerns, with an example map.
+Make requirements from the use cases and the concerns, with an example map.
 
 ## Inputs
 
@@ -9,10 +9,10 @@ Make requirements and constraints from the use cases and the concerns, with an e
 ## Do
 
 1. Make an example map in chat for each use case: the rules, one or more examples for each rule, and the questions.
-2. After the OK, write each rule as a requirement (`SHALL`) or a constraint (`MUST`), in the OpenSpec form of `rules.md`.
+2. After the OK, write each rule as a requirement, in the OpenSpec form of `rules.md`. Do the quick test on each rule.
 3. Turn each example into a scenario with concrete values. Add one scenario for each error case.
 4. Link each requirement to one `element` and one `usecase`.
-5. Give each constraint `kind` and `source`. A `technology` constraint needs a decision: if there is none, ask.
+5. Set `kind: domain` or `kind: quality` where it applies. A technology choice is not a requirement: it is a decision. If there is no decision, ask.
 6. An example with no result is a question.
 
 ## Ask
@@ -27,10 +27,10 @@ Wait for the OK on the example map. Then write the records and stop again.
 
 ## Done when
 
-- Each use case need is a requirement, a constraint or a question.
+- Each use case need is a requirement, a decision or a question.
 - Each requirement has one `SHALL`, one scenario at minimum, an element and a use case.
 - `check.py --stage 5` gives no ERROR.
 
 ## Writes
 
-`requirements`, `constraints`, `questions`, `decisions`
+`requirements`, `questions`, `decisions`

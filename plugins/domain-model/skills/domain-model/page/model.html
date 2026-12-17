@@ -334,12 +334,12 @@ window.__mount=keep=>{window.__m1();subs(keep);subTop();draw();};
 {
 /* CONTENT: this page is a fixed shell. The model lives in the artifact database as records
    (see schema.md of the domain-model skill): model/meta, model/context, usecases, neighbors, ports,
-   keypoints, elements, terms, requirements, constraints, flows, questions, decisions, deferred.
+   keypoints, elements, terms, requirements, flows, questions, decisions, deferred.
    The page builds all tabs from the records. Each relation uses an ID, so a name lives in one record.
    Editors can change two things on the page: the state of a term (click cycles approved, uncertain,
    proposed) and the source of an element shape (Edit, Save). Both write the record. */
-const COLLS=["usecases","neighbors","ports","keypoints","elements","terms","requirements","constraints","flows","questions","decisions","deferred"];
-const STAGES=["Context","Use cases","Outside","Inventory","Elements","Rules","Inside","Close"];
+const COLLS=["usecases","neighbors","ports","keypoints","elements","terms","requirements","flows","questions","decisions","deferred"];
+const STAGES=["Context","Use cases","Outside","Inventory","Elements","Requirements","Inside","Close"];
 /* scenario block: one row for each GIVEN, WHEN, THEN and AND, as in an OpenSpec scenario */
 document.head.append(Object.assign(document.createElement("style"),{textContent:".scn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.scn .sh{display:flex;gap:8px;align-items:baseline;font-size:14px}.scn .sh span{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gwt{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align-items:baseline;font-size:14px}.gwt .kw{font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);text-align:right}.gwt .kw.and{color:var(--muted)}.fl .tt small b{display:inline;font:inherit;font-weight:600;color:var(--fg)}"}));
 const host=document.getElementById("content"),tabs=document.getElementById("tabs");
@@ -404,7 +404,7 @@ const TAGINFO={sketch:["info","Intent only. The agent may rename, split or repla
 const shapeBlocks=(sh,save)=>{if(!sh||!sh.src)return [];const tag=TAGINFO[sh.tag]?sh.tag:"sketch";const [kind,text]=TAGINFO[tag];const tr=(sh.traces||[]).length?` Traces: ${sh.traces.map(ref).join(", ")}.`:"";
  return [{t:"p",text:text+tr,chips:[{kind,text:tag}]},{t:"code",title:sh.title||"Shape",lang:sh.lang||"",hl:sh.lang,src:sh.src,save}];};
 const ruleItem=(r,coll)=>{
- return {id:r.id,title:r.title,sub:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**"),tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[...(r.scenarios||[]).map(x=>({t:"scen",...x}))]};};
+ return {id:r.id,title:r.title,chips:r.kind&&r.kind!=="behavior"?[{kind:"info",text:r.kind}]:undefined,sub:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**"),tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[...(r.scenarios||[]).map(x=>({t:"scen",...x}))]};};
 
 /* graphs */
 const outsideGraph=()=>{const L=["flowchart LR",`  SYS["${q(sysName())}"]`];all("neighbors").forEach(n=>{L.push(`  ${n.id}["${q(n.name)}"]`);if(n.sends)L.push(`  ${n.id} -->|"${q(n.sends)}"| SYS`);if(n.gets)L.push(`  SYS -->|"${q(n.gets)}"| ${n.id}`);});L.push("  classDef core stroke:#2a5bd7,stroke-width:3px,font-weight:bold","  class SYS core");return L.join("\n");};
@@ -420,8 +420,8 @@ const kpItems=area=>all("keypoints").filter(k=>k.area===area).map(k=>({title:k.t
 
 /* tabs */
 function mainTab(){const m=META||{},i=m.idea||{},s=m.situation,x=m.expectations,c=CTX;
- const ucs=all("usecases").map(u=>{const rules=[...all("requirements").filter(r=>r.usecase===u.id),...all("constraints").filter(r=>r.usecase===u.id||r.source===u.id)].map(r=>`**${r.id}** ${r.title}`);
-  return {id:u.id,title:u.title,sub:u.sub,mark:STATEMK[u.state]||"plan",blocks:[...lab("Scenario",pb(u.scenario)),...lab("Input",pb(u.input)),...lab("Output",pb(u.output)),...lab("Needs",ulb(u.needs)),...lab("Rules",ulb(rules))]};});
+ const ucs=all("usecases").map(u=>{const rules=all("requirements").filter(r=>r.usecase===u.id).map(r=>`**${r.id}** ${r.title}`);
+  return {id:u.id,title:u.title,sub:u.sub,mark:STATEMK[u.state]||"plan",blocks:[...lab("Scenario",pb(u.scenario)),...lab("Input",pb(u.input)),...lab("Output",pb(u.output)),...lab("Needs",ulb(u.needs)),...lab("Requirements",ulb(rules))]};});
  const extra=[];if(s)extra.push({title:"Current situation",sub:"What exists, and what is missing",blocks:[...lab("What exists",ulb(s.exists)),...lab("What is missing",pb(s.missing))]});
  if(x)extra.push({title:"Expectations",sub:"What the model gives, and what it needs",blocks:[...lab("The model gives",ulb(x.gives)),...lab("The model needs",ulb(x.needs))]});
  const dump=c?[{t:"fold",items:[{title:"Context dump",sub:"Raw notes from the owner, not edited",blocks:[...lab("Notes",ulb(c.notes)),...lab("Sources",ulb(c.sources))]}]}]:[];
@@ -435,7 +435,7 @@ function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),open
  const rows=STAGES.map((n,i)=>[String(i),n,{mark:STMK[st[i]]||"none"},st[i]||"todo"]);
  const inv=[];["input","middle","output"].forEach(side=>els.filter(e=>e.side===side).forEach(e=>inv.push([e.id,e.name,SIDE[side],{mark:e.mark||"plan"},e.summary||""])));
  return {id:"overview",label:"Overview",blocks:[{t:"p",text:"The model in short: the counts, the stage of the work, and the inventory of elements from input to output."},
-  {t:"stats",items:[{v:all("usecases").length,l:"Use cases"},{v:els.length,l:"Elements"},{v:all("requirements").length+all("constraints").length,l:"Rules"},{v:openQ,l:"Open questions"}]},
+  {t:"stats",items:[{v:all("usecases").length,l:"Use cases"},{v:els.length,l:"Elements"},{v:all("requirements").length,l:"Requirements"},{v:openQ,l:"Open questions"}]},
   {t:"h2",text:"Stages · one owner approval for each stage"},{t:"table",head:["Stage","Name","Mark","State"],rows},
   {t:"h2",text:"Inventory · all elements, from input to output"},
   {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
@@ -446,19 +446,20 @@ function blackboxTab(){const flows=all("flows").map(f=>[{t:"code",title:`Call st
    {id:"inside",label:"Inside",panel:"card",blocks:[{t:"graph",cap:"Inside · border inputs at the left, border outputs at the right",src:insideGraph()},...flows,{t:"fold",items:kpItems("inside")}]}]};}
 function elementsTab(){const els=all("elements");
  return {id:"elements",label:"Elements",blocks:[{t:"p",text:"One subtab for each element, from input to output. Each subtab has the same parts."}],
-  subtabs:els.map((e,i)=>{const rules=[...all("requirements"),...all("constraints")].filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
+  subtabs:els.map((e,i)=>{const rules=all("requirements").filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
    const qs=all("questions").filter(x=>x.element===e.id&&(x.state||"open")==="open").map(x=>`**${x.id}** ${x.title}. Default: ${x.default||"none"}`);
    const dfr=all("deferred").filter(x=>x.element===e.id).map(x=>`**${x.id}** ${x.title}`);
    const ucs=(e.usecases||[]).map(ref);
    return {id:e.id,label:e.name,panel:"card",blocks:[{t:"h2",text:`${i+1} · ${e.name}`},{t:"p",text:e.summary||"",chips:[{kind:"info",text:SIDE[e.side]||e.side||"side?"}],mark:e.mark},
     ...lab("Context",pb(e.context)),...lab("Shape",shapeBlocks(e.shape,{coll:"elements",id:e.id,path:["shape","src"]})),...lab("Concerns",ulb(e.concerns)),
-    ...lab("Rules",ulb(rules)),...lab("Use cases",ulb(ucs)),
+    ...lab("Requirements",ulb(rules)),...lab("Use cases",ulb(ucs)),
     ...lab("Interactions",e.interactions&&e.interactions.src?[{t:"graph",cap:e.interactions.cap,src:e.interactions.src}]:[]),
     ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))]};})};}
-function rulesTab(){const rq=all("requirements"),cs=all("constraints");
- const kinds=["domain","quality","technology"].map(k=>{const l=cs.filter(c=>c.kind===k);return l.length?{title:k[0].toUpperCase()+k.slice(1),sub:`${l.length} constraint${l.length>1?"s":""}`,blocks:[{t:"fold",items:l.map(r=>ruleItem(r,"constraints"))}]}:null;}).filter(Boolean);
- return {id:"rules",label:"Rules",blocks:[{t:"p",text:"Requirements and constraints in OpenSpec form: one SHALL or MUST statement, then scenarios with GIVEN, WHEN and THEN."}],
-  subtabs:[{id:"requirements",label:"Requirements",blocks:[{t:"fold",items:rq.map(r=>ruleItem(r,"requirements"))}]},{id:"constraints",label:"Constraints",blocks:[{t:"fold",items:kinds}]}]};}
+function rulesTab(){const rq=all("requirements"),els=all("elements"),known=new Set(els.map(e=>e.id));
+ const group=(title,sub,l)=>({title,sub:`${sub?sub+" · ":""}${l.length} requirement${l.length>1?"s":""}`,open:true,blocks:[{t:"fold",items:l.map(r=>ruleItem(r,"requirements"))}]});
+ const groups=els.map(e=>{const l=rq.filter(r=>r.element===e.id);return l.length?group(e.name,e.summary,l):null;}).filter(Boolean);
+ const rest=rq.filter(r=>!known.has(r.element));if(rest.length)groups.push(group("No element","",rest));
+ return {id:"rules",label:"Requirements",blocks:[{t:"p",text:"One group for each element, as OpenSpec has one spec for each capability. Each requirement has one SHALL or MUST statement and its scenarios."},{t:"fold",items:groups}]};}
 function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="closed"&&x.state!=="accepted"),done=qs.filter(x=>x.state==="closed"||x.state==="accepted");
  const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:x.state==="accepted"?`Default kept: ${x.default||""}`:`Default: ${x.default||"none"}`,mark:x.state==="open"||!x.state?"you":"done",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
  const qList=open.map(qItem);if(done.length)qList.push({title:"Answered questions",sub:`${done.length} answered`,blocks:[{t:"fold",items:done.map(qItem)}]});

@@ -14,7 +14,7 @@
     "title": "Border",
     "traces": [
       "D1",
-      "T1"
+      "R8"
     ],
     "src": "Task<Result> Submit(TicketCommand command);   // all 4 command senders\nTask<TicketView> Get(TicketId id);             // chat bot, agent console"
   }

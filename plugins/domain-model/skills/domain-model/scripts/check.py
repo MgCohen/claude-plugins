@@ -19,32 +19,30 @@ from pathlib import Path
 
 STAGE = {"model": 0, "questions": 0, "decisions": 0, "deferred": 0, "usecases": 1,
          "neighbors": 2, "ports": 2, "keypoints": 2, "elements": 3, "terms": 3,
-         "requirements": 5, "constraints": 5, "flows": 6}
+         "requirements": 5, "flows": 6}
 PREFIX = {"usecases": "UC", "neighbors": "N", "ports": "P", "keypoints": "K",
-          "elements": "E", "terms": "V", "requirements": "R", "constraints": "T",
-          "flows": "F", "questions": "Q", "decisions": "D", "deferred": "X"}
+          "elements": "E", "terms": "V", "requirements": "R", "flows": "F",
+          "questions": "Q", "decisions": "D", "deferred": "X"}
 COLLECTION = {p: c for c, p in PREFIX.items()}
 REFS = [("ports", "element", ["E"]),
-        ("keypoints", "refs", ["R", "T", "D", "Q"]),
-        ("keypoints", "shape.traces", ["R", "T", "D"]),
+        ("keypoints", "refs", ["R", "D", "Q"]),
+        ("keypoints", "shape.traces", ["R", "D"]),
         ("elements", "links.to", ["E"]),
         ("elements", "usecases", ["UC"]),
-        ("elements", "shape.traces", ["R", "T", "D"]),
+        ("elements", "shape.traces", ["R", "D"]),
         ("neighbors", "usecases", ["UC"]),
         ("requirements", "element", ["E"]),
         ("requirements", "usecase", ["UC"]),
-        ("constraints", "element", ["E"]),
-        ("constraints", "usecase", ["UC"]),
         ("flows", "usecase", ["UC"]),
         ("questions", "element", ["E"]),
         ("deferred", "element", ["E"])]
 ITEM_STATES = ["proposed", "uncertain", "approved"]
 STAGE_STATES = ["todo", "open", "approved", "reopened"]
+REQUIREMENT_KINDS = ["behavior", "domain", "quality"]
 TAGS = ["sketch", "shape", "contract", "no-go"]
-COMMON_WORDS = {"One", "The", "And", "For", "With", "Only", "All", "Each", "Use", "Not", "Our"}
 MARKS = ["done", "you", "plan", "none"]
 ID_RE = re.compile(r"([A-Z]+)\d+")
-TEXT_ID_RE = re.compile(r"\b(?:UC|[NPKEVRTFQDX])\d+\b")
+TEXT_ID_RE = re.compile(r"\b(?:UC|[NPKEVRFQDX])\d+\b")
 
 
 class Report:
@@ -102,6 +100,9 @@ def values_at(rec, path):
 def load(root, report):
     recs = {c: {} for c in STAGE}
     for folder in sorted(p for p in root.iterdir() if p.is_dir()):
+        if folder.name == "constraints":
+            report.error("constraints", "the constraints collection is removed: move each item to requirements.")
+            continue
         if folder.name not in STAGE:
             report.warn(folder.name, "this folder is not a known collection. The check ignores it.")
             continue
@@ -143,11 +144,10 @@ def check_refs(m, report):
         for rid, rec in m.items(coll):
             for value in values_at(rec, path):
                 check_ref(m, report, rid, path, value, prefixes)
-    for coll, prefixes in (("constraints", ["UC", "D"]), ("decisions", ["UC", "Q", "R", "T"])):
-        for rid, rec in m.items(coll):
-            source = str(rec.get("source", ""))
-            if ID_RE.fullmatch(source):
-                check_ref(m, report, rid, "source", source, prefixes)
+    for rid, rec in m.items("decisions"):
+        source = str(rec.get("source", ""))
+        if ID_RE.fullmatch(source):
+            check_ref(m, report, rid, "source", source, ["UC", "Q", "R"])
 
 
 def check_coverage(m, report):
@@ -253,53 +253,33 @@ def check_text_ids(m, report):
                     report.warn(rid, f"{path} names {token}, but no record has this ID.")
 
 
-def check_statements(m, report):
-    for coll in ("requirements", "constraints"):
-        for rid, rec in m.items(coll):
-            words = len(re.findall(r"\b(?:SHALL|MUST)\b", rec.get("statement", "")))
-            if words == 0:
-                report.error(rid, "the statement has no SHALL or MUST.")
-            elif words > 1:
-                report.warn(rid, f"one behavior per statement. The statement has {words} SHALL or MUST words.")
-            scenarios = rec.get("scenarios") or []
-            if not scenarios:
-                report.error(rid, "there is no scenario. Write one at minimum.")
-            for i, s in enumerate(scenarios, 1):
-                label = f"scenario {i}"
-                if not s.get("name"):
-                    report.error(rid, f"{label} has no name.")
-                if not s.get("when"):
-                    report.error(rid, f"{label} has no when.")
-                if not isinstance(s.get("then"), list) or not s["then"]:
-                    report.error(rid, f"{label} has no then result.")
-            if coll == "requirements":
-                for field in ("element", "usecase"):
-                    if not rec.get(field):
-                        report.error(rid, f"a requirement needs a {field}.")
-                continue
-            kinds = ["domain", "quality", "technology"]
-            if rec.get("kind") not in kinds:
-                report.error(rid, f"kind is {rec.get('kind')!r}. Use {one_of(kinds)}.")
-            source = str(rec.get("source", ""))
-            if not source:
-                report.error(rid, "a constraint needs a source.")
-            elif rec.get("kind") == "technology" and not re.fullmatch(r"D\d+", source):
-                report.error(rid, "a technology constraint needs a decision ID as its source.")
-
-
-def technology_words(m):
-    words = set()
-    for _, rec in m.items("constraints"):
-        if rec.get("kind") == "technology":
-            for w in re.findall(r"[\w#+.]+", rec.get("title", "")):
-                w = w.strip(".")
-                if len(w) > 2 and w[0].isupper() and w not in COMMON_WORDS:
-                    words.add(w)
-    return sorted(words)
+def check_requirements(m, report):
+    for rid, rec in m.items("requirements"):
+        words = len(re.findall(r"\b(?:SHALL|MUST)\b", rec.get("statement", "")))
+        if words == 0:
+            report.error(rid, "the statement has no SHALL or MUST.")
+        elif words > 1:
+            report.warn(rid, f"one behavior per statement. The statement has {words} SHALL or MUST words.")
+        scenarios = rec.get("scenarios") or []
+        if not scenarios:
+            report.error(rid, "there is no scenario. Write one at minimum.")
+        for i, s in enumerate(scenarios, 1):
+            label = f"scenario {i}"
+            if not s.get("name"):
+                report.error(rid, f"{label} has no name.")
+            if not s.get("when"):
+                report.error(rid, f"{label} has no when.")
+            if not isinstance(s.get("then"), list) or not s["then"]:
+                report.error(rid, f"{label} has no then result.")
+        for field in ("element", "usecase"):
+            if not rec.get(field):
+                report.error(rid, f"a requirement needs a {field}.")
+        if rec.get("kind", "behavior") not in REQUIREMENT_KINDS:
+            report.error(rid, f"kind is {rec.get('kind')!r}. Use {one_of(REQUIREMENT_KINDS)}. "
+                              "A technology choice is a decision.")
 
 
 def check_shapes(m, report):
-    tech = technology_words(m)
     for coll in ("keypoints", "elements"):
         for rid, rec in m.items(coll):
             shape = rec.get("shape")
@@ -313,10 +293,6 @@ def check_shapes(m, report):
                 report.error(rid, f"the shape tag is {tag!r}. Use {one_of(TAGS)}.")
             if tag == "contract" and not shape.get("traces"):
                 report.error(rid, "a contract shape needs at least one trace.")
-            if tag == "sketch":
-                for w in tech:
-                    if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", shape.get("src", "")):
-                        report.warn(rid, f"the sketch names the technology {w}. A sketch stays free of technology.")
 
 
 def check_terms(m, report):
@@ -387,7 +363,7 @@ def check_stages(m, report):
 
 
 def check_values(m, report):
-    for coll in ("usecases", "terms", "requirements", "constraints"):
+    for coll in ("usecases", "terms", "requirements"):
         for rid, rec in m.items(coll):
             if "state" in rec and rec["state"] not in ITEM_STATES:
                 report.error(rid, f"state is {rec['state']!r}. Use {one_of(ITEM_STATES)}.")
@@ -401,7 +377,7 @@ def check_values(m, report):
 
 
 CHECKS = [check_ids, check_refs, check_coverage, check_neighbors, check_summaries,
-          check_marks, check_port_sides, check_reachability, check_statements,
+          check_marks, check_port_sides, check_reachability, check_requirements,
           check_shapes, check_terms, check_text_ids, check_names, check_questions,
           check_stages, check_values]
 

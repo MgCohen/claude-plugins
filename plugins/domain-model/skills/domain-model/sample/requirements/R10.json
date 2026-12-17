@@ -1,13 +1,9 @@
 {
-  "id": "T3",
-  "order": 3,
-  "kind": "quality",
-  "source": "UC4",
-  "state": "approved",
-  "element": "E6",
-  "usecase": "UC4",
+  "id": "R10",
+  "order": 10,
   "title": "A page arrives in 1 minute",
-  "statement": "The help desk MUST send the page to the on-call agent in less than 1 minute.",
+  "kind": "quality",
+  "statement": "The help desk SHALL send the page to the on-call agent in less than 1 minute.",
   "scenarios": [
     {
       "name": "Server stops",
@@ -16,5 +12,8 @@
         "the on-call agent gets a page in less than 1 minute"
       ]
     }
-  ]
+  ],
+  "element": "E6",
+  "usecase": "UC4",
+  "state": "approved"
 }

@@ -1,6 +1,6 @@
 ---
 name: domain-model
-description: Make or continue the domain model of a project, stage by stage, with a stop for the owner after each stage. The model is a set of records on a model page (an artifact with a database). Requirements and constraints use the OpenSpec form. Use it when the user asks to model a domain, to define a project, its use cases, elements, rules or vocabulary, or to continue or check a domain model.
+description: Make or continue the domain model of a project, stage by stage, with a stop for the owner after each stage. The model is a set of records on a model page (an artifact with a database). Requirements use the OpenSpec form. Use it when the user asks to model a domain, to define a project, its use cases, elements, rules or vocabulary, or to continue or check a domain model.
 ---
 
 # Domain model
@@ -38,7 +38,7 @@ The model is a set of records in the database of one model page. The page builds
 Do this one time at the start of each session, and again if a write fails on a version.
 
 1. Delete `<mirror>`. Export each collection with `ArtifactData` `list` and `out_dir: <mirror>`. Send all list calls in one message.
-   Collections: `model`, `usecases`, `neighbors`, `ports`, `keypoints`, `elements`, `terms`, `requirements`, `constraints`, `flows`, `questions`, `decisions`, `deferred`.
+   Collections: `model`, `usecases`, `neighbors`, `ports`, `keypoints`, `elements`, `terms`, `requirements`, `flows`, `questions`, `decisions`, `deferred`.
 2. Record the versions from the list results: `python -I <skill>/scripts/sync.py versions <mirror> model/meta=3 elements/E1=2 …`
 3. Read `<mirror>/model/meta.json`.
 
@@ -55,7 +55,7 @@ The current stage is the first stage in `meta.stages` with the value `reopened`.
 | 2 Outside | `stages/2-outside.md` |
 | 3 Inventory | `stages/3-inventory.md` |
 | 4 Elements | `stages/4-elements.md` |
-| 5 Rules | `stages/5-rules.md` |
+| 5 Requirements | `stages/5-requirements.md` |
 | 6 Inside | `stages/6-inside.md` |
 | 7 Close | `stages/7-close.md` |
 

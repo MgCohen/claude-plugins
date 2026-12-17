@@ -4,7 +4,7 @@
 
 - Collect first, then decide. Give names to elements last.
 - Never guess in silence. Write a question with a default, and show the default to the owner.
-- A decision, a requirement or a constraint is only what the owner agreed. A suggestion is a question.
+- A decision or a requirement is only what the owner agreed. A suggestion is a question.
 - Each rule needs one concrete example at minimum. An example with no result is a question.
 - Ask "what is missing?" at the end of each stage. A stage with zero questions is a warning sign.
 - Write the current design only. Changes go in the stage summary, not in the records.
@@ -50,20 +50,33 @@ Each shape has one tag. The tag tells the agent that builds the system how much 
 | `no-go` | Must not exist | Never build it |
 
 - Start each shape as `sketch`. Change the tag only when the owner agrees.
-- A `contract` shape has `traces`: one R, T or D ID at minimum.
-- A `sketch` names no product, store or framework, for example PostgreSQL or Marten. Such a name needs a `technology` constraint, and that needs a decision.
+- A `contract` shape has `traces`: one R or D ID at minimum.
+- A `sketch` names no product, store or framework, for example PostgreSQL or Marten. Such a name needs a decision.
 - `lang` is only the notation of the shape, for example C#. It is not a technology choice.
 - Shape limits: main fields only, no method bodies, about 10 lines. A key method is optional.
 
 ## OpenSpec form
 
-Requirements and constraints use the form of OpenSpec specs.
+Requirements use the form and the content rules of OpenSpec specs. A requirement is a behavior contract, not an implementation plan.
 
-- `statement`: one sentence, one behavior, one `SHALL` (requirement) or `MUST` (constraint). The behavior is observable from outside the element.
+- `statement`: one sentence, one behavior, one `SHALL` or `MUST`.
 - `scenarios`: one at minimum. Each has a `name`, an optional `given` list, one `when` event and a `then` list.
 - Give a scenario to each edge case and each error case. Use concrete values: "ticket 7", not "a ticket".
-- The "how" goes to the element shape, not to the statement.
-- A constraint has `kind`: `domain` (a rule of the business), `quality` (time, load, safety) or `technology` (a tool, a language, a store).
+- `kind`: `behavior` (the default), `domain` (a rule of the business) or `quality` (time, load, safety, reliability).
+
+Good content for a requirement:
+
+- Behavior that users or other systems see and use
+- Inputs, outputs and error cases
+- External limits: security, privacy, reliability, compatibility, time
+
+Not for a requirement:
+
+- Names of internal classes or methods
+- Libraries, frameworks, stores and languages: these are decisions
+- Implementation steps: these go to the element shapes and the flows
+
+**Quick test:** if the implementation can change and the visible behavior stays the same, the item is not a requirement. Make it a decision, a shape or a concern.
 
 Example:
 

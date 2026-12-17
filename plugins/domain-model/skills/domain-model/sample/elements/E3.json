@@ -12,7 +12,7 @@
     "title": "CommandHandler.cs",
     "traces": [
       "D1",
-      "T1"
+      "R8"
     ],
     "src": "public interface ICommandHandler\n{\n    Task<Result> Handle(TicketCommand command);\n}\n\npublic sealed record Result(bool Accepted, TicketId? Ticket, string? Reason = null);"
   },

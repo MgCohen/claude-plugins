@@ -24,7 +24,6 @@ An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. T
 | `elements` | `E1` | 3, 4 |
 | `terms` | `V1` | 3 to 7 |
 | `requirements` | `R1` | 5 |
-| `constraints` | `T1` | 5 |
 | `flows` | `F1` | 6 |
 | `questions` | `Q1` | all |
 | `decisions` | `D1` | all |
@@ -62,7 +61,7 @@ The text stays as the owner wrote it. The agent never edits it.
   "state": "approved" }
 ```
 
-- `needs`: the owner's words. Stage 5 makes requirements and constraints from them.
+- `needs`: the owner's words. Stage 5 makes requirements from them.
 
 ### `neighbors`
 
@@ -113,7 +112,7 @@ The text stays as the owner wrote it. The agent never edits it.
   - `done`: `context`, `shape` and `concerns` are written, and no open question names it.
   - `none`: deferred. A `deferred` record names it.
 - `summary`: 8 words maximum.
-- `shape.tag`: see [rules.md](rules.md#snippet-tags). `traces`: R, T or D IDs. Necessary for `contract`.
+- `shape.tag`: see [rules.md](rules.md#snippet-tags). `traces`: R or D IDs. Necessary for `contract`.
 - `links`: the arrows of the Inside graph. Relations between elements live only here.
 - `interactions`: an optional Mermaid graph about this element only.
 
@@ -136,21 +135,10 @@ The text stays as the owner wrote it. The agent never edits it.
   "element": "E4", "usecase": "UC3", "state": "approved" }
 ```
 
+- A requirement follows the OpenSpec form and the OpenSpec content rules (see `rules.md`). The page shows the requirements in one group for each element, as OpenSpec has one spec for each capability.
+- `kind`: `behavior` (the default, can be absent), `domain` (a rule of the business) or `quality` (time, load, safety, reliability).
 - `statement`: one sentence with one `SHALL` or `MUST`.
 - `scenarios`: one at minimum. `given` is optional. `when` is one event. `then` has one result at minimum.
-
-### `constraints`
-
-The same fields as `requirements`, and two more:
-
-```json
-{ "id": "T1", "kind": "quality", "source": "UC3", "…": "…" }
-```
-
-- `kind`: `domain`, `quality` or `technology`.
-- `source`: a use case ID, a decision ID, or a short text such as "operations".
-- A `technology` constraint needs `source` to be a decision ID.
-- `element` and `usecase` are optional for a constraint.
 
 ### `flows`
 
@@ -183,7 +171,7 @@ The same fields as `requirements`, and two more:
   "date": "2026-12-06", "source": "UC2" }
 ```
 
-- `source`: the ID of a use case, a question, a requirement or a constraint, or a short text such as "the team".
+- `source`: the ID of a use case, a question or a requirement, or a short text such as "the team".
 
 - Only what the owner agreed. A suggestion is a question.
 

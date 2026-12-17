@@ -2,7 +2,7 @@
   "name": "domain-model",
   "displayName": "Domain model",
   "version": "0.1.0",
-  "description": "Make a domain model stage by stage, with a stop for the owner after each stage. The model is a set of records on an artifact page that builds its tabs from them. Requirements and constraints use the OpenSpec form.",
+  "description": "Make a domain model stage by stage, with a stop for the owner after each stage. The model is a set of records on an artifact page that builds its tabs from them. Requirements use the OpenSpec form.",
   "author": {
     "name": "MgCohen"
   },

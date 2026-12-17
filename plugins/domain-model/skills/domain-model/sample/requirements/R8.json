@@ -1,12 +1,9 @@
 {
-  "id": "T1",
-  "order": 1,
-  "kind": "quality",
-  "source": "UC3",
-  "state": "approved",
-  "element": "E3",
+  "id": "R8",
+  "order": 8,
   "title": "A repeated command changes nothing",
-  "statement": "The help desk MUST give the first result again, with no change, for a command ID that it knows.",
+  "kind": "quality",
+  "statement": "The help desk SHALL give the first result again, with no change, for a command ID that it knows.",
   "scenarios": [
     {
       "name": "Same email two times",
@@ -19,5 +16,8 @@
         "command C1 was accepted"
       ]
     }
-  ]
+  ],
+  "element": "E3",
+  "usecase": "UC3",
+  "state": "approved"
 }

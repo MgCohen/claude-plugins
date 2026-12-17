@@ -2,7 +2,7 @@
 
 This plugin helps the owner of a project make a domain model in 8 stages. Claude does one stage, shows the result, asks, and stops until the owner approves.
 
-The model is a set of records with stable IDs on one model page: an artifact with a database. The page builds its tabs from the records, so a name lives in one record and the tabs cannot drift. Requirements and constraints use the OpenSpec form: one `SHALL` or `MUST` statement and GIVEN, WHEN and THEN scenarios.
+The model is a set of records with stable IDs on one model page: an artifact with a database. The page builds its tabs from the records, so a name lives in one record and the tabs cannot drift. Requirements use the OpenSpec form and content rules: one `SHALL` or `MUST` statement, GIVEN, WHEN and THEN scenarios, and no implementation details.
 
 ## Parts
 
@@ -19,7 +19,7 @@ The model is a set of records with stable IDs on one model page: an artifact wit
 
 ## Stages
 
-`0 Context → 1 Use cases → 2 Outside → 3 Inventory → 4 Elements → 5 Rules → 6 Inside → 7 Close`
+`0 Context → 1 Use cases → 2 Outside → 3 Inventory → 4 Elements → 5 Requirements → 6 Inside → 7 Close`
 
 ## Model page tabs
 
@@ -29,7 +29,7 @@ The model is a set of records with stable IDs on one model page: an artifact wit
 | Overview | Counts, `meta.stages`, `elements` |
 | Blackbox | `neighbors`, `ports`, `elements.links`, `flows`, `keypoints` |
 | Elements | One subtab for each record of `elements` |
-| Rules | `requirements`, `constraints` |
+| Requirements | `requirements`, in one group for each element |
 | Ledger | `questions`, `decisions`, `deferred`, `terms` |
 
 ## Check
