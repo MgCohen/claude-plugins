@@ -136,7 +136,7 @@ The text stays as the owner wrote it. The agent never edits it.
 ```
 
 - A requirement follows the OpenSpec form and the OpenSpec content rules (see `rules.md`). The page shows the requirements in one group for each element, as OpenSpec has one spec for each capability.
-- `kind`: `behavior` (the default, can be absent), `domain` (a rule of the business) or `quality` (time, load, safety, reliability).
+- `kind`: `behavior` (the default, can be absent), `domain` (a rule of the business) or `quality` (time, load, safety, reliability). The page shows the kind as a chip on each requirement.
 - `statement`: one sentence with one `SHALL` or `MUST`.
 - `scenarios`: one at minimum. `given` is optional. `when` is one event. `then` has one result at minimum.
 

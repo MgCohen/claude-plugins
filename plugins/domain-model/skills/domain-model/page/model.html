@@ -404,7 +404,7 @@ const TAGINFO={sketch:["info","Intent only. The agent may rename, split or repla
 const shapeBlocks=(sh,save)=>{if(!sh||!sh.src)return [];const tag=TAGINFO[sh.tag]?sh.tag:"sketch";const [kind,text]=TAGINFO[tag];const tr=(sh.traces||[]).length?` Traces: ${sh.traces.map(ref).join(", ")}.`:"";
  return [{t:"p",text:text+tr,chips:[{kind,text:tag}]},{t:"code",title:sh.title||"Shape",lang:sh.lang||"",hl:sh.lang,src:sh.src,save}];};
 const ruleItem=(r,coll)=>{
- return {id:r.id,title:r.title,chips:r.kind&&r.kind!=="behavior"?[{kind:"info",text:r.kind,tag:true}]:undefined,tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[{t:"p",text:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**")},...(r.scenarios||[]).map(x=>({t:"scen",...x}))]};};
+ return {id:r.id,title:r.title,chips:[{kind:"info",text:r.kind||"behavior",tag:true}],tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[{t:"p",text:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**")},...(r.scenarios||[]).map(x=>({t:"scen",...x}))]};};
 
 /* graphs */
 const outsideGraph=()=>{const L=["flowchart LR",`  SYS["${q(sysName())}"]`];all("neighbors").forEach(n=>{L.push(`  ${n.id}["${q(n.name)}"]`);if(n.sends)L.push(`  ${n.id} -->|"${q(n.sends)}"| SYS`);if(n.gets)L.push(`  SYS -->|"${q(n.gets)}"| ${n.id}`);});L.push("  classDef core stroke:#2a5bd7,stroke-width:3px,font-weight:bold","  class SYS core");return L.join("\n");};
