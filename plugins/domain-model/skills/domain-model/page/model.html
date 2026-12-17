@@ -482,14 +482,11 @@ function mainTab(){const m=META||{},i=m.idea||{},c=CTX;
 const STMK={approved:"done",open:"prog",reopened:"you",todo:"none"};
 function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),openQ=all("questions").filter(x=>(x.state||"open")==="open").length;
  const rows=STAGES.map((n,i)=>[String(i),n,{mark:STMK[st[i]]||"none"},st[i]||"todo"]);
- const inv=[];["input","middle","output"].forEach(side=>els.filter(e=>e.side===side).forEach(e=>inv.push([e.id,e.name,SIDE[side],{mark:e.mark||"plan"},e.summary||""])));
- return {id:"overview",label:"Overview",blocks:[{t:"p",text:"The model in short: the counts, the stage of the work, and the inventory of elements from input to output.",guide:"overview"},
+ return {id:"overview",label:"Overview",blocks:[{t:"p",text:"The model in short: the counts, the coverage of each use case, and the stage of the work.",guide:"overview"},
   {t:"stats",items:[{v:all("usecases").length,l:"Use cases"},{v:els.length,l:"Elements"},{v:all("requirements").length,l:"Requirements"},{v:openQ,l:"Open questions"}]},
   {t:"h2",text:"Coverage · each use case, with its elements, requirements and flows",guide:"coverage"},{t:"table",head:["ID","Use case","Elements","Requirements","Flows","State"],rows:all("usecases").map(u=>{const e=els.filter(x=>(x.usecases||[]).includes(u.id)).map(x=>x.id),r=all("requirements").filter(x=>x.usecase===u.id).length,f=all("flows").filter(x=>x.usecase===u.id).length;return [u.id,u.title,e.join(", ")||"none",String(r),String(f),{mark:e.length&&r?"done":"you"}];})},
   {t:"h2",text:"Stages · one owner approval for each stage",guide:"stages"},{t:"table",head:["Stage","Name","Mark","State"],rows},
-  {t:"h2",text:"Inventory · all elements, from input to output",guide:"inventory"},
-  {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
-  {t:"table",head:["ID","Element","Side","State","What it is"],rows:inv}]};}
+ ]};}
 function blackboxTab(){
  const side=(area,cap,src,gg,kg,kt)=>{const fl=all("flows").filter(f=>(f.area||"inside")===area),dg=fl.filter(f=>f.diagram),cs=fl.filter(f=>!f.diagram&&f.src),nm=f=>`${f.title}${f.usecase?` (${f.usecase})`:""}`;
   return [{t:"graph",cap,guide:gg,src},
@@ -500,8 +497,12 @@ function blackboxTab(){
   subtabs:[{id:"outside",label:"Outside",panel:"card",blocks:side("outside","Outside · the neighbors around one box",outsideGraph(),"outsidegraph","outsidekp","Key points of the border")},
    {id:"inside",label:"Inside",panel:"card",blocks:side("inside","Inside · border inputs at the left, border outputs at the right",insideGraph(),"insidegraph","insidekp","Key points of the inside")}]};}
 function elementsTab(){const els=all("elements");
- return {id:"elements",label:"Elements",blocks:[{t:"p",text:"One subtab for each element, from input to output. Each subtab has the same parts.",guide:"elements"}],
-  subtabs:els.map((e,i)=>{const rules=all("requirements").filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
+ const inv=[];["input","middle","output"].forEach(side=>els.filter(e=>e.side===side).forEach(e=>inv.push([e.id,e.name,SIDE[side],{mark:e.mark||"plan"},e.summary||""])));
+ const invTab={id:"inventory",label:"Inventory",panel:"card",blocks:[{t:"h2",text:"Inventory · all elements, from input to output",guide:"inventory"},
+  {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
+  {t:"table",head:["ID","Element","Side","State","What it is"],rows:inv}]};
+ return {id:"elements",label:"Elements",blocks:[{t:"p",text:"The inventory of all elements, then one subtab for each element, from input to output. Each element subtab has the same parts.",guide:"elements"}],
+  subtabs:[invTab,...els.map((e,i)=>{const rules=all("requirements").filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
    const qs=all("questions").filter(x=>x.element===e.id&&(x.state||"open")==="open").map(x=>`**${x.id}** ${x.title}. Default: ${x.default||"none"}`);
    const dfr=all("deferred").filter(x=>x.element===e.id).map(x=>`**${x.id}** ${x.title}`);
    const ucs=(e.usecases||[]).map(ref);
@@ -509,7 +510,7 @@ function elementsTab(){const els=all("elements");
     ...lab("Context",pb(e.context)),...lab("Shape",shapeBlocks(e.shape,{coll:"elements",id:e.id,path:["shape","src"]})),...lab("Concerns",ulb(e.concerns)),
     ...lab("Requirements",ulb(rules)),...lab("Use cases",ulb(ucs)),
     ...lab("Interactions",e.interactions&&e.interactions.src?[{t:"graph",cap:e.interactions.cap,src:e.interactions.src}]:[]),
-    ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))].map(b=>b.t==="label"?{...b,guide:1}:b)};})};}
+    ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))].map(b=>b.t==="label"?{...b,guide:1}:b)};})]};}
 function rulesTab(){const rq=all("requirements"),els=all("elements"),known=new Set(els.map(e=>e.id));
  const group=(title,sub,l)=>({title,sub,chips:[{kind:"info",text:String(l.length)}],open:true,blocks:[{t:"fold",items:l.map(r=>ruleItem(r,"requirements"))}]});
  const groups=els.map(e=>{const l=rq.filter(r=>r.element===e.id);return l.length?group(e.name,e.summary,l):null;}).filter(Boolean);
@@ -520,10 +521,9 @@ function designTab(){const ds=all("decisions");
   blocks:[...lab("Decision",pb(d.text)),...lab("Alternatives",ulb((d.alternatives||[]).map(a=>`**${a.option}:** ${a.reason}`))),...lab("Elements",pb((d.elements||[]).map(ref).join(", ")||"All elements"))]});
  const KD=[["architecture","Architecture","Structure, patterns and data flow"],["technology","Technology","Products, stores, frameworks and languages"],["guideline","Guidelines","Rules for how to write the code"]];
  const groups=KD.map(([k,t,sub])=>{const l=ds.filter(d=>(d.kind||"architecture")===k);return l.length?{title:t,sub,guide:k,chips:[{kind:"info",text:String(l.length)}],open:true,blocks:[{t:"fold",items:l.map(item)}]}:null;}).filter(Boolean);
- const risks=all("risks").map(r=>{const at=[r.decision,...(r.elements||[])].filter(Boolean);return `**${r.title}** → ${r.mitigation||""}${at.length?` (${at.join(", ")})`:""}`;});
- return {id:"design",label:"Design",blocks:[{t:"p",text:"How the system is built, in the parts of an OpenSpec design: the decisions with their alternatives, then the risks with their mitigation. The requirements say what the system does; this tab says how."},
-  {t:"h2",text:"Decisions · one group for each kind",guide:"design"},{t:"fold",items:groups},
-  {t:"h2",text:"Risks / Trade-offs · risk → mitigation",guide:"risks"},...(risks.length?[{t:"card",blocks:ulb(risks)}]:[])]};}
+ const rk=all("risks").map(r=>({id:r.id,title:r.title,sub:`Mitigation: ${r.mitigation||""}`,blocks:[...lab("Mitigation",pb(r.mitigation)),...lab("Decision",pb(r.decision?ref(r.decision):"")),...lab("Elements",pb((r.elements||[]).map(ref).join(", ")||"All elements"))]}));
+ if(rk.length)groups.push({title:"Risks / Trade-offs",sub:"What can go wrong, and the mitigation",guide:"risks",chips:[{kind:"info",text:String(rk.length)}],open:true,blocks:[{t:"fold",items:rk}]});
+ return {id:"design",label:"Design",blocks:[{t:"p",text:"How the system is built, in the parts of an OpenSpec design: the decisions with their alternatives, then the risks with their mitigation. The requirements say what the system does; this tab says how.",guide:"design"},{t:"fold",items:groups}]};}
 function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="closed"&&x.state!=="accepted"),done=qs.filter(x=>x.state==="closed"||x.state==="accepted");
  const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:x.state==="accepted"?`Default kept: ${x.default||""}`:`Default: ${x.default||"none"}`,mark:x.state==="open"||!x.state?"you":"done",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
  const qList=open.map(qItem);if(done.length)qList.push({title:"Answered questions",sub:`${done.length} answered`,blocks:[{t:"fold",items:done.map(qItem)}]});
@@ -539,7 +539,7 @@ function render(){
  if(META){document.getElementById("eyebrow").textContent=META.eyebrow||"";document.getElementById("title").textContent=META.title||"";const ld=document.getElementById("lead");ld.replaceChildren();rich(ld,META.lead);document.title=META.title||document.title;}
  const open=[...host.querySelectorAll("details")].map(d=>d.open);
  host.querySelectorAll("nav[data-sub]").forEach(n=>{const b=n.querySelector('[aria-selected="true"]');if(b)subSel[n.dataset.key]=b.dataset.s;});
- const list=[mainTab(),overviewTab(),blackboxTab(),elementsTab(),rulesTab(),designTab(),ledgerTab()];
+ const list=[mainTab(),overviewTab(),designTab(),blackboxTab(),elementsTab(),rulesTab(),ledgerTab()];
  tabs.replaceChildren(...list.map(t=>{const b=h("button",null,t.label);b.setAttribute("role","tab");b.dataset.t=t.id;return b;}));
  const secs=list.map(t=>{const s=h("section","tab");s.dataset.p=t.id;s.hidden=true;blocks(s,t.blocks);
   if(t.subtabs&&t.subtabs.length){const n=h("nav","tabs");n.dataset.sub="";n.dataset.key=t.id;n.style.marginTop="0";

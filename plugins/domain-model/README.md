@@ -26,11 +26,11 @@ The model is a set of records with stable IDs on one model page: an artifact wit
 | Tab | Built from |
 |---|---|
 | Main | `model/meta`, `usecases`, `model/context` |
-| Overview | Counts, `meta.stages`, `elements` |
-| Blackbox | `neighbors`, `ports`, `elements.links`, `flows`, `keypoints` |
-| Elements | One subtab for each record of `elements` |
-| Requirements | `requirements`, in one group for each element |
+| Overview | Counts, coverage of each use case, `meta.stages` |
 | Design | `decisions` (architecture, technology, guidelines, with alternatives), `risks` |
+| Blackbox | `neighbors`, `ports`, `elements.links`, `flows`, `keypoints` |
+| Elements | An inventory subtab, then one subtab for each record of `elements` |
+| Requirements | `requirements`, in one group for each element |
 | Ledger | `questions`, `deferred`, `terms` |
 
 ## Check
