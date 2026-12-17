@@ -14,6 +14,9 @@ Collect the owner's raw context before the model starts.
 
 ## Ask
 
+These are check questions: ask them in chat only (see `rules.md`).
+
+
 - What is the system for, in one sentence?
 - What is not part of it?
 - Who and what uses it: people, tools, other systems?

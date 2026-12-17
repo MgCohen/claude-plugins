@@ -8,7 +8,7 @@ List all elements, from input to output, also the planned ones.
 
 ## Do
 
-1. Write one `elements` record for each element: `name`, `side`, `mark`, `summary` (8 words maximum), `usecases`, `order` (input first, output last).
+1. Write one `elements` record for each element: `name`, `side`, `summary` (8 words maximum), `usecases`, `order` (input first, output last). Set `mark: plan`, or `mark: none` with a `deferred` record.
 2. Give each element a first shape with `tag: sketch`, if its shape is clear. Main fields only.
 3. Set `element` on each port.
 4. Add the terms that the model already uses and that have a special meaning. State `proposed`.

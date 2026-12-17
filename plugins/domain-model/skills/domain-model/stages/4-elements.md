@@ -21,9 +21,9 @@ For each element, write:
 - `concerns`: 2 to 4 rules that are easy to break.
 - `links`: the elements that it sends to or changes, with one verb each.
 - `interactions`: only when a graph shows relations that text cannot.
-- `mark`: `done`, `you` (waits for an answer) or `prog` (clarity stops here).
+- `mark`: `done` when the element is complete, or `you` when clarity stops here.
 
-Where clarity stops, write a question with a default and `element` set. Do not guess.
+Where clarity stops, write a model question with a default and `element` set. Do not guess. When the question closes, change the element and set `mark: done`.
 
 ## Ask
 
@@ -38,7 +38,7 @@ Wait for the OK after each side.
 
 - Each element that is not deferred has `context`, `shape` and `concerns`.
 - Each `contract` shape has `traces`.
-- Each `prog` element has an open question.
+- Each `you` element has an open question. Each `done` element has none.
 
 ## Writes
 

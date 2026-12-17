@@ -42,7 +42,9 @@ ITEM_STATES = ["proposed", "uncertain", "approved"]
 STAGE_STATES = ["todo", "open", "approved", "reopened"]
 TAGS = ["sketch", "shape", "contract", "no-go"]
 COMMON_WORDS = {"One", "The", "And", "For", "With", "Only", "All", "Each", "Use", "Not", "Our"}
+MARKS = ["done", "you", "plan", "none"]
 ID_RE = re.compile(r"([A-Z]+)\d+")
+TEXT_ID_RE = re.compile(r"\b(?:UC|[NPKEVRTFQDX])\d+\b")
 
 
 class Report:
@@ -60,8 +62,9 @@ class Report:
 
 
 class Model:
-    def __init__(self, recs, scope):
-        self.recs, self.scope = recs, scope
+    def __init__(self, recs, last):
+        self.recs, self.last = recs, last
+        self.scope = {c for c, s in STAGE.items() if s <= last}
 
     def items(self, coll):
         return list(self.recs.get(coll, {}).items()) if coll in self.scope else []
@@ -140,10 +143,11 @@ def check_refs(m, report):
         for rid, rec in m.items(coll):
             for value in values_at(rec, path):
                 check_ref(m, report, rid, path, value, prefixes)
-    for rid, rec in m.items("constraints"):
-        source = str(rec.get("source", ""))
-        if ID_RE.fullmatch(source):
-            check_ref(m, report, rid, "source", source, ["UC", "D"])
+    for coll, prefixes in (("constraints", ["UC", "D"]), ("decisions", ["UC", "Q", "R", "T"])):
+        for rid, rec in m.items(coll):
+            source = str(rec.get("source", ""))
+            if ID_RE.fullmatch(source):
+                check_ref(m, report, rid, "source", source, prefixes)
 
 
 def check_coverage(m, report):
@@ -168,6 +172,85 @@ def check_coverage(m, report):
     for rid, e in elements.items():
         if e.get("side") == "input" and rid not in in_ports | linked:
             report.warn(rid, "this input element has no in-port and no link from another element.")
+
+
+def check_neighbors(m, report):
+    if "neighbors" not in m.scope:
+        return
+    used = {uc for _, n in m.items("neighbors") for uc in n.get("usecases") or []}
+    for rid, _ in m.items("usecases"):
+        if rid not in used:
+            report.warn(rid, "no neighbor has this use case.")
+
+
+def check_summaries(m, report):
+    for rid, e in m.items("elements"):
+        words = len(str(e.get("summary", "")).split())
+        if words > 8:
+            report.warn(rid, f"the summary has {words} words. Use 8 words or fewer.")
+
+
+def check_marks(m, report):
+    if "questions" not in m.scope:
+        return
+    elements = dict(m.items("elements"))
+    asked = {}
+    for qid, q in m.items("questions"):
+        if q.get("state") == "open" and q.get("element"):
+            asked.setdefault(q["element"], []).append(qid)
+    for rid, e in elements.items():
+        if e.get("mark") == "you" and rid not in asked:
+            report.error(rid, "the mark is 'you', but no open question names this element.")
+    for eid, qids in asked.items():
+        mark = elements.get(eid, {}).get("mark")
+        if eid in elements and mark not in ("you", "none"):
+            for qid in qids:
+                report.warn(qid, f"this open question names {eid}, but the mark of {eid} is {mark!r}, not 'you'.")
+
+
+def check_port_sides(m, report):
+    elements = dict(m.items("elements"))
+    for rid, p in m.items("ports"):
+        side = elements.get(p.get("element"), {}).get("side")
+        if (p.get("dir"), side) in {("out", "input"), ("in", "output")}:
+            report.warn(rid, f"this {p['dir']} port goes to {p['element']}, which has side {side!r}.")
+
+
+def check_reachability(m, report):
+    if m.last < 6:
+        return
+    elements = {rid: e for rid, e in m.items("elements") if e.get("mark") != "none"}
+    ends = {p.get("element") for _, p in m.items("ports") if p.get("dir") == "out"}
+    for rid, p in m.items("ports"):
+        start = p.get("element")
+        if p.get("dir") != "in" or start not in elements:
+            continue
+        seen, todo = set(), [start]
+        while todo:
+            eid = todo.pop()
+            if eid in seen or eid not in elements:
+                continue
+            seen.add(eid)
+            todo.extend(values_at(elements[eid], "links.to"))
+        if not seen & ends:
+            report.warn(rid, f"no out-port element can be reached from {start} through the element links.")
+
+
+def check_text_ids(m, report):
+    known = {rid for recs in m.recs.values() for rid in recs}
+    for coll in sorted(m.scope):
+        for rid, rec in m.items(coll):
+            if (coll, rid) == ("model", "context"):
+                continue
+            for path, text in walk_strings(rec):
+                # Code can contain names such as E2 or T1 that are not record IDs.
+                if path in ("id", "shape.src") or (coll, path) == ("flows", "src"):
+                    continue
+                # A value that is only an ID is a relation, and check_refs checks it.
+                if ID_RE.fullmatch(text):
+                    continue
+                for token in sorted(set(TEXT_ID_RE.findall(text)) - known):
+                    report.warn(rid, f"{path} names {token}, but no record has this ID.")
 
 
 def check_statements(m, report):
@@ -276,8 +359,11 @@ def check_questions(m, report):
         elif state == "closed":
             if not q.get("answer"):
                 report.error(rid, "a closed question needs an answer.")
+        elif state == "accepted":
+            if not q.get("default"):
+                report.error(rid, "an accepted question needs a default.")
         else:
-            report.error(rid, f"state is {state!r}. Use open or closed.")
+            report.error(rid, f"state is {state!r}. Use open, closed or accepted.")
     if open_count > 10:
         report.warn("questions", f"{open_count} questions are open. Close some before the next stage.")
 
@@ -305,7 +391,7 @@ def check_values(m, report):
         for rid, rec in m.items(coll):
             if "state" in rec and rec["state"] not in ITEM_STATES:
                 report.error(rid, f"state is {rec['state']!r}. Use {one_of(ITEM_STATES)}.")
-    rules = [("elements", "mark", ["done", "you", "prog", "plan", "none"]),
+    rules = [("elements", "mark", MARKS),
              ("elements", "side", ["input", "middle", "output"]),
              ("ports", "dir", ["in", "out"])]
     for coll, field, choices in rules:
@@ -314,8 +400,10 @@ def check_values(m, report):
                 report.error(rid, f"{field} is {rec.get(field)!r}. Use {one_of(choices)}.")
 
 
-CHECKS = [check_ids, check_refs, check_coverage, check_statements, check_shapes,
-          check_terms, check_names, check_questions, check_stages, check_values]
+CHECKS = [check_ids, check_refs, check_coverage, check_neighbors, check_summaries,
+          check_marks, check_port_sides, check_reachability, check_statements,
+          check_shapes, check_terms, check_text_ids, check_names, check_questions,
+          check_stages, check_values]
 
 
 def main():
@@ -327,8 +415,7 @@ def main():
         parser.error(f"{args.dir} is not a folder.")
     report = Report()
     recs = load(args.dir, report)
-    last = 7 if args.stage is None else args.stage
-    model = Model(recs, {c for c, s in STAGE.items() if s <= last})
+    model = Model(recs, 7 if args.stage is None else args.stage)
     for check in CHECKS:
         check(model, report)
     for line in report.lines:

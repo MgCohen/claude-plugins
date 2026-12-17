@@ -8,8 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-/* House style starter. Copy this file, keep the CSS and the script, and replace the content.
-   Rules: artifacts.md. Decisions: house-style-decisions.md. */
+/* Domain model page: house style CSS. Do not edit this page for a model: the skill writes records only. */
 :root{
   --bg:#e9ecf1;--surface:#ffffff;--fg:#1b2130;--muted:#5b6475;--line:#dde1e8;--code-in:#eef0f4;--code-bg:#11141b;
   --accent:#2a5bd7;--accent-soft:#e6edfc;--ok:#1f7a4d;--ok-soft:#e3f3ea;--warn:#9a5b00;--warn-soft:#fbefd9;--bad:#b4232c;--bad-soft:#fbe5e6;
@@ -428,14 +427,14 @@ function mainTab(){const m=META||{},i=m.idea||{},s=m.situation,x=m.expectations,
   {t:"h2",text:"Use cases · the system in different surroundings"},{t:"p",text:"Each use case is one way that other systems use the system. The surroundings change, but the inside stays the same."},
   {t:"fold",items:ucs},...dump]};}
 const STMK={approved:"done",open:"prog",reopened:"you",todo:"none"};
-function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),openQ=all("questions").filter(x=>x.state!=="closed").length;
+function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),openQ=all("questions").filter(x=>(x.state||"open")==="open").length;
  const rows=STAGES.map((n,i)=>[String(i),n,{mark:STMK[st[i]]||"none"},st[i]||"todo"]);
  const inv=[];["input","middle","output"].forEach(side=>els.filter(e=>e.side===side).forEach(e=>inv.push([e.id,e.name,SIDE[side],{mark:e.mark||"plan"},e.summary||""])));
  return {id:"overview",label:"Overview",blocks:[{t:"p",text:"The model in short: the counts, the stage of the work, and the inventory of elements from input to output."},
   {t:"stats",items:[{v:all("usecases").length,l:"Use cases"},{v:els.length,l:"Elements"},{v:all("requirements").length+all("constraints").length,l:"Rules"},{v:openQ,l:"Open questions"}]},
   {t:"h2",text:"Stages · one owner approval for each stage"},{t:"table",head:["Stage","Name","Mark","State"],rows},
   {t:"h2",text:"Inventory · all elements, from input to output"},
-  {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Waits for an answer"},{mark:"prog",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
+  {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
   {t:"table",head:["ID","Element","Side","State","What it is"],rows:inv}]};}
 function blackboxTab(){const flows=all("flows").map(f=>[{t:"code",title:`Call stack · ${f.title}${f.usecase?` (${f.usecase})`:""}`,lang:"",src:f.src},...lab("If a step fails",ulb(f.failures))]).flat();
  return {id:"blackbox",label:"Blackbox",blocks:[{t:"p",text:`Outside shows the ${sysName().toLowerCase()} as one box with its neighbors. Inside shows only the system, from border input to border output.`}],
@@ -444,7 +443,7 @@ function blackboxTab(){const flows=all("flows").map(f=>[{t:"code",title:`Call st
 function elementsTab(){const els=all("elements");
  return {id:"elements",label:"Elements",blocks:[{t:"p",text:"One subtab for each element, from input to output. Each subtab has the same parts."}],
   subtabs:els.map((e,i)=>{const rules=[...all("requirements"),...all("constraints")].filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
-   const qs=all("questions").filter(x=>x.element===e.id&&x.state!=="closed").map(x=>`**${x.id}** ${x.title}. Default: ${x.default||"none"}`);
+   const qs=all("questions").filter(x=>x.element===e.id&&(x.state||"open")==="open").map(x=>`**${x.id}** ${x.title}. Default: ${x.default||"none"}`);
    const dfr=all("deferred").filter(x=>x.element===e.id).map(x=>`**${x.id}** ${x.title}`);
    const ucs=(e.usecases||[]).map(ref);
    return {id:e.id,label:e.name,panel:"card",blocks:[{t:"h2",text:`${i+1} · ${e.name}`},{t:"p",text:e.summary||"",chips:[{kind:"info",text:SIDE[e.side]||e.side||"side?"}],mark:e.mark},
@@ -456,8 +455,8 @@ function rulesTab(){const rq=all("requirements"),cs=all("constraints");
  const kinds=["domain","quality","technology"].map(k=>{const l=cs.filter(c=>c.kind===k);return l.length?{title:k[0].toUpperCase()+k.slice(1),sub:`${l.length} constraints`,blocks:[{t:"fold",items:l.map(ruleItem)}]}:null;}).filter(Boolean);
  return {id:"rules",label:"Rules",blocks:[{t:"p",text:"Requirements and constraints in OpenSpec form: one SHALL or MUST statement, then scenarios with GIVEN, WHEN and THEN."}],
   subtabs:[{id:"requirements",label:"Requirements",blocks:[{t:"fold",items:rq.map(ruleItem)}]},{id:"constraints",label:"Constraints",blocks:[{t:"fold",items:kinds}]}]};}
-function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="closed"),done=qs.filter(x=>x.state==="closed");
- const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:`Default: ${x.default||"none"}`,mark:x.state==="closed"?"done":"you",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
+function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="closed"&&x.state!=="accepted"),done=qs.filter(x=>x.state==="closed"||x.state==="accepted");
+ const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:x.state==="accepted"?`Default kept: ${x.default||""}`:`Default: ${x.default||"none"}`,mark:x.state==="open"||!x.state?"you":"done",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
  const qList=open.map(qItem);if(done.length)qList.push({title:"Answered questions",sub:`${done.length} answered`,blocks:[{t:"fold",items:done.map(qItem)}]});
  const terms=all("terms").map(v=>[v.term,v.meaning,(v.avoid||[]).join(", "),{tag:v.state,save:{coll:"terms",id:v.id,path:["state"]}}]);
  return {id:"ledger",label:"Ledger",blocks:[{t:"p",text:"The lists for the full model: no single element owns their items."}],

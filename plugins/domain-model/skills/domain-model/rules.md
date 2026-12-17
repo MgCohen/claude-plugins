@@ -21,7 +21,16 @@ Ask each question in chat, as text. Put all open questions one below the other.
 - Default: <what the model uses until you answer>
 ```
 
-Write each question as a `questions` record too, with the same ID, `default` and `options`. When the owner answers, set `state: closed` and `answer`. Then change the records that the answer affects.
+Two kinds of questions:
+
+- **Check questions** ask the owner to confirm the work of the stage, for example "Is the element list complete?". Ask them in chat only. They have no ID and no record.
+- **Model questions** are about an unknown in the domain. Each one gets a `questions` record with the same ID, a `default` and `options`. Set `element` when one element waits for the answer.
+
+When the owner answers a model question:
+
+1. Set `state: closed` and `answer`. If the owner keeps the default, set `state: accepted` instead.
+2. Put the answer where it belongs: a change to records of the current stage, a `decisions` record with `source` = the question ID, or a note in `model/context` (stage 0 only).
+3. If the answer changes an approved stage, set that stage to `reopened`.
 
 ## Vocabulary
 
@@ -42,7 +51,8 @@ Each shape has one tag. The tag tells the agent that builds the system how much 
 
 - Start each shape as `sketch`. Change the tag only when the owner agrees.
 - A `contract` shape has `traces`: one R, T or D ID at minimum.
-- A `sketch` names no technology. A technology needs a `technology` constraint, and that needs a decision.
+- A `sketch` names no product, store or framework, for example PostgreSQL or Marten. Such a name needs a `technology` constraint, and that needs a decision.
+- `lang` is only the notation of the shape, for example C#. It is not a technology choice.
 - Shape limits: main fields only, no method bodies, about 10 lines. A key method is optional.
 
 ## OpenSpec form

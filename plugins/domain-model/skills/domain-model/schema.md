@@ -2,7 +2,7 @@
 
 A model is a set of records in the database of one model page. Each record is one document. The document ID is the record ID. Relations use IDs, never names. The page builds all tabs from these records.
 
-An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. The sample in `sample/` uses the same layout, so `check.py` reads both.
+An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. The local mirror of the skill and the sample in `sample/` use the same layout, so `check.py` and `sync.py` read all three. Files and folders that start with `_` are not records.
 
 ## General rules
 
@@ -42,6 +42,7 @@ An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. T
 ```
 
 - `system`: the name of the system box on the graphs.
+- `lead`: 1 to 3 sentences under the page title: what the system does. Stage 1 writes it.
 - `stages`: one value for each stage `0` to `7`: `todo`, `open`, `approved` or `reopened`.
 
 ### `model/context`
@@ -69,6 +70,7 @@ The text stays as the owner wrote it. The agent never edits it.
 { "id": "N2", "order": 2, "name": "Mail gateway", "sends": "commands", "gets": "", "usecases": ["UC3"] }
 ```
 
+- A neighbor is the person, tool or system that touches the border. If a person uses an app, the app is the neighbor, and the person is in the use case.
 - `sends`: the label of the arrow to the system. `gets`: the label of the arrow back. One of the two can be empty.
 
 ### `ports`
@@ -105,7 +107,11 @@ The text stays as the owner wrote it. The agent never edits it.
 ```
 
 - `side`: `input`, `middle` or `output`.
-- `mark`: `done`, `you` (waits for an answer), `prog` (clarity stops here), `plan` (planned) or `none` (deferred).
+- `mark`: the state of the element.
+  - `plan`: listed, not written yet. Stage 3 sets it.
+  - `you`: clarity stops here. An open question has `element` = this ID.
+  - `done`: `context`, `shape` and `concerns` are written, and no open question names it.
+  - `none`: deferred. A `deferred` record names it.
 - `summary`: 8 words maximum.
 - `shape.tag`: see [rules.md](rules.md#snippet-tags). `traces`: R, T or D IDs. Necessary for `contract`.
 - `links`: the arrows of the Inside graph. Relations between elements live only here.
@@ -166,7 +172,8 @@ The same fields as `requirements`, and two more:
   "element": "E7", "state": "open", "answer": "" }
 ```
 
-- `state`: `open` or `closed`. A closed question has an `answer`, and the answer goes to a decision, a requirement or a constraint.
+- `state`: `open`, `closed` (the owner answered: `answer` is necessary) or `accepted` (the owner keeps the default).
+- Only model questions get a record. Check questions stay in chat (see `rules.md`).
 - `element` is optional. Without it, the question is global.
 
 ### `decisions`
@@ -175,6 +182,8 @@ The same fields as `requirements`, and two more:
 { "id": "D1", "order": 1, "title": "Only commands change a ticket", "text": "…",
   "date": "2026-12-06", "source": "UC2" }
 ```
+
+- `source`: the ID of a use case, a question, a requirement or a constraint, or a short text such as "the team".
 
 - Only what the owner agreed. A suggestion is a question.
 

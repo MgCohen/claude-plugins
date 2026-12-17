@@ -13,6 +13,7 @@ The model is a set of records with stable IDs on one model page: an artifact wit
 | Rules | `skills/domain-model/rules.md` | Facilitator rules, question form, snippet tags, OpenSpec form |
 | Schema | `skills/domain-model/schema.md` | The record collections and their fields |
 | Check | `skills/domain-model/scripts/check.py` | Consistency checks on exported records |
+| Sync | `skills/domain-model/scripts/sync.py` | The local mirror of the records, and the batch writes for each change |
 | Model page | `skills/domain-model/page/model.html` | The page that builds the tabs from the records |
 | Sample | `skills/domain-model/sample/` | A help desk model as records |
 
