@@ -340,6 +340,8 @@ window.__mount=keep=>{window.__m1();subs(keep);subTop();draw();};
    proposed) and the source of an element shape (Edit, Save). Both write the record. */
 const COLLS=["usecases","neighbors","ports","keypoints","elements","terms","requirements","constraints","flows","questions","decisions","deferred"];
 const STAGES=["Context","Use cases","Outside","Inventory","Elements","Rules","Inside","Close"];
+/* scenario block: one row for each GIVEN, WHEN, THEN and AND, as in an OpenSpec scenario */
+document.head.append(Object.assign(document.createElement("style"),{textContent:".scn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.scn .sh{display:flex;gap:8px;align-items:baseline;font-size:14px}.scn .sh span{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gwt{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align-items:baseline;font-size:14px}.gwt .kw{font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);text-align:right}.gwt .kw.and{color:var(--muted)}.fl .tt small b{display:inline;font:inherit;font-weight:600;color:var(--fg)}"}));
 const host=document.getElementById("content"),tabs=document.getElementById("tabs");
 const h=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;};
 const word=s=>String(s||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
@@ -379,7 +381,10 @@ const R={
  stats:b=>{const e=h("div","stats");(b.items||[]).forEach(x=>{const s=h("div","stat");s.append(h("b",null,x.v),h("span",null,x.l));e.append(s);});return e;},
  marks:b=>{const e=h("div","marks"),d=h("div");d.append(h("em",null,b.label));(b.items||[]).forEach(x=>{const s=h("span");s.append(mk(x.mark),x.text);d.append(s);});e.append(d);return e;},
  table:b=>{const w=h("div","tw"),t=h("table"),hd=h("thead"),hr=h("tr"),bd=h("tbody");(b.head||[]).forEach(x=>hr.append(h("th",null,x)));hd.append(hr);(b.rows||[]).forEach(r=>{const tr=h("tr");r.forEach(c=>{const td=h("td");if(c&&typeof c==="object"&&"tag" in c)td.append(tagEl(c.tag,c.save));else if(c&&typeof c==="object")td.append(mk(c.mark));else rich(td,c);tr.append(td);});bd.append(tr);});t.append(hd,bd);w.append(t);return w;},
- fold:b=>{const e=h("div","fl");(b.items||[]).forEach(x=>{const d=h("details");d.open=!!x.open;const s=h("summary");if(x.id)s.append(h("span","id",x.id));const tt=h("span","tt");tt.append(rich(h("b"),x.title));if(x.sub)tt.append(rich(h("small"),x.sub));s.append(tt);const c=chips(x);if(c)s.append(c);d.append(s,blocks(h("div","body"),x.blocks));e.append(d);});return e;},
+ fold:b=>{const e=h("div","fl");(b.items||[]).forEach(x=>{const d=h("details");d.open=!!x.open;const s=h("summary");if(x.id)s.append(h("span","id",x.id));const tt=h("span","tt");tt.append(rich(h("b"),x.title));if(x.sub)tt.append(rich(h("small"),x.sub));s.append(tt);const c=chips(x);if(c)s.append(c);if(x.tag)s.append(tagEl(x.tag.v,x.tag.save));d.append(s,blocks(h("div","body"),x.blocks));e.append(d);});return e;},
+ scen:b=>{const e=h("div","scn"),hd=h("div","sh");hd.append(h("span",null,"Scenario"),rich(h("b"),b.name||""));const g=h("div","gwt");
+  const row=(k,t)=>{g.append(h("span","kw"+(k==="AND"?" and":""),k),rich(h("span"),t));};
+  (b.given||[]).forEach((x,i)=>row(i?"AND":"GIVEN",x));if(b.when)row("WHEN",b.when);(b.then||[]).forEach((x,i)=>row(i?"AND":"THEN",x));e.append(hd,g);return e;},
 };
 function blocks(el,list){(list||[]).forEach(b=>{const f=b&&R[b.t];const n=f&&f(b);if(n)el.append(n);});return el;}
 
@@ -398,9 +403,8 @@ const SIDE={input:"Input",middle:"Middle",output:"Output"};
 const TAGINFO={sketch:["info","Intent only. The agent may rename, split or replace it."],shape:["ok","Names, members and invariants bind. The agent may add members."],contract:["warn","Exact. It changes only through a decision."],"no-go":["bad","This must not exist. The agent never builds it."]};
 const shapeBlocks=(sh,save)=>{if(!sh||!sh.src)return [];const tag=TAGINFO[sh.tag]?sh.tag:"sketch";const [kind,text]=TAGINFO[tag];const tr=(sh.traces||[]).length?` Traces: ${sh.traces.map(ref).join(", ")}.`:"";
  return [{t:"p",text:text+tr,chips:[{kind,text:tag}]},{t:"code",title:sh.title||"Shape",lang:sh.lang||"",hl:sh.lang,src:sh.src,save}];};
-const scen=r=>(r.scenarios||[]).map(s=>[`Scenario: ${s.name||""}`,...(s.given||[]).map((g,i)=>`  ${i?"AND  ":"GIVEN"} ${g}`),`  WHEN  ${s.when||""}`,...(s.then||[]).map((g,i)=>`  ${i?"AND  ":"THEN "} ${g}`)].join("\n")).join("\n\n");
-const ruleItem=r=>{const tr=[];if(r.element)tr.push(`Element: ${ref(r.element)}`);if(r.usecase)tr.push(`Use case: ${ref(r.usecase)}`);if(r.kind)tr.push(`Kind: ${r.kind}`);if(r.source)tr.push(`Source: ${ref(r.source)}`);
- return {id:r.id,title:r.title,sub:r.statement,mark:STATEMK[r.state]||"plan",blocks:[{t:"code",title:"Scenarios",lang:"",src:scen(r)},...lab("Traces",ulb(tr))]};};
+const ruleItem=(r,coll)=>{const tr=[];if(r.element)tr.push(`Element: ${ref(r.element)}`);if(r.usecase)tr.push(`Use case: ${ref(r.usecase)}`);if(r.source)tr.push(`Source: ${ref(r.source)}`);
+ return {id:r.id,title:r.title,sub:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**"),tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[...(r.scenarios||[]).map(x=>({t:"scen",...x})),...lab("Traces",ulb(tr))]};};
 
 /* graphs */
 const outsideGraph=()=>{const L=["flowchart LR",`  SYS["${q(sysName())}"]`];all("neighbors").forEach(n=>{L.push(`  ${n.id}["${q(n.name)}"]`);if(n.sends)L.push(`  ${n.id} -->|"${q(n.sends)}"| SYS`);if(n.gets)L.push(`  SYS -->|"${q(n.gets)}"| ${n.id}`);});L.push("  classDef core stroke:#2a5bd7,stroke-width:3px,font-weight:bold","  class SYS core");return L.join("\n");};
@@ -452,9 +456,9 @@ function elementsTab(){const els=all("elements");
     ...lab("Interactions",e.interactions&&e.interactions.src?[{t:"graph",cap:e.interactions.cap,src:e.interactions.src}]:[]),
     ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))]};})};}
 function rulesTab(){const rq=all("requirements"),cs=all("constraints");
- const kinds=["domain","quality","technology"].map(k=>{const l=cs.filter(c=>c.kind===k);return l.length?{title:k[0].toUpperCase()+k.slice(1),sub:`${l.length} constraints`,blocks:[{t:"fold",items:l.map(ruleItem)}]}:null;}).filter(Boolean);
+ const kinds=["domain","quality","technology"].map(k=>{const l=cs.filter(c=>c.kind===k);return l.length?{title:k[0].toUpperCase()+k.slice(1),sub:`${l.length} constraint${l.length>1?"s":""}`,blocks:[{t:"fold",items:l.map(r=>ruleItem(r,"constraints"))}]}:null;}).filter(Boolean);
  return {id:"rules",label:"Rules",blocks:[{t:"p",text:"Requirements and constraints in OpenSpec form: one SHALL or MUST statement, then scenarios with GIVEN, WHEN and THEN."}],
-  subtabs:[{id:"requirements",label:"Requirements",blocks:[{t:"fold",items:rq.map(ruleItem)}]},{id:"constraints",label:"Constraints",blocks:[{t:"fold",items:kinds}]}]};}
+  subtabs:[{id:"requirements",label:"Requirements",blocks:[{t:"fold",items:rq.map(r=>ruleItem(r,"requirements"))}]},{id:"constraints",label:"Constraints",blocks:[{t:"fold",items:kinds}]}]};}
 function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="closed"&&x.state!=="accepted"),done=qs.filter(x=>x.state==="closed"||x.state==="accepted");
  const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:x.state==="accepted"?`Default kept: ${x.default||""}`:`Default: ${x.default||"none"}`,mark:x.state==="open"||!x.state?"you":"done",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
  const qList=open.map(qItem);if(done.length)qList.push({title:"Answered questions",sub:`${done.length} answered`,blocks:[{t:"fold",items:done.map(qItem)}]});
