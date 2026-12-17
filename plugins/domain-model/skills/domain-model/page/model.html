@@ -403,8 +403,8 @@ const SIDE={input:"Input",middle:"Middle",output:"Output"};
 const TAGINFO={sketch:["info","Intent only. The agent may rename, split or replace it."],shape:["ok","Names, members and invariants bind. The agent may add members."],contract:["warn","Exact. It changes only through a decision."],"no-go":["bad","This must not exist. The agent never builds it."]};
 const shapeBlocks=(sh,save)=>{if(!sh||!sh.src)return [];const tag=TAGINFO[sh.tag]?sh.tag:"sketch";const [kind,text]=TAGINFO[tag];const tr=(sh.traces||[]).length?` Traces: ${sh.traces.map(ref).join(", ")}.`:"";
  return [{t:"p",text:text+tr,chips:[{kind,text:tag}]},{t:"code",title:sh.title||"Shape",lang:sh.lang||"",hl:sh.lang,src:sh.src,save}];};
-const ruleItem=(r,coll)=>{const tr=[];if(r.element)tr.push(`Element: ${ref(r.element)}`);if(r.usecase)tr.push(`Use case: ${ref(r.usecase)}`);if(r.source)tr.push(`Source: ${ref(r.source)}`);
- return {id:r.id,title:r.title,sub:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**"),tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[...(r.scenarios||[]).map(x=>({t:"scen",...x})),...lab("Traces",ulb(tr))]};};
+const ruleItem=(r,coll)=>{
+ return {id:r.id,title:r.title,sub:String(r.statement||"").replace(/\b(SHALL|MUST)\b/g,"**$1**"),tag:{v:r.state,save:{coll,id:r.id,path:["state"]}},blocks:[...(r.scenarios||[]).map(x=>({t:"scen",...x}))]};};
 
 /* graphs */
 const outsideGraph=()=>{const L=["flowchart LR",`  SYS["${q(sysName())}"]`];all("neighbors").forEach(n=>{L.push(`  ${n.id}["${q(n.name)}"]`);if(n.sends)L.push(`  ${n.id} -->|"${q(n.sends)}"| SYS`);if(n.gets)L.push(`  SYS -->|"${q(n.gets)}"| ${n.id}`);});L.push("  classDef core stroke:#2a5bd7,stroke-width:3px,font-weight:bold","  class SYS core");return L.join("\n");};
