@@ -341,7 +341,7 @@ window.__mount=keep=>{window.__m1();subs(keep);subTop();draw();};
 const COLLS=["usecases","neighbors","ports","keypoints","elements","terms","requirements","flows","questions","decisions","deferred"];
 const STAGES=["Context","Use cases","Outside","Inventory","Elements","Requirements","Inside","Close"];
 /* scenario block: one row for each GIVEN, WHEN, THEN and AND, as in an OpenSpec scenario */
-document.head.append(Object.assign(document.createElement("style"),{textContent:".gd{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);font:600 10px/1 var(--mono);color:var(--muted);cursor:help;vertical-align:middle;flex:none;text-transform:none;letter-spacing:0}.gd:hover,.gd:focus{color:var(--accent);border-color:var(--accent);outline:none}.gtip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px/1.45 var(--body);box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}.fl details:not([open])>summary .tt b,.fl details:not([open])>summary .tt small{white-space:nowrap}@media (max-width:600px){.fl summary:has(>.id){flex-wrap:wrap;row-gap:6px}.fl summary:has(>.id) .tt{flex:1 1 calc(100% - 64px)}.fl summary:has(>.id)>.chips,.fl summary:has(>.id)>.chip.tag{margin-left:auto}.fl summary:has(>.id)>.chips+.chip.tag{margin-left:0}}.scn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.scn .sh{display:flex;gap:8px;align-items:baseline;font-size:14px}.scn .sh span{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gwt{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align-items:baseline;font-size:14px}.gwt .kw{font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);text-align:right}.gwt .kw.and{color:var(--muted)}.fl .tt small b{display:inline;font:inherit;font-weight:600;color:var(--fg)}"}));
+document.head.append(Object.assign(document.createElement("style"),{textContent:".gd{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);font:600 10px/1 var(--mono);color:var(--muted);cursor:help;vertical-align:middle;flex:none;text-transform:none;letter-spacing:0}.gd:hover,.gd:focus{color:var(--accent);border-color:var(--accent);outline:none}.gr{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.gr>:first-child{flex:1;min-width:0}.gr>.gd{margin-top:3px}.fl summary>.gd{margin-left:2px}.gtip{white-space:pre-line;position:fixed;z-index:50;max-width:min(380px,calc(100vw - 16px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px/1.45 var(--body);box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}.fl details:not([open])>summary .tt b,.fl details:not([open])>summary .tt small{white-space:nowrap}@media (max-width:600px){.fl summary:has(>.id){flex-wrap:wrap;row-gap:6px}.fl summary:has(>.id) .tt{flex:1 1 calc(100% - 64px)}.fl summary:has(>.id)>.chips,.fl summary:has(>.id)>.chip.tag{margin-left:auto}.fl summary:has(>.id)>.chips+.chip.tag{margin-left:0}}.scn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.scn .sh{display:flex;gap:8px;align-items:baseline;font-size:14px}.scn .sh span{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gwt{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;align-items:baseline;font-size:14px}.gwt .kw{font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);text-align:right}.gwt .kw.and{color:var(--muted)}.fl .tt small b{display:inline;font:inherit;font-weight:600;color:var(--fg)}"}));
 const host=document.getElementById("content"),tabs=document.getElementById("tabs");
 const h=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;};
 const word=s=>String(s||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
@@ -368,24 +368,40 @@ const codeEdit=(e,b)=>{const bar=e.querySelector(".bar-top"),sc=e.querySelector(
   ok.addEventListener("click",async()=>{if(ta.value===(b.src||"")){close();return;}ok.disabled=no.disabled=true;msg.textContent="Saving";
    if(await save(b.save,ta.value)){ta.removeAttribute("data-edit");close();}else{msg.textContent="Not saved";ok.disabled=no.disabled=false;}});});};
 
-/* guidelines: a short rule for each part, shown on hover or tap. The skill files hold the full rules. */
+/* guidelines: for each segment of the page, what content goes there and how to write it.
+   An agent fills the records from these texts. One line in each string is one rule. */
 const GUIDE={
- main:"Stage 1 writes the idea, the use cases and the expectations. Use the words of the owner. One use case is one way that other systems use the system.",
- overview:"The page makes this tab from the records. Do not write it.",
- blackbox:"Outside: one box and its neighbors (stage 2). Inside: the elements from border input to border output, with the failure paths (stage 6).",
- elements:"Stage 3 lists the elements. Stage 4 fills each subtab. A summary has 8 words maximum.",
- requirements:"One SHALL or MUST statement: one behavior that you can see from outside. One scenario for each edge case and each error case, with concrete values. Quick test: if the implementation can change and the visible behavior stays the same, it is not a requirement.",
- design:"Only what the owner agreed. Write the choice and the reason, the refused alternatives, and the risks with a mitigation. Behavior goes to the requirements.",
- ledger:"Each open question has a default. Add a term only when the model uses it. Each deferred topic names the event that brings it back.",
- architecture:"The structure: elements, ports, patterns and data flow.",
- technology:"A product, store, framework or language. A shape names a technology only through such a decision.",
- guideline:"A rule for how to write the code: of all elements, or of the elements that the decision names.",
- "lbl:Scenario":"One paragraph: who does what, in which surroundings.",
- "lbl:Needs":"The words of the owner. Stage 5 makes requirements from them.",
- "lbl:Shape":"Main fields only, about 10 lines. Tag sketch by default. A contract shape traces to a requirement or a decision.",
- "lbl:Concerns":"What can go wrong, or what is not clear, for this element.",
- "lbl:Alternatives":"Each option that the owner refused, with the reason.",
- "lbl:Risks":"What can go wrong with the choice, with the mitigation."};
+ idea:"The purpose of the system, for a reader who knows nothing about it.\nTitle: the system in 2 to 5 words.\nText: 1 to 3 sentences. What the system does, and for whom.\nNot part of the idea: 2 to 5 bullets. Each bullet is a thing that a reader can expect, but that the system does not do.\nNo technology names and no element names.",
+ situation:"Current situation: facts about today, no plans.\nWhat exists: one bullet for each tool, system or document that exists now.\nWhat is missing: 1 or 2 sentences. The gap that the system fills.",
+ expectations:"What this model gives and what it needs.\nThe model gives: 2 to 5 bullets. Each is one output of the model for its readers.\nThe model needs: 2 to 5 bullets. Each is one input that the owner must give.",
+ usecases:"One item for each way that a person or another system uses the system. 3 to 7 items.\nTitle: the actor and the goal, 6 words maximum.\nKey fact: the surroundings, in one line.\nScenario: one paragraph. Who does what, and what the result is.\nInput and Output: what crosses the border, as data, not as screens.\nNeeds: the words of the owner, one bullet for each need. Keep the owner's words.\nThe Requirements list is made from the requirement records. Do not write it.",
+ contextdump:"Raw input from the owner, not edited.\nNotes: one bullet for each statement of the owner, in the owner's words.\nSources: one bullet for each document, export or link.\nDo not summarize, correct or sort.",
+ overview:"This tab is made from the records. Do not write it.\nThe tiles count the records of each collection.",
+ stages:"Made from meta.stages: one value for each stage 0 to 7 (todo, open, approved or reopened).",
+ inventory:"Made from the elements: one row for each element, sorted input, middle, output, then order.\nThe State column is the mark of the element: done, you, plan or none.",
+ outsidegraph:"The system as one box, and its neighbors. Made from the neighbor records.\nA neighbor is a person, tool or system that touches the border. 3 to 10 neighbors.\nsends: the data that the neighbor gives to the system. gets: the data that the system gives back.\nName the data, not the action: \"ticket request\", not \"creates ticket\".\nNo inside element in this graph.",
+ outsidekp:"Ideas that apply to the full border. One item for each topic: trust, load, formats, ownership, limits.\nTitle: the idea, 6 words maximum.\nText: 1 to 3 sentences.\nRefs: the requirement, decision or question IDs that the idea is about, 3 maximum.\nDo not repeat a neighbor or a requirement.",
+ insidegraph:"The system from border input to border output. Made from the ports and from elements.links.\nLeft: the border inputs (ports with dir in). Right: the border outputs (dir out). Between: the elements.\nEach link is one call or message from one element to the next. The label is the data that moves.\nEach border input must reach a border output.",
+ flows:"One call stack for each key use case.\nOne line for each call, from a border input to a border output: Element.Method(data) → effect.\nDraw the depth with ├─ └─ │.\nIf a step fails: one bullet for each step that can fail. Say what happens, and give the requirement ID that covers it, or a question ID.",
+ insidekp:"Ideas that apply to the full inside: consistency, order, transactions, retries, ownership of data.\nSame form as the key points of the border.\nAn idea for one element goes to that element, not here.",
+ elements:"One subtab for each element: one part of the system with one job.\n3 to 12 elements, sorted from input to output.\nEach subtab has the same parts, in the same order.",
+ elementhead:"Name: a noun, 1 to 3 words. Use the term from the Vocabulary.\nSummary: what the element is, 8 words maximum. Not how it works.\nSide: input (receives from the border), middle, or output (sends to the border).\nMark: plan, you (an open question names this element), done, or none (deferred).",
+ "lbl:Context":"Why the element exists and what it owns. 1 to 3 sentences.\nName the data that it owns and the elements that it talks to.",
+ "lbl:Shape":"The main type or interface of the element, in the notation of lang. Main fields only, about 10 lines.\nTag: sketch (intent only), shape (names and members bind), contract (exact: traces needs one R or D ID minimum), no-go (must not exist).\nNo product, store or framework name unless a technology decision names it.",
+ "lbl:Concerns":"What can go wrong, or what is not clear, in this element. One bullet for each concern, one sentence.\nA concern with an answer becomes a requirement, a decision or a question.",
+ "lbl:Requirements":"Made from the requirements of this element. Do not write it.",
+ "lbl:Use cases":"Made from the usecases field of the element.",
+ "lbl:Interactions":"Optional. A Mermaid sequence or flow diagram of the calls of this element. 3 to 10 nodes.\nAdd it only when the order of the calls matters.",
+ "lbl:Not clear":"Made from the open questions of this element.",
+ "lbl:Deferred":"Made from the deferred topics of this element.",
+ requirements:"One item for each behavior of an element. Behavior and domain logic only: what a user or another system can see.\nNever a technical limit, a library, a store or an implementation step. Those go to Design.\nTitle: 6 words maximum.\nStatement: one sentence with one SHALL or MUST. One behavior.\nKind: behavior, domain (a rule of the business) or quality (time, load, safety, reliability).\nScenarios: 1 minimum, one for each edge case and each error case. GIVEN is optional, one WHEN, one or more THEN. Use concrete values: \"ticket 7\", not \"a ticket\".\nQuick test: if the code can change and the visible behavior stays the same, it is not a requirement.",
+ design:"How the system is built. One item for each choice that the owner agreed.\nNot behavior: behavior goes to Requirements.\nTitle: the choice, 6 words maximum.\nDecision: the choice and the reason, 1 to 3 sentences.\nAlternatives: each refused option, with the reason.\nRisks: what can go wrong, with the mitigation.\nElements: where the choice applies. Without elements, it applies to all.",
+ architecture:"Structure, patterns and data flow. Example: \"Only commands change a ticket\".",
+ technology:"A product, store, framework or language. Give the version if it matters.\nA shape names a technology only when such a decision names it.",
+ guideline:"A rule for how to write the code, that a review can check: \"Each X does Y\".\nName the elements, or leave them out for all elements.",
+ questions:"One item for each open point that blocks or changes a record.\nTitle: the question, 6 words maximum.\nKey fact: the default answer. Each open question has a default.\nText: the question in full. Why it matters: what changes with the answer.\nOptions: 2 to 4, each \"name: effect\". Element: the element that it affects, or global.\nAn answered question keeps the answer, or \"default kept\".",
+ deferred:"One item for each topic that waits for a later version.\nTitle: 6 words maximum.\nLook again when: the concrete event that brings the topic back.\nText: what waits, and what stays in the current version.",
+ vocabulary:"One row for each term with a special meaning in this model.\nMeaning: one sentence.\nAvoid: other words for the same idea. The model never uses them.\nAdd a term only when a record uses it. A word with its usual meaning stays out."};
 const gd=k=>{const t=GUIDE[k];if(!t)return null;const e=h("span","gd","i");e.tabIndex=0;e.setAttribute("role","note");e.setAttribute("aria-label","Guideline: "+t);e.dataset.g=t;return e;};
 const tip=h("div","gtip");tip.hidden=true;document.body.append(tip);
 const showTip=e=>{tip.textContent=e.dataset.g;tip.hidden=false;const r=e.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
@@ -399,18 +415,18 @@ addEventListener("scroll",()=>{tip.hidden=true;},{passive:true});
 
 /* block renderers */
 const R={
- p:b=>{const e=rich(h("p"),b.text);const c=chips(b);if(c)e.append(" ",c);const g=b.guide&&gd(b.guide);if(g)e.append(" ",g);return e;},
- h2:b=>rich(h("h2"),b.text),
+ p:b=>{const e=rich(h("p"),b.text);const c=chips(b);if(c)e.append(" ",c);const g=b.guide&&gd(b.guide);if(!g)return e;const r=h("div","gr");r.append(e,g);return r;},
+ h2:b=>{const e=rich(h("h2"),b.text);const g=b.guide&&gd(b.guide);if(!g)return e;const r=h("div","gr");r.append(e,g);return r;},
  ul:b=>{const e=h("ul");(b.items||[]).forEach(t=>e.append(rich(h("li"),t)));return e;},
  note:b=>rich(h("div","note "+word(b.kind)),b.text),
  card:b=>blocks(h("div","card"),b.blocks),
- label:b=>{const e=h("div"),l=h("div","lbl",b.label),g=gd("lbl:"+b.label);if(g)l.append(" ",g);e.append(l);return blocks(e,b.blocks);},
- graph:b=>{const e=h("div","box");if(b.cap)e.append(h("div","cap",b.cap));e.append(h("pre","mermaid",b.src));return e;},
+ label:b=>{const e=h("div"),g=b.guide&&gd("lbl:"+b.label);let l=h("div","lbl",b.label);if(g){const r=h("div","gr");r.append(l,g);l=r;}e.append(l);return blocks(e,b.blocks);},
+ graph:b=>{const e=h("div","box");if(b.cap){const c=h("div","cap",b.cap),g=b.guide&&gd(b.guide);if(g){const r=h("div","gr");r.append(c,g);e.append(r);}else e.append(c);}e.append(h("pre","mermaid",b.src));return e;},
  code:b=>{const e=h("div","cb"),t=h("div","bar-top");t.append(h("span",null,b.title),h("span",null,b.lang||""));const s=h("div","scroll"),pr=h("pre",null,b.src);if(b.hl)pr.dataset.lang=word(b.hl);s.append(pr);e.append(t,s);if(b.save&&canEdit)codeEdit(e,b);return e;},
  stats:b=>{const e=h("div","stats");(b.items||[]).forEach(x=>{const s=h("div","stat");s.append(h("b",null,x.v),h("span",null,x.l));e.append(s);});return e;},
  marks:b=>{const e=h("div","marks"),d=h("div");d.append(h("em",null,b.label));(b.items||[]).forEach(x=>{const s=h("span");s.append(mk(x.mark),x.text);d.append(s);});e.append(d);return e;},
  table:b=>{const w=h("div","tw"),t=h("table"),hd=h("thead"),hr=h("tr"),bd=h("tbody");(b.head||[]).forEach(x=>hr.append(h("th",null,x)));hd.append(hr);(b.rows||[]).forEach(r=>{const tr=h("tr");r.forEach(c=>{const td=h("td");if(c&&typeof c==="object"&&"tag" in c)td.append(tagEl(c.tag,c.save));else if(c&&typeof c==="object")td.append(mk(c.mark));else rich(td,c);tr.append(td);});bd.append(tr);});t.append(hd,bd);w.append(t);return w;},
- fold:b=>{const e=h("div","fl");(b.items||[]).forEach(x=>{const d=h("details");d.open=!!x.open;const s=h("summary");if(x.id)s.append(h("span","id",x.id));const tt=h("span","tt");tt.append(rich(h("b"),x.title));if(x.sub)tt.append(rich(h("small"),x.sub));s.append(tt);const g=x.guide&&gd(x.guide);if(g)s.append(g);const c=chips(x);if(c)s.append(c);if(x.tag)s.append(tagEl(x.tag.v,x.tag.save));d.append(s,blocks(h("div","body"),x.blocks));e.append(d);});return e;},
+ fold:b=>{const e=h("div","fl");(b.items||[]).forEach(x=>{const d=h("details");d.open=!!x.open;const s=h("summary");if(x.id)s.append(h("span","id",x.id));const tt=h("span","tt");tt.append(rich(h("b"),x.title));if(x.sub)tt.append(rich(h("small"),x.sub));s.append(tt);const c=chips(x);if(c)s.append(c);if(x.tag)s.append(tagEl(x.tag.v,x.tag.save));const g=x.guide&&gd(x.guide);if(g)s.append(g);d.append(s,blocks(h("div","body"),x.blocks));e.append(d);});return e;},
  scen:b=>{const e=h("div","scn"),hd=h("div","sh");hd.append(h("span",null,"Scenario"),rich(h("b"),b.name||""));const g=h("div","gwt");
   const row=(k,t)=>{g.append(h("span","kw"+(k==="AND"?" and":""),k),rich(h("span"),t));};
   (b.given||[]).forEach((x,i)=>row(i?"AND":"GIVEN",x));if(b.when)row("WHEN",b.when);(b.then||[]).forEach((x,i)=>row(i?"AND":"THEN",x));e.append(hd,g);return e;},
@@ -451,13 +467,13 @@ const kpItems=area=>all("keypoints").filter(k=>k.area===area).map(k=>({title:k.t
 function mainTab(){const m=META||{},i=m.idea||{},s=m.situation,x=m.expectations,c=CTX;
  const ucs=all("usecases").map(u=>{const rules=all("requirements").filter(r=>r.usecase===u.id).map(r=>`**${r.id}** ${r.title}`);
   return {id:u.id,title:u.title,sub:u.sub,mark:STATEMK[u.state]||"plan",blocks:[...lab("Scenario",pb(u.scenario)),...lab("Input",pb(u.input)),...lab("Output",pb(u.output)),...lab("Needs",ulb(u.needs)),...lab("Requirements",ulb(rules))]};});
- const extra=[];if(s)extra.push({title:"Current situation",sub:"What exists, and what is missing",blocks:[...lab("What exists",ulb(s.exists)),...lab("What is missing",pb(s.missing))]});
- if(x)extra.push({title:"Expectations",sub:"What the model gives, and what it needs",blocks:[...lab("The model gives",ulb(x.gives)),...lab("The model needs",ulb(x.needs))]});
- const dump=c?[{t:"fold",items:[{title:"Context dump",sub:"Raw notes from the owner, not edited",blocks:[...lab("Notes",ulb(c.notes)),...lab("Sources",ulb(c.sources))]}]}]:[];
- return {id:"main",label:"Main",blocks:[{t:"p",text:`Why the ${sysName().toLowerCase()} exists, and how other systems use it.`,guide:"main"},
-  {t:"card",blocks:[{t:"h2",text:"Idea · "+(i.title||"")},...pb(i.text),...lab("Not part of the idea",ulb(i.out))]},
+ const extra=[];if(s)extra.push({guide:"situation",title:"Current situation",sub:"What exists, and what is missing",blocks:[...lab("What exists",ulb(s.exists)),...lab("What is missing",pb(s.missing))]});
+ if(x)extra.push({guide:"expectations",title:"Expectations",sub:"What the model gives, and what it needs",blocks:[...lab("The model gives",ulb(x.gives)),...lab("The model needs",ulb(x.needs))]});
+ const dump=c?[{t:"fold",items:[{guide:"contextdump",title:"Context dump",sub:"Raw notes from the owner, not edited",blocks:[...lab("Notes",ulb(c.notes)),...lab("Sources",ulb(c.sources))]}]}]:[];
+ return {id:"main",label:"Main",blocks:[{t:"p",text:`Why the ${sysName().toLowerCase()} exists, and how other systems use it.`},
+  {t:"card",blocks:[{t:"h2",text:"Idea · "+(i.title||""),guide:"idea"},...pb(i.text),...lab("Not part of the idea",ulb(i.out))]},
   ...(extra.length?[{t:"fold",items:extra}]:[]),
-  {t:"h2",text:"Use cases · the system in different surroundings"},{t:"p",text:"Each use case is one way that other systems use the system. The surroundings change, but the inside stays the same."},
+  {t:"h2",text:"Use cases · the system in different surroundings",guide:"usecases"},{t:"p",text:"Each use case is one way that other systems use the system. The surroundings change, but the inside stays the same."},
   {t:"fold",items:ucs},...dump]};}
 const STMK={approved:"done",open:"prog",reopened:"you",todo:"none"};
 function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),openQ=all("questions").filter(x=>(x.state||"open")==="open").length;
@@ -465,25 +481,25 @@ function overviewTab(){const st=(META&&META.stages)||{},els=all("elements"),open
  const inv=[];["input","middle","output"].forEach(side=>els.filter(e=>e.side===side).forEach(e=>inv.push([e.id,e.name,SIDE[side],{mark:e.mark||"plan"},e.summary||""])));
  return {id:"overview",label:"Overview",blocks:[{t:"p",text:"The model in short: the counts, the stage of the work, and the inventory of elements from input to output.",guide:"overview"},
   {t:"stats",items:[{v:all("usecases").length,l:"Use cases"},{v:els.length,l:"Elements"},{v:all("requirements").length,l:"Requirements"},{v:openQ,l:"Open questions"}]},
-  {t:"h2",text:"Stages · one owner approval for each stage"},{t:"table",head:["Stage","Name","Mark","State"],rows},
-  {t:"h2",text:"Inventory · all elements, from input to output"},
+  {t:"h2",text:"Stages · one owner approval for each stage",guide:"stages"},{t:"table",head:["Stage","Name","Mark","State"],rows},
+  {t:"h2",text:"Inventory · all elements, from input to output",guide:"inventory"},
   {t:"marks",label:"State",items:[{mark:"done",text:"Done"},{mark:"you",text:"Clarity stops here"},{mark:"plan",text:"Planned"},{mark:"none",text:"Deferred"}]},
   {t:"table",head:["ID","Element","Side","State","What it is"],rows:inv}]};}
 function blackboxTab(){const flows=all("flows").map(f=>[{t:"code",title:`Call stack · ${f.title}${f.usecase?` (${f.usecase})`:""}`,lang:"",src:f.src},...lab("If a step fails",ulb(f.failures))]).flat();
- return {id:"blackbox",label:"Blackbox",blocks:[{t:"p",text:`Outside shows the ${sysName().toLowerCase()} as one box with its neighbors. Inside shows only the system, from border input to border output.`,guide:"blackbox"}],
-  subtabs:[{id:"outside",label:"Outside",panel:"card",blocks:[{t:"graph",cap:"Outside · the neighbors around one box",src:outsideGraph()},{t:"fold",items:kpItems("outside")}]},
-   {id:"inside",label:"Inside",panel:"card",blocks:[{t:"graph",cap:"Inside · border inputs at the left, border outputs at the right",src:insideGraph()},...flows,{t:"fold",items:kpItems("inside")}]}]};}
+ return {id:"blackbox",label:"Blackbox",blocks:[{t:"p",text:`Outside shows the ${sysName().toLowerCase()} as one box with its neighbors. Inside shows only the system, from border input to border output.`}],
+  subtabs:[{id:"outside",label:"Outside",panel:"card",blocks:[{t:"graph",cap:"Outside · the neighbors around one box",guide:"outsidegraph",src:outsideGraph()},{t:"h2",text:"Key points of the border",guide:"outsidekp"},{t:"fold",items:kpItems("outside")}]},
+   {id:"inside",label:"Inside",panel:"card",blocks:[{t:"graph",cap:"Inside · border inputs at the left, border outputs at the right",guide:"insidegraph",src:insideGraph()},...(flows.length?[{t:"h2",text:"Flows · one call stack for each key use case",guide:"flows"},...flows]:[]),{t:"h2",text:"Key points of the inside",guide:"insidekp"},{t:"fold",items:kpItems("inside")}]}]};}
 function elementsTab(){const els=all("elements");
  return {id:"elements",label:"Elements",blocks:[{t:"p",text:"One subtab for each element, from input to output. Each subtab has the same parts.",guide:"elements"}],
   subtabs:els.map((e,i)=>{const rules=all("requirements").filter(r=>r.element===e.id).map(r=>`**${r.id}** ${r.title}`);
    const qs=all("questions").filter(x=>x.element===e.id&&(x.state||"open")==="open").map(x=>`**${x.id}** ${x.title}. Default: ${x.default||"none"}`);
    const dfr=all("deferred").filter(x=>x.element===e.id).map(x=>`**${x.id}** ${x.title}`);
    const ucs=(e.usecases||[]).map(ref);
-   return {id:e.id,label:e.name,panel:"card",blocks:[{t:"h2",text:`${i+1} · ${e.name}`},{t:"p",text:e.summary||"",chips:[{kind:"info",text:SIDE[e.side]||e.side||"side?"}],mark:e.mark},
+   return {id:e.id,label:e.name,panel:"card",blocks:[{t:"h2",text:`${i+1} · ${e.name}`,guide:"elementhead"},{t:"p",text:e.summary||"",chips:[{kind:"info",text:SIDE[e.side]||e.side||"side?"}],mark:e.mark},
     ...lab("Context",pb(e.context)),...lab("Shape",shapeBlocks(e.shape,{coll:"elements",id:e.id,path:["shape","src"]})),...lab("Concerns",ulb(e.concerns)),
     ...lab("Requirements",ulb(rules)),...lab("Use cases",ulb(ucs)),
     ...lab("Interactions",e.interactions&&e.interactions.src?[{t:"graph",cap:e.interactions.cap,src:e.interactions.src}]:[]),
-    ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))]};})};}
+    ...lab("Not clear",ulb(qs)),...lab("Deferred",ulb(dfr))].map(b=>b.t==="label"?{...b,guide:1}:b)};})};}
 function rulesTab(){const rq=all("requirements"),els=all("elements"),known=new Set(els.map(e=>e.id));
  const group=(title,sub,l)=>({title,sub,chips:[{kind:"info",text:String(l.length)}],open:true,blocks:[{t:"fold",items:l.map(r=>ruleItem(r,"requirements"))}]});
  const groups=els.map(e=>{const l=rq.filter(r=>r.element===e.id);return l.length?group(e.name,e.summary,l):null;}).filter(Boolean);
@@ -500,10 +516,10 @@ function ledgerTab(){const qs=all("questions"),open=qs.filter(x=>x.state!=="clos
  const qItem=x=>({id:x.id,title:x.title,sub:x.state==="closed"?`Answer: ${x.answer||""}`:x.state==="accepted"?`Default kept: ${x.default||""}`:`Default: ${x.default||"none"}`,mark:x.state==="open"||!x.state?"you":"done",blocks:[...pb(x.text),...lab("Why it matters",pb(x.why)),...lab("Options",ulb((x.options||[]).map(o=>`**${o.name}:** ${o.text}`))),...lab("Element",pb(x.element?ref(x.element):"Global"))]});
  const qList=open.map(qItem);if(done.length)qList.push({title:"Answered questions",sub:`${done.length} answered`,blocks:[{t:"fold",items:done.map(qItem)}]});
  const terms=all("terms").map(v=>[v.term,v.meaning,(v.avoid||[]).join(", "),{tag:v.state,save:{coll:"terms",id:v.id,path:["state"]}}]);
- return {id:"ledger",label:"Ledger",blocks:[{t:"p",text:"The lists for the full model: no single element owns their items.",guide:"ledger"}],
-  subtabs:[{id:"questions",label:"Questions",blocks:[{t:"p",text:`${open.length} open, ${done.length} answered. Each open question has a default.`},{t:"fold",items:qList}]},
-   {id:"deferred",label:"Deferred",blocks:[{t:"p",text:"Topics that wait for a later version, with the event that brings each one back."},{t:"fold",items:all("deferred").map(d=>({id:d.id,title:d.title,sub:`Look again when: ${d.when||""}`,blocks:[...pb(d.text),...lab("Element",pb(d.element?ref(d.element):""))]}))}]},
-   {id:"vocabulary",label:"Vocabulary",blocks:[{t:"p",text:"The terms with a meaning special to this model. Do not use the words in the Avoid column."},{t:"table",head:["Term","Meaning","Avoid","State"],rows:terms}]}]};}
+ return {id:"ledger",label:"Ledger",blocks:[{t:"p",text:"The lists for the full model: no single element owns their items."}],
+  subtabs:[{id:"questions",label:"Questions",blocks:[{t:"p",text:`${open.length} open, ${done.length} answered. Each open question has a default.`,guide:"questions"},{t:"fold",items:qList}]},
+   {id:"deferred",label:"Deferred",blocks:[{t:"p",text:"Topics that wait for a later version, with the event that brings each one back.",guide:"deferred"},{t:"fold",items:all("deferred").map(d=>({id:d.id,title:d.title,sub:`Look again when: ${d.when||""}`,blocks:[...pb(d.text),...lab("Element",pb(d.element?ref(d.element):""))]}))}]},
+   {id:"vocabulary",label:"Vocabulary",blocks:[{t:"p",text:"The terms with a meaning special to this model. Do not use the words in the Avoid column.",guide:"vocabulary"},{t:"table",head:["Term","Meaning","Avoid","State"],rows:terms}]}]};}
 
 const subSel={};
 function render(){

@@ -20,7 +20,7 @@ The model is a set of records in the database of one model page. The page builds
 | `stages/<n>-<name>.md` | Only the file of the current stage |
 | `scripts/check.py` | Run it at the end of each stage |
 | `scripts/sync.py` | Run it to make the batch writes |
-| `page/model.html` | Publish it one time for a new model |
+| `page/model.html` | Publish it one time for a new model. Its `GUIDE` object gives, for each segment of the page, what content goes there and how to write it |
 | `sample/` | The help desk sample, as records. Use it as an example of good records |
 
 ## 1. Find the model
@@ -81,7 +81,7 @@ If the user names a stage or an element, do that work. The stage gate below stil
 
 ## Write records
 
-1. Edit the JSON files in `<mirror>/<collection>/<id>.json`. Each file holds the full record.
+1. Edit the JSON files in `<mirror>/<collection>/<id>.json`. Each file holds the full record. Follow the `GUIDE` text of the segment that shows the record (`page/model.html`).
 2. Run `python -I <skill>/scripts/sync.py writes <mirror>`. It prints the batch writes for each changed, new or deleted record.
 3. Send each printed list as one `ArtifactData` `batch`, as it is.
 4. When all batches succeed, run `python -I <skill>/scripts/sync.py done <mirror>`.
