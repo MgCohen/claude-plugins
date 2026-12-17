@@ -42,7 +42,6 @@ REFS = [("ports", "element", ["E"]),
 ITEM_STATES = ["proposed", "uncertain", "approved"]
 STAGE_STATES = ["todo", "open", "approved", "reopened"]
 REQUIREMENT_KINDS = ["behavior", "domain", "quality"]
-DECISION_KINDS = ["architecture", "technology", "guideline"]
 TAGS = ["sketch", "shape", "contract", "no-go"]
 MARKS = ["done", "you", "plan", "none"]
 ID_RE = re.compile(r"([A-Z]+)\d+")
@@ -379,8 +378,8 @@ def check_values(m, report):
             if rec.get(field) not in choices:
                 report.error(rid, f"{field} is {rec.get(field)!r}. Use {one_of(choices)}.")
     for rid, rec in m.items("decisions"):
-        if rec.get("kind", "architecture") not in DECISION_KINDS:
-            report.error(rid, f"kind is {rec.get('kind')!r}. Use {one_of(DECISION_KINDS)}.")
+        if "kind" in rec:
+            report.error(rid, "kind is not a decision field. Decisions are one list.")
         for i, x in enumerate(rec.get("alternatives") or []):
             if not isinstance(x, dict) or not all(str(x.get(k, "")).strip() for k in ("option", "reason")):
                 report.error(rid, f"alternatives[{i}] needs option and reason.")

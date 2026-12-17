@@ -172,13 +172,13 @@ The text stays as the owner wrote it. The agent never edits it.
 ### `decisions`
 
 ```json
-{ "id": "D3", "order": 3, "kind": "technology", "title": "One PostgreSQL database", "text": "…",
+{ "id": "D3", "order": 3, "title": "One PostgreSQL database", "text": "…",
   "date": "2026-12-06", "source": "operations", "elements": ["E4"],
   "alternatives": [{ "option": "A document store", "reason": "…" }] }
 ```
 
 - A decision is a design choice: how the system is built. It is the home of the parts of an OpenSpec `design.md`. The page shows decisions on the Design tab.
-- `kind`: `architecture` (the default: structure, patterns, data flow), `technology` (a product, store, framework or language) or `guideline` (a rule for how to write the code).
+- A decision can be a structure or a pattern, a technology (a product, store, framework or language), or a rule for how to write the code.
 - `text`: the choice and the reason, 1 to 3 sentences.
 - `alternatives`: optional. Each option that the owner refused, with the reason.
 - `elements`: optional. The elements that the decision applies to. Without it, the decision is global.

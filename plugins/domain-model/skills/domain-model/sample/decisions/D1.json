@@ -1,7 +1,6 @@
 {
   "id": "D1",
   "order": 1,
-  "kind": "architecture",
   "title": "Only commands change a ticket",
   "date": "2026-12-06",
   "source": "UC2",

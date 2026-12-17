@@ -12,7 +12,7 @@ Connect the elements, from border input to border output, and write the failure 
 2. Write one `flows` record (`area: inside`) for each key use case: a call stack from a border input to a border output, or a diagram.
 3. Write `failures` for each flow: what happens when a step fails. Link each failure to a requirement, or write a question.
 4. Write one `keypoints` record (`area: inside`) for each idea of the inside. One topic for each key point.
-5. Write each design choice that the owner agreed as a `decisions` record: `kind: architecture` or `kind: guideline`. Add the refused `alternatives`.
+5. Write each design choice that the owner agreed as a `decisions` record: a structure, a pattern or a rule for the code. Add the refused `alternatives`.
 6. Write each risk that the owner named as a `risks` record, with its mitigation.
 
 ## Ask

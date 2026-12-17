@@ -12,7 +12,7 @@ List all elements, from input to output, also the planned ones.
 2. Give each element a first shape with `tag: sketch`, if its shape is clear. Main fields only.
 3. Set `element` on each port.
 4. Add the terms that the model already uses and that have a special meaning. State `proposed`.
-5. Write each technology choice that the owner already agreed as a `decisions` record with `kind: technology`. Keep other limits as use case `needs`: stage 5 makes requirements from them.
+5. Write each technology choice that the owner already agreed as a `decisions` record. Keep other limits as use case `needs`: stage 5 makes requirements from them.
 
 ## Ask
 

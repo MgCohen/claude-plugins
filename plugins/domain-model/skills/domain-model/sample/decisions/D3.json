@@ -1,7 +1,6 @@
 {
   "id": "D3",
   "order": 3,
-  "kind": "technology",
   "title": "One PostgreSQL database",
   "date": "2026-12-06",
   "source": "operations",
