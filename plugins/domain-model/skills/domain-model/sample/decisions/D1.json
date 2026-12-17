@@ -1,8 +1,21 @@
 {
   "id": "D1",
   "order": 1,
+  "kind": "architecture",
   "title": "Only commands change a ticket",
   "date": "2026-12-06",
   "source": "UC2",
-  "text": "A query never changes state. The reminder also sends commands, so each change passes the same checks."
+  "text": "A query never changes state. The reminder also sends commands, so each change passes the same checks.",
+  "alternatives": [
+    {
+      "option": "Queries may also change a ticket",
+      "reason": "Then the checks of the command handler do not see each change."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Each new feature must go through a command",
+      "mitigation": "The command list stays small: one command for each kind of change."
+    }
+  ]
 }

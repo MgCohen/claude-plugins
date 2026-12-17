@@ -12,12 +12,14 @@ Connect the elements, from border input to border output, and write the failure 
 2. Write one `flows` record for each key use case: a call stack from a border input to a border output.
 3. Write `failures` for each flow: what happens when a step fails. Link each failure to a requirement, or write a question.
 4. Write one `keypoints` record (`area: inside`) for each idea of the inside. One topic for each key point.
+5. Write each design choice that the owner agreed as a `decisions` record: `kind: architecture` or `kind: guideline`. Add the refused `alternatives` and the `risks` that the owner named.
 
 ## Ask
 
 - Does the Inside graph show the correct path for each use case?
 - What happens when each step of the flow fails?
 - What is missing?
+- Which rules must the code of all elements follow?
 
 ## Stop
 
@@ -30,4 +32,4 @@ Wait for the answers. Then change the elements and the rules.
 
 ## Writes
 
-`flows`, `keypoints`, `elements`, `questions`
+`flows`, `keypoints`, `elements`, `decisions`, `questions`

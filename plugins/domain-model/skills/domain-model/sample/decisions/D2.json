@@ -1,8 +1,12 @@
 {
   "id": "D2",
   "order": 2,
+  "kind": "architecture",
   "title": "A sender never gets its own notice",
   "date": "2026-12-06",
   "source": "UC3",
-  "text": "The notifier skips the participant in `From`. So no participant gets an echo of its own change."
+  "text": "The notifier skips the participant in `From`. So no participant gets an echo of its own change.",
+  "elements": [
+    "E6"
+  ]
 }

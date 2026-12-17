@@ -35,10 +35,12 @@ REFS = [("ports", "element", ["E"]),
         ("requirements", "usecase", ["UC"]),
         ("flows", "usecase", ["UC"]),
         ("questions", "element", ["E"]),
-        ("deferred", "element", ["E"])]
+        ("deferred", "element", ["E"]),
+        ("decisions", "elements", ["E"])]
 ITEM_STATES = ["proposed", "uncertain", "approved"]
 STAGE_STATES = ["todo", "open", "approved", "reopened"]
 REQUIREMENT_KINDS = ["behavior", "domain", "quality"]
+DECISION_KINDS = ["architecture", "technology", "guideline"]
 TAGS = ["sketch", "shape", "contract", "no-go"]
 MARKS = ["done", "you", "plan", "none"]
 ID_RE = re.compile(r"([A-Z]+)\d+")
@@ -374,6 +376,13 @@ def check_values(m, report):
         for rid, rec in m.items(coll):
             if rec.get(field) not in choices:
                 report.error(rid, f"{field} is {rec.get(field)!r}. Use {one_of(choices)}.")
+    for rid, rec in m.items("decisions"):
+        if rec.get("kind", "architecture") not in DECISION_KINDS:
+            report.error(rid, f"kind is {rec.get('kind')!r}. Use {one_of(DECISION_KINDS)}.")
+        for field, keys in (("alternatives", ("option", "reason")), ("risks", ("risk", "mitigation"))):
+            for i, x in enumerate(rec.get(field) or []):
+                if not isinstance(x, dict) or not all(str(x.get(k, "")).strip() for k in keys):
+                    report.error(rid, f"{field}[{i}] needs {keys[0]} and {keys[1]}.")
 
 
 CHECKS = [check_ids, check_refs, check_coverage, check_neighbors, check_summaries,

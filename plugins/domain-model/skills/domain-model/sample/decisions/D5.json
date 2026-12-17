@@ -1,0 +1,9 @@
+{
+  "id": "D5",
+  "order": 5,
+  "kind": "guideline",
+  "title": "One public interface for each element",
+  "date": "2026-12-06",
+  "source": "the team",
+  "text": "Other elements call only the interface in the shape of an element. No element reads the tables of another element."
+}

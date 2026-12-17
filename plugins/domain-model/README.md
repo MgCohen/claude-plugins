@@ -30,7 +30,8 @@ The model is a set of records with stable IDs on one model page: an artifact wit
 | Blackbox | `neighbors`, `ports`, `elements.links`, `flows`, `keypoints` |
 | Elements | One subtab for each record of `elements` |
 | Requirements | `requirements`, in one group for each element |
-| Ledger | `questions`, `decisions`, `deferred`, `terms` |
+| Design | `decisions`: architecture, technology and guidelines, with alternatives and risks |
+| Ledger | `questions`, `deferred`, `terms` |
 
 ## Check
 

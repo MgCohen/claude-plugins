@@ -167,13 +167,20 @@ The text stays as the owner wrote it. The agent never edits it.
 ### `decisions`
 
 ```json
-{ "id": "D1", "order": 1, "title": "Only commands change a ticket", "text": "…",
-  "date": "2026-12-06", "source": "UC2" }
+{ "id": "D3", "order": 3, "kind": "technology", "title": "One PostgreSQL database", "text": "…",
+  "date": "2026-12-06", "source": "operations", "elements": ["E4"],
+  "alternatives": [{ "option": "A document store", "reason": "…" }],
+  "risks": [{ "risk": "One database is one point of failure", "mitigation": "…" }] }
 ```
 
+- A decision is a design choice: how the system is built. It is the home of the parts of an OpenSpec `design.md`. The page shows decisions on the Design tab.
+- `kind`: `architecture` (the default: structure, patterns, data flow), `technology` (a product, store, framework or language) or `guideline` (a rule for how to write the code).
+- `text`: the choice and the reason, 1 to 3 sentences.
+- `alternatives`: optional. Each option that the owner refused, with the reason.
+- `risks`: optional. What can go wrong with the choice, with the mitigation.
+- `elements`: optional. The elements that the decision applies to. Without it, the decision is global.
 - `source`: the ID of a use case, a question or a requirement, or a short text such as "the team".
-
-- Only what the owner agreed. A suggestion is a question.
+- Only what the owner agreed. A suggestion is a question. Behavior is a requirement, not a decision.
 
 ### `deferred`
 
