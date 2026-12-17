@@ -1,0 +1,23 @@
+{
+  "id": "T1",
+  "order": 1,
+  "kind": "quality",
+  "source": "UC3",
+  "state": "approved",
+  "element": "E3",
+  "title": "A repeated command changes nothing",
+  "statement": "The help desk MUST give the first result again, with no change, for a command ID that it knows.",
+  "scenarios": [
+    {
+      "name": "Same email two times",
+      "when": "the mail gateway sends command C1 again",
+      "then": [
+        "the ticket has one message",
+        "the gateway gets the first result"
+      ],
+      "given": [
+        "command C1 was accepted"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "T3",
+  "order": 3,
+  "kind": "quality",
+  "source": "UC4",
+  "state": "approved",
+  "element": "E6",
+  "usecase": "UC4",
+  "title": "A page arrives in 1 minute",
+  "statement": "The help desk MUST send the page to the on-call agent in less than 1 minute.",
+  "scenarios": [
+    {
+      "name": "Server stops",
+      "when": "the monitoring tool opens a ticket",
+      "then": [
+        "the on-call agent gets a page in less than 1 minute"
+      ]
+    }
+  ]
+}

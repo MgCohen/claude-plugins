@@ -1,0 +1,10 @@
+{
+  "id": "V1",
+  "order": 1,
+  "term": "Participant",
+  "meaning": "A person or system that sends or gets",
+  "state": "approved",
+  "avoid": [
+    "Actor"
+  ]
+}

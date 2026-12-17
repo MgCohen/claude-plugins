@@ -1,0 +1,17 @@
+{
+  "id": "K3",
+  "order": 3,
+  "area": "inside",
+  "title": "Only the handler changes a ticket",
+  "sub": "Reads and notices never write",
+  "text": "The ticket view and the notifier only read changes. So each rule of the ticket lives in one place: the ticket, called by the handler.",
+  "refs": [
+    "D1"
+  ],
+  "shape": {
+    "tag": "no-go",
+    "lang": "C#",
+    "title": "Write access outside the handler",
+    "src": "// Never on ITicketQueries, INotifier or IReminder\nTask Save(Ticket ticket);"
+  }
+}

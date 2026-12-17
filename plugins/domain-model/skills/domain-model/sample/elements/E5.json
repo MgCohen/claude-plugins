@@ -1,0 +1,21 @@
+{
+  "id": "E5",
+  "order": 5,
+  "name": "Ticket view",
+  "side": "output",
+  "mark": "done",
+  "summary": "The answer to a query",
+  "context": "The design of this element starts from the output: the chat bot needs the state, the owner agent and the last message.",
+  "shape": {
+    "tag": "sketch",
+    "lang": "C#",
+    "title": "TicketView.cs",
+    "src": "public sealed record TicketView(\n    TicketId Id, string Subject, TicketState State,\n    string? OwnerName, string? LastMessage, DateTimeOffset Updated);"
+  },
+  "concerns": [
+    "The view is never the source of truth. The help desk can build it again from the tickets."
+  ],
+  "usecases": [
+    "UC2"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "E3",
+  "order": 3,
+  "name": "Command handler",
+  "side": "middle",
+  "mark": "done",
+  "summary": "Checks the rules, then changes the ticket",
+  "context": "The design of this middle element is known. It loads the ticket, checks the command against the ticket state, and saves the change.",
+  "shape": {
+    "tag": "contract",
+    "lang": "C#",
+    "title": "CommandHandler.cs",
+    "traces": [
+      "D1",
+      "T1"
+    ],
+    "src": "public interface ICommandHandler\n{\n    Task<Result> Handle(TicketCommand command);\n}\n\npublic sealed record Result(bool Accepted, TicketId? Ticket, string? Reason = null);"
+  },
+  "concerns": [
+    "A refusal gives a reason that tells the sender its next step.",
+    "Two commands for one ticket at the same time: only one wins."
+  ],
+  "links": [
+    {
+      "to": "E4",
+      "label": "changes"
+    }
+  ],
+  "interactions": {
+    "cap": "One command · load, check, save",
+    "src": "sequenceDiagram\n  Sender->>Handler: AddMessage\n  Handler->>Store: load ticket\n  Handler->>Ticket: apply command\n  Ticket-->>Handler: change or refusal\n  Handler->>Store: save change\n  Handler-->>Sender: result"
+  },
+  "usecases": [
+    "UC1",
+    "UC3",
+    "UC4",
+    "UC5"
+  ]
+}

@@ -1,0 +1,188 @@
+# Record schema
+
+A model is a set of records in the database of one model page. Each record is one document. The document ID is the record ID. Relations use IDs, never names. The page builds all tabs from these records.
+
+An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. The sample in `sample/` uses the same layout, so `check.py` reads both.
+
+## General rules
+
+- IDs have a prefix and a number: `UC1`, `E4`, `R12`. Never use an ID again, also after a delete.
+- `order` is a number. The page sorts each list by `order`, then by ID.
+- Text fields accept `**bold**` and `` `code` `` only.
+- `state` of an item: `proposed` (the agent wrote it), `uncertain` (the owner doubts it) or `approved` (the owner agreed).
+- A field that is empty can be absent.
+
+## Collections
+
+| Collection | ID | Stage that writes it |
+|---|---|---|
+| `model` | `meta`, `context` | 0, and each stage gate |
+| `usecases` | `UC1` | 1 |
+| `neighbors` | `N1` | 2 |
+| `ports` | `P1` | 2 |
+| `keypoints` | `K1` | 2, 6 |
+| `elements` | `E1` | 3, 4 |
+| `terms` | `V1` | 3 to 7 |
+| `requirements` | `R1` | 5 |
+| `constraints` | `T1` | 5 |
+| `flows` | `F1` | 6 |
+| `questions` | `Q1` | all |
+| `decisions` | `D1` | all |
+| `deferred` | `X1` | all |
+
+### `model/meta`
+
+```json
+{ "title": "Help desk", "eyebrow": "Domain model", "lead": "One sentence about the system.",
+  "system": "Help desk",
+  "idea": { "title": "One help desk for all support requests", "text": "…", "out": ["A knowledge base"] },
+  "situation": { "exists": ["…"], "missing": "…" },
+  "expectations": { "gives": ["…"], "needs": ["…"] },
+  "stages": { "0": "approved", "1": "approved", "2": "open", "3": "todo" } }
+```
+
+- `system`: the name of the system box on the graphs.
+- `stages`: one value for each stage `0` to `7`: `todo`, `open`, `approved` or `reopened`.
+
+### `model/context`
+
+```json
+{ "notes": ["raw line, as the owner wrote it"], "sources": ["Support inbox export"] }
+```
+
+The text stays as the owner wrote it. The agent never edits it.
+
+### `usecases`
+
+```json
+{ "id": "UC3", "order": 3, "title": "Customer replies by email", "sub": "A change to an open ticket",
+  "scenario": "Two lines maximum, the business need.", "input": "…", "output": "…",
+  "needs": ["The mail gateway can send the same email two times."],
+  "state": "approved" }
+```
+
+- `needs`: the owner's words. Stage 5 makes requirements and constraints from them.
+
+### `neighbors`
+
+```json
+{ "id": "N2", "order": 2, "name": "Mail gateway", "sends": "commands", "gets": "", "usecases": ["UC3"] }
+```
+
+- `sends`: the label of the arrow to the system. `gets`: the label of the arrow back. One of the two can be empty.
+
+### `ports`
+
+```json
+{ "id": "P1", "order": 1, "name": "Commands", "dir": "in", "element": "E3" }
+```
+
+- A port is a border input (`dir: in`) or a border output (`dir: out`).
+- `element`: the first element inside that receives the input, or the element that makes the output.
+- The Outside and Inside graphs use the same port names.
+
+### `keypoints`
+
+```json
+{ "id": "K1", "order": 1, "area": "outside", "title": "Many senders, one entry",
+  "sub": "A sender never needs its own path", "text": "…",
+  "refs": ["T1"], "shape": { "tag": "shape", "lang": "C#", "title": "Border", "src": "…" } }
+```
+
+- `area`: `outside` or `inside`. One topic for each key point.
+
+### `elements`
+
+```json
+{ "id": "E4", "order": 4, "name": "Ticket", "side": "middle", "mark": "done",
+  "summary": "State and history of one request",
+  "context": "…",
+  "shape": { "tag": "sketch", "lang": "C#", "title": "Ticket.cs", "src": "…", "traces": [] },
+  "concerns": ["…"],
+  "links": [{ "to": "E5", "label": "changes" }],
+  "interactions": { "cap": "Ticket states", "src": "stateDiagram-v2 …" },
+  "usecases": ["UC1", "UC3"] }
+```
+
+- `side`: `input`, `middle` or `output`.
+- `mark`: `done`, `you` (waits for an answer), `prog` (clarity stops here), `plan` (planned) or `none` (deferred).
+- `summary`: 8 words maximum.
+- `shape.tag`: see [rules.md](rules.md#snippet-tags). `traces`: R, T or D IDs. Necessary for `contract`.
+- `links`: the arrows of the Inside graph. Relations between elements live only here.
+- `interactions`: an optional Mermaid graph about this element only.
+
+### `terms`
+
+```json
+{ "id": "V1", "order": 1, "term": "Participant", "meaning": "A person or system that sends or gets",
+  "state": "approved", "avoid": ["Actor", "User"] }
+```
+
+- `avoid`: words that mean the same thing. `check.py` reports each one that it finds.
+
+### `requirements`
+
+```json
+{ "id": "R5", "order": 5, "title": "Customer reply reopens a waiting ticket",
+  "statement": "The help desk SHALL set a Waiting ticket to Open when the customer replies.",
+  "scenarios": [{ "name": "Customer answers", "given": ["a ticket in state Waiting"],
+                  "when": "the customer sends a reply", "then": ["the ticket state is Open"] }],
+  "element": "E4", "usecase": "UC3", "state": "approved" }
+```
+
+- `statement`: one sentence with one `SHALL` or `MUST`.
+- `scenarios`: one at minimum. `given` is optional. `when` is one event. `then` has one result at minimum.
+
+### `constraints`
+
+The same fields as `requirements`, and two more:
+
+```json
+{ "id": "T1", "kind": "quality", "source": "UC3", "…": "…" }
+```
+
+- `kind`: `domain`, `quality` or `technology`.
+- `source`: a use case ID, a decision ID, or a short text such as "operations".
+- A `technology` constraint needs `source` to be a decision ID.
+- `element` and `usecase` are optional for a constraint.
+
+### `flows`
+
+```json
+{ "id": "F1", "order": 1, "title": "Customer replies by email", "usecase": "UC3",
+  "lang": "C#", "src": "Submit(AddMessage)  border, input\n├─ …",
+  "failures": ["Unknown ticket number: the gateway gets a refusal with the reason."] }
+```
+
+- One call stack from a border input to a border output.
+- `failures`: what happens when a step fails.
+
+### `questions`
+
+```json
+{ "id": "Q2", "order": 2, "title": "Reminder rules", "text": "When does a waiting ticket get a reminder?",
+  "why": "…", "options": [{ "name": "Fixed times", "text": "one rule for all tickets" }],
+  "default": "Remind after 48 hours, close after 7 days",
+  "element": "E7", "state": "open", "answer": "" }
+```
+
+- `state`: `open` or `closed`. A closed question has an `answer`, and the answer goes to a decision, a requirement or a constraint.
+- `element` is optional. Without it, the question is global.
+
+### `decisions`
+
+```json
+{ "id": "D1", "order": 1, "title": "Only commands change a ticket", "text": "…",
+  "date": "2026-12-06", "source": "UC2" }
+```
+
+- Only what the owner agreed. A suggestion is a question.
+
+### `deferred`
+
+```json
+{ "id": "X1", "order": 1, "title": "Escalation to a lead", "text": "…",
+  "when": "Agents report tickets that wait for more than one week.", "element": "E8" }
+```
+
+- `when`: the event that makes the topic come back.

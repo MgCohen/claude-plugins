@@ -1,0 +1,10 @@
+{
+  "id": "V3",
+  "order": 3,
+  "term": "Waiting",
+  "meaning": "The agent waits for the customer",
+  "state": "uncertain",
+  "avoid": [
+    "Pending"
+  ]
+}

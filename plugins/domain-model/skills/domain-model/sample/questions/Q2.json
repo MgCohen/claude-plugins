@@ -1,0 +1,20 @@
+{
+  "id": "Q2",
+  "order": 2,
+  "title": "Reminder rules",
+  "element": "E7",
+  "state": "open",
+  "text": "When does a waiting ticket get a reminder, and when does it close?",
+  "why": "Too many reminders annoy the customer. No reminders leave old tickets open for ever.",
+  "options": [
+    {
+      "name": "Fixed times",
+      "text": "one rule for all tickets."
+    },
+    {
+      "name": "By priority",
+      "text": "an urgent ticket gets reminders sooner."
+    }
+  ],
+  "default": "Remind after 48 hours, close after 7 days"
+}

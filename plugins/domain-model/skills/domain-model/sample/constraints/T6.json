@@ -1,0 +1,18 @@
+{
+  "id": "T6",
+  "order": 6,
+  "kind": "technology",
+  "source": "D4",
+  "state": "approved",
+  "title": "C# on .NET 10",
+  "statement": "The help desk MUST use C# on .NET 10.",
+  "scenarios": [
+    {
+      "name": "Element shapes",
+      "when": "an agent writes a shape",
+      "then": [
+        "the shape is a C# record or interface"
+      ]
+    }
+  ]
+}

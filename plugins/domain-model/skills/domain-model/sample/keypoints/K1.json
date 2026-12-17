@@ -1,0 +1,21 @@
+{
+  "id": "K1",
+  "order": 1,
+  "area": "outside",
+  "title": "Many senders, one entry",
+  "sub": "A sender never needs its own path",
+  "text": "Each sender uses the same entry. A new sender, for example a phone app, needs no change inside.",
+  "refs": [
+    "D1"
+  ],
+  "shape": {
+    "tag": "contract",
+    "lang": "C#",
+    "title": "Border",
+    "traces": [
+      "D1",
+      "T1"
+    ],
+    "src": "Task<Result> Submit(TicketCommand command);   // all 4 command senders\nTask<TicketView> Get(TicketId id);             // chat bot, agent console"
+  }
+}

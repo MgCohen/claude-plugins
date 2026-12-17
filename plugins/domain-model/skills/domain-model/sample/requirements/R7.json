@@ -1,0 +1,21 @@
+{
+  "id": "R7",
+  "order": 7,
+  "title": "Reminder for a waiting ticket",
+  "element": "E7",
+  "usecase": "UC5",
+  "state": "proposed",
+  "statement": "The help desk SHALL send a reminder to the customer when a ticket waits longer than the reminder time.",
+  "scenarios": [
+    {
+      "name": "No answer",
+      "when": "the reminder time passes (see Q2)",
+      "then": [
+        "the customer gets one reminder message"
+      ],
+      "given": [
+        "a ticket in state Waiting"
+      ]
+    }
+  ]
+}

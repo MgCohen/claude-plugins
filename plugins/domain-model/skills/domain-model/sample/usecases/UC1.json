@@ -1,0 +1,14 @@
+{
+  "id": "UC1",
+  "order": 1,
+  "title": "Customer opens a ticket",
+  "sub": "From the web portal",
+  "scenario": "A customer has a problem and fills the form on the web portal. The customer wants to know that somebody got the request.",
+  "input": "The help desk receives a new ticket with a subject and a text.",
+  "output": "The customer gets a ticket number. An agent sees the ticket in the queue.",
+  "needs": [
+    "The ticket number comes back in less than 1 second.",
+    "Two clicks on Send make one ticket."
+  ],
+  "state": "approved"
+}

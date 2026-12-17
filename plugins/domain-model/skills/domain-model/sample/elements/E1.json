@@ -1,0 +1,32 @@
+{
+  "id": "E1",
+  "order": 1,
+  "name": "Command",
+  "side": "input",
+  "mark": "done",
+  "summary": "The only way to change a ticket",
+  "context": "Each change is a command: an intent that the help desk can refuse. The web portal, the mail gateway, the monitoring tool, the agent console and the reminder all send commands through one entry.",
+  "shape": {
+    "tag": "shape",
+    "lang": "C#",
+    "title": "TicketCommand.cs",
+    "traces": [],
+    "src": "public abstract record TicketCommand(Guid Id, ParticipantId From);\n\npublic sealed record OpenTicket(Guid Id, ParticipantId From, string Subject, string Text)\n    : TicketCommand(Id, From);\npublic sealed record AddMessage(Guid Id, ParticipantId From, TicketId Ticket, string Text, bool WaitsForCustomer)\n    : TicketCommand(Id, From);\npublic sealed record ChangeState(Guid Id, ParticipantId From, TicketId Ticket, TicketState To)\n    : TicketCommand(Id, From);"
+  },
+  "concerns": [
+    "The sender sets `Id`, so a retry from the mail gateway does not add a message two times.",
+    "`From` names the participant, not the tool. The notifier uses it to skip the sender."
+  ],
+  "links": [
+    {
+      "to": "E3",
+      "label": "handled by"
+    }
+  ],
+  "usecases": [
+    "UC1",
+    "UC3",
+    "UC4",
+    "UC5"
+  ]
+}

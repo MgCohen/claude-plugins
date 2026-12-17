@@ -1,0 +1,19 @@
+{
+  "id": "R1",
+  "order": 1,
+  "title": "Open a ticket",
+  "element": "E4",
+  "usecase": "UC1",
+  "state": "approved",
+  "statement": "The help desk SHALL make one Open ticket and return its number when a participant sends an open command.",
+  "scenarios": [
+    {
+      "name": "New request",
+      "when": "the web portal sends an open command with a subject and a text",
+      "then": [
+        "a ticket in state Open exists",
+        "the web portal gets the ticket number"
+      ]
+    }
+  ]
+}

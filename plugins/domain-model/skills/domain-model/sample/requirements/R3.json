@@ -1,0 +1,22 @@
+{
+  "id": "R3",
+  "order": 3,
+  "title": "Customer reply reopens a waiting ticket",
+  "element": "E4",
+  "usecase": "UC3",
+  "state": "approved",
+  "statement": "The help desk SHALL set a Waiting ticket to Open when the customer replies.",
+  "scenarios": [
+    {
+      "name": "Customer answers",
+      "when": "the customer sends a reply",
+      "then": [
+        "the ticket state is Open",
+        "the owner gets a notice"
+      ],
+      "given": [
+        "a ticket in state Waiting"
+      ]
+    }
+  ]
+}

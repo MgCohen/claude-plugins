@@ -1,0 +1,13 @@
+{
+  "id": "N7",
+  "order": 7,
+  "name": "Agents and customers",
+  "sends": "",
+  "gets": "notices",
+  "usecases": [
+    "UC1",
+    "UC3",
+    "UC4",
+    "UC5"
+  ]
+}

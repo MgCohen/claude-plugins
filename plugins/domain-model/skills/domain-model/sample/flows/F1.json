@@ -1,0 +1,13 @@
+{
+  "id": "F1",
+  "order": 1,
+  "title": "Customer replies by email",
+  "usecase": "UC3",
+  "lang": "C#",
+  "src": "Submit(AddMessage)                    border, input\n├─ CommandHandler.Handle(command)\n│  ├─ store.Load(ticketId)\n│  ├─ ticket.Apply(command)           → Waiting becomes Open\n│  └─ store.Save(change)\n├─ Notifier.Publish(change)           → notice to the owner, not to the sender\n│  ← Result(Accepted, ticketId)\n└─ border, output: one notice",
+  "failures": [
+    "Unknown ticket: Handle returns a refusal with the reason (R4). Nothing is saved.",
+    "Known command ID: Handle returns the first result (T1). Nothing is saved.",
+    "Notice channel down: the change stays saved. The notifier tries again later (T3)."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "N5",
+  "order": 5,
+  "name": "Chat bot",
+  "sends": "queries",
+  "gets": "answers",
+  "usecases": [
+    "UC2"
+  ]
+}

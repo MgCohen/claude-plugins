@@ -1,0 +1,10 @@
+{
+  "id": "N6",
+  "order": 6,
+  "name": "Clock",
+  "sends": "ticks",
+  "gets": "",
+  "usecases": [
+    "UC5"
+  ]
+}

@@ -41,6 +41,11 @@
       "name": "orch",
       "source": "./plugins/orch",
       "description": "Orchestrator plugin: session inbox, mirror, heartbeat, lease, the tools ask_user, report, update and spawn_child, and the orch skills and agents"
+    },
+    {
+      "name": "domain-model",
+      "source": "./plugins/domain-model",
+      "description": "Make a domain model stage by stage, with a stop for the owner after each stage. Records on an artifact page, rules in OpenSpec form."
     }
   ]
 }

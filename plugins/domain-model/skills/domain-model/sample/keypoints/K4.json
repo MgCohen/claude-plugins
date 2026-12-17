@@ -1,0 +1,11 @@
+{
+  "id": "K4",
+  "order": 4,
+  "area": "inside",
+  "title": "The reminder sends commands",
+  "sub": "Time uses the same rules as people",
+  "text": "On a clock tick, the reminder does not change a ticket. It sends a command back to the handler, so a reminder and a close pass the same checks as an agent.",
+  "refs": [
+    "D1"
+  ]
+}

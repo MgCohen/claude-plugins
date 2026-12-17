@@ -1,0 +1,27 @@
+{
+  "id": "E7",
+  "order": 7,
+  "name": "Reminder",
+  "side": "output",
+  "mark": "prog",
+  "summary": "Acts when a ticket waits too long",
+  "context": "Clarity stops here. The input is known: a clock tick and the waiting tickets. The rules from a tick to a reminder or a close are not decided.",
+  "shape": {
+    "tag": "sketch",
+    "lang": "C#",
+    "title": "Reminder.cs",
+    "src": "public interface IReminder\n{\n    // Returns the commands to send, for example a reminder message or a close\n    IReadOnlyList<TicketCommand> OnTick(DateTimeOffset now, IReadOnlyList<Ticket> waiting);\n}"
+  },
+  "concerns": [
+    "The reminder sends commands. It never changes a ticket directly."
+  ],
+  "links": [
+    {
+      "to": "E1",
+      "label": "sends"
+    }
+  ],
+  "usecases": [
+    "UC5"
+  ]
+}

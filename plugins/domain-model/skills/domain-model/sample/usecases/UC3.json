@@ -1,0 +1,14 @@
+{
+  "id": "UC3",
+  "order": 3,
+  "title": "Customer replies by email",
+  "sub": "A change to an open ticket",
+  "scenario": "An agent asked for a screenshot. The customer replies to the email with the screenshot.",
+  "input": "The help desk receives a new message for a ticket that exists.",
+  "output": "The agent gets a notice. The ticket stops its wait for the customer.",
+  "needs": [
+    "The mail gateway can send the same email two times.",
+    "The ticket number comes from the subject line."
+  ],
+  "state": "approved"
+}

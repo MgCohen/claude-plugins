@@ -1,0 +1,22 @@
+{
+  "id": "R4",
+  "order": 4,
+  "title": "Message for an unknown ticket",
+  "element": "E3",
+  "usecase": "UC3",
+  "state": "approved",
+  "statement": "The help desk SHALL refuse a message for an unknown ticket and give the reason.",
+  "scenarios": [
+    {
+      "name": "Wrong number in the subject",
+      "when": "the mail gateway sends a message for ticket 999",
+      "then": [
+        "the result is a refusal",
+        "the reason is \"unknown ticket\""
+      ],
+      "given": [
+        "no ticket 999 exists"
+      ]
+    }
+  ]
+}

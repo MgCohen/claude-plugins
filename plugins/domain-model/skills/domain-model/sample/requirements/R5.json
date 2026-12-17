@@ -1,0 +1,22 @@
+{
+  "id": "R5",
+  "order": 5,
+  "title": "No notice to the sender",
+  "element": "E6",
+  "usecase": "UC3",
+  "state": "approved",
+  "statement": "The help desk SHALL send a notice about a change to each participant of the ticket, except the sender.",
+  "scenarios": [
+    {
+      "name": "Customer replies",
+      "when": "the customer adds a message",
+      "then": [
+        "the owner gets a notice",
+        "the customer gets no notice"
+      ],
+      "given": [
+        "a ticket with an owner"
+      ]
+    }
+  ]
+}

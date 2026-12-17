@@ -1,0 +1,11 @@
+{
+  "id": "N4",
+  "order": 4,
+  "name": "Agent console",
+  "sends": "commands",
+  "gets": "",
+  "usecases": [
+    "UC3",
+    "UC5"
+  ]
+}

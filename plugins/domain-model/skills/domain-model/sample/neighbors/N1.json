@@ -1,0 +1,10 @@
+{
+  "id": "N1",
+  "order": 1,
+  "name": "Web portal",
+  "sends": "commands",
+  "gets": "",
+  "usecases": [
+    "UC1"
+  ]
+}

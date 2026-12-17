@@ -1,0 +1,12 @@
+{
+  "notes": [
+    "support is a mess, 4 tools, people lose emails",
+    "monitoring alerts should become tickets too, but nobody owns them",
+    "customers ask the bot \"where is my ticket\" and it can't answer",
+    "maybe reminders? agents forget waiting tickets for weeks"
+  ],
+  "sources": [
+    "Support inbox export, last 3 months.",
+    "Alert rules of the monitoring tool."
+  ]
+}

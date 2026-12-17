@@ -1,0 +1,20 @@
+{
+  "id": "Q1",
+  "order": 1,
+  "title": "Notice channel",
+  "element": "E6",
+  "state": "open",
+  "text": "Does a notice go back on the channel of the request, or does each participant choose a channel?",
+  "why": "A customer who opens a ticket by email can expect the answer by email, but may prefer the chat.",
+  "options": [
+    {
+      "name": "Source channel",
+      "text": "simple, no settings."
+    },
+    {
+      "name": "Participant choice",
+      "text": "more control, but each participant needs settings."
+    }
+  ],
+  "default": "The channel that the request came from"
+}

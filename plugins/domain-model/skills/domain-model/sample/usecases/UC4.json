@@ -1,0 +1,14 @@
+{
+  "id": "UC4",
+  "order": 4,
+  "title": "Monitoring tool opens and closes",
+  "sub": "A system is the customer",
+  "scenario": "A server stops. The monitoring tool opens a ticket, and closes it when the server works again.",
+  "input": "The help desk receives a new ticket from a system, and later a close.",
+  "output": "The on-call agent gets a page. The tool gets nothing back.",
+  "needs": [
+    "A system is a participant, the same as a person.",
+    "The page arrives in less than 1 minute."
+  ],
+  "state": "approved"
+}

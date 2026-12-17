@@ -1,0 +1,10 @@
+{
+  "id": "V4",
+  "order": 4,
+  "term": "Notice",
+  "meaning": "A message about a change to a ticket",
+  "state": "proposed",
+  "avoid": [
+    "Notification"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "E6",
+  "order": 6,
+  "name": "Notifier",
+  "side": "output",
+  "mark": "you",
+  "summary": "Tells each participant about a change",
+  "context": "The design of this element starts from the output: each participant gets a notice about each change that concerns it.",
+  "shape": {
+    "tag": "sketch",
+    "lang": "C#",
+    "title": "Notifier.cs",
+    "src": "public sealed record Notice(ParticipantId To, TicketId Ticket, string Kind, string Text);\n\npublic interface INotifier\n{\n    IAsyncEnumerable<Notice> Subscribe(ParticipantId participant);\n}"
+  },
+  "concerns": [
+    "The notifier runs apart from the command path, so a slow channel does not slow a command."
+  ],
+  "usecases": [
+    "UC1",
+    "UC3",
+    "UC4"
+  ]
+}

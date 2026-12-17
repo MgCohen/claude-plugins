@@ -1,0 +1,8 @@
+{
+  "id": "D1",
+  "order": 1,
+  "title": "Only commands change a ticket",
+  "date": "2026-12-06",
+  "source": "UC2",
+  "text": "A query never changes state. The reminder also sends commands, so each change passes the same checks."
+}

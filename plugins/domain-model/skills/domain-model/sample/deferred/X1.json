@@ -1,0 +1,8 @@
+{
+  "id": "X1",
+  "order": 1,
+  "title": "Escalation to a lead",
+  "element": "E8",
+  "text": "An old ticket stays with its owner for now. The inventory keeps Escalation as deferred.",
+  "when": "Agents report tickets that wait for more than one week."
+}

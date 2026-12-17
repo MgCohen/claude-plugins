@@ -1,0 +1,14 @@
+{
+  "id": "UC2",
+  "order": 2,
+  "title": "Chat bot tells the state",
+  "sub": "A read, with no change",
+  "scenario": "A customer asks the chat bot what happened to the request. The chat bot asks the help desk.",
+  "input": "The help desk receives a question about one ticket.",
+  "output": "The chat bot gets the state, the name of the agent and the last message.",
+  "needs": [
+    "A customer sees only their own tickets.",
+    "The read never changes the ticket."
+  ],
+  "state": "approved"
+}

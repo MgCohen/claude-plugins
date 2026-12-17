@@ -1,0 +1,10 @@
+{
+  "id": "E8",
+  "order": 8,
+  "name": "Escalation",
+  "side": "output",
+  "mark": "none",
+  "summary": "Moves an old ticket to a lead",
+  "context": "Deferred. See X1.",
+  "usecases": []
+}

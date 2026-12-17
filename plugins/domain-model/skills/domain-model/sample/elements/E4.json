@@ -1,0 +1,44 @@
+{
+  "id": "E4",
+  "order": 4,
+  "name": "Ticket",
+  "side": "middle",
+  "mark": "done",
+  "summary": "State and history of one request",
+  "context": "The ticket owns the lifecycle rules. Each change adds one entry to its history.",
+  "shape": {
+    "tag": "shape",
+    "lang": "C#",
+    "title": "Ticket.cs",
+    "traces": [],
+    "src": "public enum TicketState { Open, Waiting, Closed }\n\npublic sealed record Ticket(\n    TicketId Id,\n    ParticipantId Customer,\n    ParticipantId? Owner,\n    TicketState State,\n    IReadOnlyList<TicketEntry> History);"
+  },
+  "concerns": [
+    "Each change adds one history entry. The history never changes."
+  ],
+  "links": [
+    {
+      "to": "E5",
+      "label": "updates"
+    },
+    {
+      "to": "E6",
+      "label": "changes"
+    },
+    {
+      "to": "E7",
+      "label": "waiting tickets"
+    }
+  ],
+  "interactions": {
+    "cap": "Ticket states · closed is not the end",
+    "src": "stateDiagram-v2\n  [*] --> Open\n  Open --> Waiting: agent asks\n  Waiting --> Open: customer answers\n  Open --> Closed: agent closes\n  Waiting --> Closed: no answer\n  Closed --> Open: customer writes"
+  },
+  "usecases": [
+    "UC1",
+    "UC2",
+    "UC3",
+    "UC4",
+    "UC5"
+  ]
+}

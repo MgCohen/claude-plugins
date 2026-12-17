@@ -1,0 +1,10 @@
+{
+  "id": "N2",
+  "order": 2,
+  "name": "Mail gateway",
+  "sends": "commands",
+  "gets": "",
+  "usecases": [
+    "UC3"
+  ]
+}

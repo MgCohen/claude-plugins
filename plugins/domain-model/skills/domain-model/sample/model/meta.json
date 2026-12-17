@@ -1,0 +1,43 @@
+{
+  "title": "Help desk",
+  "eyebrow": "Domain model · Sample",
+  "system": "Help desk",
+  "lead": "A sample model: one help desk for the support requests of four tools. The skill `domain-model` fills a page like this one, stage by stage.",
+  "idea": {
+    "title": "One help desk for all support requests",
+    "text": "Each tool that talks to customers can open, read or change a ticket in one help desk. The help desk keeps one state for each request and tells each participant what changed.",
+    "out": [
+      "A knowledge base or a FAQ.",
+      "Billing, or time records of the agents."
+    ]
+  },
+  "situation": {
+    "exists": [
+      "A web form that sends an email to a shared inbox.",
+      "Monitoring alerts in a chat channel.",
+      "A chat bot that answers only FAQ questions."
+    ],
+    "missing": "Agents copy requests between the tools by hand. A customer who asks for the state gets a different answer from each tool."
+  },
+  "expectations": {
+    "gives": [
+      "The use cases that define the outside.",
+      "One element page for each part of the inside.",
+      "Requirements and constraints in OpenSpec form.",
+      "A list of the points where the design is not clear."
+    ],
+    "needs": [
+      "Your answers to the open questions."
+    ]
+  },
+  "stages": {
+    "0": "approved",
+    "1": "approved",
+    "2": "approved",
+    "3": "approved",
+    "4": "approved",
+    "5": "approved",
+    "6": "approved",
+    "7": "open"
+  }
+}

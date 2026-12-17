@@ -1,0 +1,19 @@
+{
+  "id": "T2",
+  "order": 2,
+  "kind": "quality",
+  "source": "UC1",
+  "state": "approved",
+  "usecase": "UC1",
+  "title": "Ticket number in 1 second",
+  "statement": "The help desk MUST return the ticket number in less than 1 second.",
+  "scenarios": [
+    {
+      "name": "Normal load",
+      "when": "a participant sends an open command",
+      "then": [
+        "the result arrives in less than 1 second"
+      ]
+    }
+  ]
+}

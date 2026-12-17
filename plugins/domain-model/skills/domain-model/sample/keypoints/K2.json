@@ -1,0 +1,11 @@
+{
+  "id": "K2",
+  "order": 2,
+  "area": "outside",
+  "title": "A sender can repeat a command",
+  "sub": "The mail gateway sends at least once",
+  "text": "The sender sets the command ID. If the help desk knows the ID, it returns the first result again and changes nothing.",
+  "refs": [
+    "T1"
+  ]
+}

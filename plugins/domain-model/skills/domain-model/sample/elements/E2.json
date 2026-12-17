@@ -1,0 +1,27 @@
+{
+  "id": "E2",
+  "order": 2,
+  "name": "Query",
+  "side": "input",
+  "mark": "done",
+  "summary": "Reads a ticket, never changes it",
+  "context": "The chat bot and the agent console read tickets. A query goes to the ticket view, not to the ticket.",
+  "shape": {
+    "tag": "sketch",
+    "lang": "C#",
+    "title": "TicketQueries.cs",
+    "src": "public interface ITicketQueries\n{\n    Task<TicketView?> Get(TicketId id);\n    Task<IReadOnlyList<TicketView>> List(TicketState? state, ParticipantId? owner);\n}"
+  },
+  "concerns": [
+    "A customer sees only their own tickets."
+  ],
+  "links": [
+    {
+      "to": "E5",
+      "label": "reads"
+    }
+  ],
+  "usecases": [
+    "UC2"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "R2",
+  "order": 2,
+  "title": "Customer reads only own tickets",
+  "element": "E2",
+  "usecase": "UC2",
+  "state": "approved",
+  "statement": "The help desk SHALL give a ticket view only to the customer of the ticket and to agents.",
+  "scenarios": [
+    {
+      "name": "Own ticket",
+      "when": "customer A asks for ticket 7",
+      "then": [
+        "customer A gets the view of ticket 7"
+      ],
+      "given": [
+        "ticket 7 of customer A"
+      ]
+    },
+    {
+      "name": "Ticket of another customer",
+      "when": "customer B asks for ticket 7",
+      "then": [
+        "customer B gets the result \"not found\""
+      ],
+      "given": [
+        "ticket 7 of customer A"
+      ]
+    }
+  ]
+}

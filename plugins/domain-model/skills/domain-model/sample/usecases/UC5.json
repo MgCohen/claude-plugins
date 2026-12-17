@@ -1,0 +1,13 @@
+{
+  "id": "UC5",
+  "order": 5,
+  "title": "Customer does not answer",
+  "sub": "Time is an input too",
+  "scenario": "An agent asks the customer a question. The customer does not answer for days.",
+  "input": "The help desk receives the question. Then only time passes.",
+  "output": "The customer gets a reminder. Later, the ticket closes.",
+  "needs": [
+    "The times for the reminder and the close are not decided."
+  ],
+  "state": "uncertain"
+}

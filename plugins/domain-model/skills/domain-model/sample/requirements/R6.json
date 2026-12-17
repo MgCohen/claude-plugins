@@ -1,0 +1,31 @@
+{
+  "id": "R6",
+  "order": 6,
+  "title": "Closed ticket reopens on a customer message",
+  "element": "E4",
+  "usecase": "UC3",
+  "state": "uncertain",
+  "statement": "The help desk SHALL set a Closed ticket to Open only when the customer sends a message.",
+  "scenarios": [
+    {
+      "name": "Customer writes again",
+      "when": "the customer sends a message",
+      "then": [
+        "the ticket state is Open"
+      ],
+      "given": [
+        "a ticket in state Closed"
+      ]
+    },
+    {
+      "name": "Agent writes on a closed ticket",
+      "when": "the owner sends a message",
+      "then": [
+        "the ticket state stays Closed"
+      ],
+      "given": [
+        "a ticket in state Closed"
+      ]
+    }
+  ]
+}

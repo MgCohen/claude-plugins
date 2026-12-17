@@ -1,0 +1,10 @@
+{
+  "id": "V2",
+  "order": 2,
+  "term": "Owner",
+  "meaning": "The agent responsible for a ticket",
+  "state": "approved",
+  "avoid": [
+    "Assignee"
+  ]
+}
