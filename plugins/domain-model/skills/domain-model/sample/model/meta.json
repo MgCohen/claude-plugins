@@ -5,31 +5,28 @@
   "lead": "A sample model: one help desk for the support requests of four tools. The skill `domain-model` fills a page like this one, stage by stage.",
   "idea": {
     "title": "One help desk for all support requests",
-    "text": "Each tool that talks to customers can open, read or change a ticket in one help desk. The help desk keeps one state for each request and tells each participant what changed.",
-    "out": [
-      "A knowledge base or a FAQ.",
-      "Billing, or time records of the agents."
-    ]
+    "text": "Each tool that talks to customers can open, read or change a ticket in one help desk. The help desk keeps one state for each request and tells each participant what changed."
   },
-  "situation": {
-    "exists": [
-      "A web form that sends an email to a shared inbox.",
-      "Monitoring alerts in a chat channel.",
-      "A chat bot that answers only FAQ questions."
-    ],
-    "missing": "Agents copy requests between the tools by hand. A customer who asks for the state gets a different answer from each tool."
-  },
-  "expectations": {
-    "gives": [
-      "The use cases that define the outside.",
-      "One element page for each part of the inside.",
-      "Requirements and constraints in OpenSpec form.",
-      "A list of the points where the design is not clear."
-    ],
-    "needs": [
-      "Your answers to the open questions."
-    ]
-  },
+  "goals": [
+    "One entry for all tools: each tool opens, reads and changes tickets through the help desk.",
+    "One state for each request: each participant sees the same answer.",
+    "Each participant hears about each change, except its own.",
+    "Open requests do not wait in silence: reminders and escalation."
+  ],
+  "priorities": [
+    {
+      "quality": "Consistency",
+      "why": "Each tool must show the same ticket state."
+    },
+    {
+      "quality": "Reliability",
+      "why": "A request must never get lost between tools."
+    },
+    {
+      "quality": "Response time",
+      "why": "A tool must get a ticket number while the user waits."
+    }
+  ],
   "stages": {
     "0": "approved",
     "1": "approved",

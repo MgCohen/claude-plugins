@@ -1,0 +1,11 @@
+{
+  "id": "F2",
+  "order": 2,
+  "area": "outside",
+  "title": "Customer replies by email",
+  "usecase": "UC3",
+  "diagram": "sequenceDiagram\n  participant C as Customer\n  participant G as Mail gateway\n  participant H as Help desk\n  participant A as Agent console\n  C->>G: reply mail\n  G->>H: add message (ticket 7)\n  H-->>G: accepted\n  H->>A: notice: new message on ticket 7",
+  "failures": [
+    "Unknown ticket number: the gateway gets a refusal with the reason (R4)."
+  ]
+}

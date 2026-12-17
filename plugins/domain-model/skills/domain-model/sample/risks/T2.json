@@ -1,0 +1,11 @@
+{
+  "id": "T2",
+  "order": 2,
+  "title": "One database is one point of failure",
+  "mitigation": "Daily backups and a restore test each month.",
+  "decision": "D3",
+  "elements": [
+    "E4",
+    "E5"
+  ]
+}

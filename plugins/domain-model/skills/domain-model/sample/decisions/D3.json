@@ -12,12 +12,6 @@
       "reason": "Two stores need a sync, and the first version has a small load."
     }
   ],
-  "risks": [
-    {
-      "risk": "One database is one point of failure",
-      "mitigation": "Daily backups and a restore test each month."
-    }
-  ],
   "elements": [
     "E4",
     "E5"

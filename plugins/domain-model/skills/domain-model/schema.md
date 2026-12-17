@@ -24,9 +24,10 @@ An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. T
 | `elements` | `E1` | 3, 4 |
 | `terms` | `V1` | 3 to 7 |
 | `requirements` | `R1` | 5 |
-| `flows` | `F1` | 6 |
+| `flows` | `F1` | 2, 6 |
 | `questions` | `Q1` | all |
 | `decisions` | `D1` | all |
+| `risks` | `T1` | all |
 | `deferred` | `X1` | all |
 
 ### `model/meta`
@@ -34,14 +35,17 @@ An export with `ArtifactData` `out_dir` writes `<dir>/<collection>/<id>.json`. T
 ```json
 { "title": "Help desk", "eyebrow": "Domain model", "lead": "One sentence about the system.",
   "system": "Help desk",
-  "idea": { "title": "One help desk for all support requests", "text": "…", "out": ["A knowledge base"] },
-  "situation": { "exists": ["…"], "missing": "…" },
-  "expectations": { "gives": ["…"], "needs": ["…"] },
+  "idea": { "title": "One help desk for all support requests", "text": "…" },
+  "goals": ["One entry for all tools: …"],
+  "priorities": [{ "quality": "Consistency", "why": "Each tool must show the same ticket state." }],
   "stages": { "0": "approved", "1": "approved", "2": "open", "3": "todo" } }
 ```
 
 - `system`: the name of the system box on the graphs.
 - `lead`: 1 to 3 sentences under the page title: what the system does. Stage 1 writes it.
+- `idea`: what the system does and for whom. `title` 2 to 5 words, `text` 1 to 3 sentences.
+- `goals`: 2 to 6 deliverables or high-level results of the system, one sentence each.
+- `priorities`: the top 3 qualities, most important first. `why`: one sentence.
 - `stages`: one value for each stage `0` to `7`: `todo`, `open`, `approved` or `reopened`.
 
 ### `model/context`
@@ -143,13 +147,14 @@ The text stays as the owner wrote it. The agent never edits it.
 ### `flows`
 
 ```json
-{ "id": "F1", "order": 1, "title": "Customer replies by email", "usecase": "UC3",
+{ "id": "F1", "order": 1, "area": "inside", "title": "Customer replies by email", "usecase": "UC3",
   "lang": "C#", "src": "Submit(AddMessage)  border, input\n├─ …",
   "failures": ["Unknown ticket number: the gateway gets a refusal with the reason."] }
 ```
 
-- One call stack from a border input to a border output.
-- `failures`: what happens when a step fails.
+- `area`: `outside` (between the neighbors and the system) or `inside` (between the elements).
+- A flow has `src` (a call stack, text) or `diagram` (Mermaid source, for example a `sequenceDiagram`). Not both.
+- `failures`: optional. What happens when a step fails.
 
 ### `questions`
 
@@ -169,18 +174,27 @@ The text stays as the owner wrote it. The agent never edits it.
 ```json
 { "id": "D3", "order": 3, "kind": "technology", "title": "One PostgreSQL database", "text": "…",
   "date": "2026-12-06", "source": "operations", "elements": ["E4"],
-  "alternatives": [{ "option": "A document store", "reason": "…" }],
-  "risks": [{ "risk": "One database is one point of failure", "mitigation": "…" }] }
+  "alternatives": [{ "option": "A document store", "reason": "…" }] }
 ```
 
 - A decision is a design choice: how the system is built. It is the home of the parts of an OpenSpec `design.md`. The page shows decisions on the Design tab.
 - `kind`: `architecture` (the default: structure, patterns, data flow), `technology` (a product, store, framework or language) or `guideline` (a rule for how to write the code).
 - `text`: the choice and the reason, 1 to 3 sentences.
 - `alternatives`: optional. Each option that the owner refused, with the reason.
-- `risks`: optional. What can go wrong with the choice, with the mitigation.
 - `elements`: optional. The elements that the decision applies to. Without it, the decision is global.
 - `source`: the ID of a use case, a question or a requirement, or a short text such as "the team".
 - Only what the owner agreed. A suggestion is a question. Behavior is a requirement, not a decision.
+
+### `risks`
+
+```json
+{ "id": "T1", "order": 1, "title": "One database is one point of failure",
+  "mitigation": "Daily backups and a restore test each month.", "decision": "D3", "elements": ["E4"] }
+```
+
+- The OpenSpec "Risks / Trade-offs" list: a risk and its mitigation. The page shows it on the Design tab.
+- `title`: the risk, one sentence. `mitigation`: one or two sentences.
+- `decision` and `elements`: optional. The decision that makes the risk, and the elements that it affects.
 
 ### `deferred`
 

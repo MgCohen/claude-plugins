@@ -38,7 +38,7 @@ The model is a set of records in the database of one model page. The page builds
 Do this one time at the start of each session, and again if a write fails on a version.
 
 1. Delete `<mirror>`. Export each collection with `ArtifactData` `list` and `out_dir: <mirror>`. Send all list calls in one message.
-   Collections: `model`, `usecases`, `neighbors`, `ports`, `keypoints`, `elements`, `terms`, `requirements`, `flows`, `questions`, `decisions`, `deferred`.
+   Collections: `model`, `usecases`, `neighbors`, `ports`, `keypoints`, `elements`, `terms`, `requirements`, `flows`, `questions`, `decisions`, `risks`, `deferred`.
 2. Record the versions from the list results: `python -I <skill>/scripts/sync.py versions <mirror> model/meta=3 elements/E1=2 …`
 3. Read `<mirror>/model/meta.json`.
 

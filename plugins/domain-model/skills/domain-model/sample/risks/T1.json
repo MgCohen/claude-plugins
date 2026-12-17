@@ -1,0 +1,7 @@
+{
+  "id": "T1",
+  "order": 1,
+  "title": "Each new feature must go through a command",
+  "mitigation": "The command list stays small: one command for each kind of change.",
+  "decision": "D1"
+}

@@ -17,12 +17,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-STAGE = {"model": 0, "questions": 0, "decisions": 0, "deferred": 0, "usecases": 1,
+STAGE = {"model": 0, "questions": 0, "decisions": 0, "risks": 0, "deferred": 0, "usecases": 1,
          "neighbors": 2, "ports": 2, "keypoints": 2, "elements": 3, "terms": 3,
-         "requirements": 5, "flows": 6}
+         "requirements": 5, "flows": 2}
 PREFIX = {"usecases": "UC", "neighbors": "N", "ports": "P", "keypoints": "K",
           "elements": "E", "terms": "V", "requirements": "R", "flows": "F",
-          "questions": "Q", "decisions": "D", "deferred": "X"}
+          "questions": "Q", "decisions": "D", "risks": "T", "deferred": "X"}
 COLLECTION = {p: c for c, p in PREFIX.items()}
 REFS = [("ports", "element", ["E"]),
         ("keypoints", "refs", ["R", "D", "Q"]),
@@ -36,7 +36,9 @@ REFS = [("ports", "element", ["E"]),
         ("flows", "usecase", ["UC"]),
         ("questions", "element", ["E"]),
         ("deferred", "element", ["E"]),
-        ("decisions", "elements", ["E"])]
+        ("decisions", "elements", ["E"]),
+        ("risks", "decision", ["D"]),
+        ("risks", "elements", ["E"])]
 ITEM_STATES = ["proposed", "uncertain", "approved"]
 STAGE_STATES = ["todo", "open", "approved", "reopened"]
 REQUIREMENT_KINDS = ["behavior", "domain", "quality"]
@@ -44,7 +46,7 @@ DECISION_KINDS = ["architecture", "technology", "guideline"]
 TAGS = ["sketch", "shape", "contract", "no-go"]
 MARKS = ["done", "you", "plan", "none"]
 ID_RE = re.compile(r"([A-Z]+)\d+")
-TEXT_ID_RE = re.compile(r"\b(?:UC|[NPKEVRFQDX])\d+\b")
+TEXT_ID_RE = re.compile(r"\b(?:UC|[NPKEVRFQDTX])\d+\b")
 
 
 class Report:
@@ -246,7 +248,7 @@ def check_text_ids(m, report):
                 continue
             for path, text in walk_strings(rec):
                 # Code can contain names such as E2 or T1 that are not record IDs.
-                if path in ("id", "shape.src") or (coll, path) == ("flows", "src"):
+                if path in ("id", "shape.src") or (coll, path) in (("flows", "src"), ("flows", "diagram")):
                     continue
                 # A value that is only an ID is a relation, and check_refs checks it.
                 if ID_RE.fullmatch(text):
@@ -379,10 +381,27 @@ def check_values(m, report):
     for rid, rec in m.items("decisions"):
         if rec.get("kind", "architecture") not in DECISION_KINDS:
             report.error(rid, f"kind is {rec.get('kind')!r}. Use {one_of(DECISION_KINDS)}.")
-        for field, keys in (("alternatives", ("option", "reason")), ("risks", ("risk", "mitigation"))):
-            for i, x in enumerate(rec.get(field) or []):
-                if not isinstance(x, dict) or not all(str(x.get(k, "")).strip() for k in keys):
-                    report.error(rid, f"{field}[{i}] needs {keys[0]} and {keys[1]}.")
+        for i, x in enumerate(rec.get("alternatives") or []):
+            if not isinstance(x, dict) or not all(str(x.get(k, "")).strip() for k in ("option", "reason")):
+                report.error(rid, f"alternatives[{i}] needs option and reason.")
+        if "risks" in rec:
+            report.error(rid, "risks is not a decision field. Write each risk as a risks record.")
+    for rid, rec in m.items("risks"):
+        if not str(rec.get("title", "")).strip() or not str(rec.get("mitigation", "")).strip():
+            report.error(rid, "a risk needs title and mitigation.")
+    for rid, rec in m.items("flows"):
+        if rec.get("area") not in ("outside", "inside"):
+            report.error(rid, f"area is {rec.get('area')!r}. Use outside or inside.")
+        if bool(str(rec.get("src", "")).strip()) == bool(str(rec.get("diagram", "")).strip()):
+            report.error(rid, "a flow needs src (a call stack) or diagram (Mermaid), not both and not none.")
+    meta = m.recs.get("model", {}).get("meta") or {}
+    for old in ("situation", "expectations"):
+        if old in meta:
+            report.error("meta", f"{old} is removed. Use goals and priorities.")
+    if "out" in (meta.get("idea") or {}):
+        report.error("meta", "idea.out is removed. Put a topic for a later version in deferred.")
+    if len(meta.get("priorities") or []) > 3:
+        report.warn("meta", "priorities has more than 3 qualities. Keep the top 3.")
 
 
 CHECKS = [check_ids, check_refs, check_coverage, check_neighbors, check_summaries,

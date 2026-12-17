@@ -1,6 +1,7 @@
 {
   "id": "F1",
   "order": 1,
+  "area": "inside",
   "title": "Customer replies by email",
   "usecase": "UC3",
   "lang": "C#",

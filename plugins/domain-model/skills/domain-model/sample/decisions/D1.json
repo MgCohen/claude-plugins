@@ -11,11 +11,5 @@
       "option": "Queries may also change a ticket",
       "reason": "Then the checks of the command handler do not see each change."
     }
-  ],
-  "risks": [
-    {
-      "risk": "Each new feature must go through a command",
-      "mitigation": "The command list stays small: one command for each kind of change."
-    }
   ]
 }

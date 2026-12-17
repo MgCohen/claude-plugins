@@ -1,0 +1,9 @@
+{
+  "id": "T3",
+  "order": 3,
+  "title": "The mail gateway can be slow",
+  "mitigation": "The gateway puts each mail in a queue and sends it again. A repeated command changes nothing (R8).",
+  "elements": [
+    "E1"
+  ]
+}
