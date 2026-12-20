@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Rules for all written output in ASD-STE100 Simplified Technical English (STE), for each kind of text. Load it before you write a document, an artifact, a README, a report, slides, a commit message, a PR description, code comments or pseudocode. Also load it when the user asks for "technical English", "STE" or "ASD-STE100".
+description: Rules for all written output in ASD-STE100 Simplified Technical English (STE), for each kind of text. Load it before you write a document, an artifact, a README, a report, slides, a commit message, a PR description or code comments. Also load it when the user asks for "technical English", "STE" or "ASD-STE100".
 ---
 
 # Writing
@@ -17,7 +17,7 @@ Each kind of text has its own content rules. All kinds use the same language rul
 | A review of an HTML artifact | `review-guide.md`, or start the `writing:artifact-reviewer` agent |
 | A commit message or a PR description | `language.md`, then `commits-prs.md` |
 | Code comments or docstrings | `language.md`, then `code-comments.md` |
-| Pseudocode: a logic model or a structure model | `language.md`, then `pseudocode.md` |
+| Pseudocode | `language.md`, then the `pseudocode` skill |
 | A prompt for a subagent or another session | `language.md` |
 
 If one task writes more than one kind, read the file for each kind.
