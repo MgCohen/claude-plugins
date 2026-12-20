@@ -24,6 +24,7 @@ Each rule is in one file that Claude reads.
 | Reviewer agent | `agents/artifact-reviewer.md` | After each publish | Review of an artifact |
 | Commits and PRs | `skills/writing/commits-prs.md` | Commits, PRs | Change record |
 | Code comments | `skills/writing/code-comments.md` | Comments, docstrings | Comment rules |
+| Pseudocode | `skills/writing/pseudocode.md` | Pseudocode snippets | Notation, keywords, rules |
 | Word list | `skills/writing/words.md` | When necessary | Word substitutions |
 | Hooks | `hooks/hooks.json` | See the hook table | Pointers, the lint, the stop guard |
 | Artifact checks | `hooks/artifact_check.py` | Each publish of an artifact | Lint, review pointer, stop guard |
@@ -35,6 +36,7 @@ flowchart LR
     B -->|HTML artifact| F[documents.md + artifacts.md]
     B -->|Commit or PR| D[language.md + commits-prs.md]
     B -->|Code comment| E[language.md + code-comments.md]
+    B -->|Pseudocode| G[language.md + pseudocode.md]
     B -->|Chat reply| F[Output style only]
 ```
 
