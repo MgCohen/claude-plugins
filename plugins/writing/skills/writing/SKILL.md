@@ -17,6 +17,7 @@ Each kind of text has its own content rules. All kinds use the same language rul
 | A review of an HTML artifact | `review-guide.md`, or start the `writing:artifact-reviewer` agent |
 | A commit message or a PR description | `language.md`, then `commits-prs.md` |
 | Code comments or docstrings | `language.md`, then `code-comments.md` |
+| Pseudocode | `language.md`, then the `pseudocode` skill |
 | A prompt for a subagent or another session | `language.md` |
 
 If one task writes more than one kind, read the file for each kind.
