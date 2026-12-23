@@ -31,7 +31,15 @@ Do not publish .NET packages to GitHub Packages. New packages there are private,
 
 ## Add a package to a repo
 
-1. Give the project an ID that the policy of the repo permits: `ABox.*` in `core` and `apphost`, `Umpire*` in `umpire`.
+1. Give the project an ID that starts with `ABox.` and that the policy of the repo permits:
+
+   | Repo | Pattern |
+   |---|---|
+   | `core` | `ABox.*` |
+   | `apphost` | `ABox.AppHost*` |
+   | `umpire` | `ABox.Umpire*` |
+   | `vsa` | `ABox.Vsa*` |
+
 2. Add a `<Description>` to the project file.
 3. Make sure that `tests/Packages/check.sh` packs the project.
 
@@ -62,15 +70,25 @@ Complete the fields in this order. The scopes stay disabled until the package ow
 | Workflow File | `publish.yml` |
 | Environment | Empty |
 | Scopes | Push new packages and package versions |
-| Glob Patterns | The prefix of the repo, for example `ABox.*` |
+| Glob Patterns | `ABox.<Name>*`, for example `ABox.Vsa*`. Do not write `ABox.<Name>.*`, because it does not match the package `ABox.<Name>` |
 
 Make sure that "Push" is selected before you click "Create". The policy then shows as "Active" in the list.
+
+To change the pattern of a policy, click "Edit". The pattern field is empty, and the text that you save replaces the old pattern.
 
 ## Check the result
 
 1. Read the run: `gh run list -R ABox-labs/<repo> --workflow publish.yml --limit 1`.
 2. Wait for the scan. A push that succeeds is not available until the scan is complete, which can take many minutes for a new package.
 3. Look for the version: `curl -s https://api.nuget.org/v3-flatcontainer/<id in lowercase>/index.json`. Before the scan is complete, a new package gives 404.
+4. For a tool package, also wait for `https://api.nuget.org/v3/registration5-gz-semver2/<id in lowercase>/index.json`. `dotnet tool restore` reads that index, which can be ready later.
+
+## Hide a version
+
+Hide a version only if the user asked for it. A hidden version does not show in search, but existing references still work.
+
+1. Open `https://www.nuget.org/packages/<id>/<version>/Manage` in the Chrome of the user.
+2. Open "Listing", clear "List in search results." and click "Save". Do this for each version.
 
 ## Failures
 
