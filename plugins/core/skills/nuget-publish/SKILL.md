@@ -18,13 +18,14 @@ Do not publish .NET packages to GitHub Packages. New packages there are private,
 - A version on nuget.org is permanent: you can hide it, but not delete it. Publish only if the user asked for it.
 - Do not make or store an API key.
 - Publish a dependency first, and wait until nuget.org has it.
+- To decide which repositories use the new version, load the `abox-propagate` skill.
 - Ask the user before you create a repo.
 
 ## Publish a new version
 
 | Version | Action |
 |---|---|
-| Next preview, `<Version>-preview.<n>` | Merge to `main` |
+| Next preview, `<Version>-preview.<n>` | Merge a change that can change a package (`paths` in `publish.yml`) to `main` |
 | A specific version | Push the tag `v<version>` |
 
 `<Version>` is in `src/Directory.Build.props`. All packages of a repo have the same version.
