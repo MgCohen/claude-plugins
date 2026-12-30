@@ -21,7 +21,7 @@ A repository can use each repository on its left. A reference never goes to the 
 | New public API | Only the repository that needs it now | The PR of that repository merges |
 | Breaking change, rename | Each direct user, in one planned batch | `04-console` of `vsa-consumer-dotnet` passes |
 | Security fault, serious fault | Each affected repository, immediately | `04-console` passes |
-| Shared guideline (`core/docs/guidelines.md`) | Each repository, in its next normal PR | It merges in `core` |
+| Shared file (`ABox-labs/template`) | Each repository, in its next normal PR | It merges in `template` |
 
 ## Before the first merge
 

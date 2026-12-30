@@ -8,14 +8,19 @@ description: Publish and update the public .NET packages of the ABox-labs organi
 Each repo publishes with its own workflow. nuget.org trusts that workflow through a Trusted Publishing policy, so there is no stored key.
 
 ```
-merge to main → .github/workflows/publish.yml → key for 1 hour → push → scan → public package
+branch → PR → dev    publishes a preview, for example 0.1.1-preview.3
+dev    → PR → main   publishes a release, for example 0.1.1
+merge → .github/workflows/publish.yml → key for 1 hour → push → scan → public package
 ```
+
+`docs/workflow.md` of each repo has the full rules for branches and versions. If a repo does not have this file, read the comment at the top of its `publish.yml` before you publish.
 
 Do not publish .NET packages to GitHub Packages. New packages there are private, no API changes that, and an install needs a token.
 
 ## Rules
 
 - A version on nuget.org is permanent: you can hide it, but not delete it. Publish only if the user asked for it.
+- A merge to `main` or a manual start of "Publish" on `main` is a release. Do it only if the user approved that release.
 - Do not make or store an API key.
 - Publish a dependency first, and wait until nuget.org has it.
 - To decide which repositories use the new version, load the `abox-propagate` skill.
@@ -25,10 +30,14 @@ Do not publish .NET packages to GitHub Packages. New packages there are private,
 
 | Version | Action |
 |---|---|
-| Next preview, `<Version>-preview.<n>` | Merge a change that can change a package (`paths` in `publish.yml`) to `main` |
-| A specific version | Push the tag `v<version>` |
+| Next preview | Merge a PR to `dev` that can change a package (`paths` in `publish.yml`) |
+| Next release | Open a PR from `dev` to `main`. After the approval of the user, merge it with a merge commit |
+| Preview or release without a package change | Start the workflow "Publish" by hand on `dev` or `main` |
+| New minor version, for a breaking change | In the PR to `dev`, increase the `Version` property in `src/`, for example from `0.1.0` to `0.2.0` |
 
-`<Version>` is in `src/Directory.Build.props`. All packages of a repo have the same version.
+`scripts/version.sh` calculates each version from the git tags. Do not push a version tag, and do not edit a patch or preview number. All packages of a repo have the same version.
+
+A release cannot depend on a preview package. Before you open the PR to `main`, move the repo to released versions of its ABox packages.
 
 ## Add a package to a repo
 
@@ -46,14 +55,13 @@ Do not publish .NET packages to GitHub Packages. New packages there are private,
 
 ## Prepare a repo
 
-The reference is [ABox-labs/core](https://github.com/ABox-labs/core). Copy its files, then change the solution, the names and the URL.
+The reference is [ABox-labs/template](https://github.com/ABox-labs/template). It gives the workflows, the scripts and `docs/workflow.md`.
 
 1. If the repo does not exist, create it: `gh repo create ABox-labs/<repo> --public`.
-2. Copy `.github/workflows/publish.yml` and `ci.yml`.
-3. Copy the package data in `src/Directory.Build.props`, and the check in `tests/Packages/`.
-4. Set the nuget.org profile: `gh variable set NUGET_USER -R ABox-labs/<repo> --body MgCohen`.
-5. Add the policy (see the next section).
-6. Merge to `main`, then check the result.
+2. Follow the README of the template: "Start a new repository" or "Adopt an existing repository". It includes the branch `dev` and the GitHub settings.
+3. Set the nuget.org profile: `gh variable set NUGET_USER -R ABox-labs/<repo> --body MgCohen`.
+4. Add the policy (see the next section).
+5. Merge a PR to `dev`, then check the result.
 
 ## Add the policy
 
@@ -100,4 +108,6 @@ After you correct the cause, run the same run again: `gh run rerun <run id> -R A
 | `does not have a confirmed email address` | The nuget.org organization has no confirmed email | The user clicks the link in the confirmation email |
 | `Token exchange failed` | No policy matches the run | Compare the policy with the repo and the file name. `NUGET_USER` is the person who made the policy, not the organization |
 | `At least one scope must be selected` | "Push" is not selected in the form | Select "Push" |
+| `NU5104` in the PR to `main` | A package depends on a preview | Move to the released version of that dependency, in a PR to `dev` |
+| `This change breaks apps that use <version>` | The API is not compatible with the last release | Keep the API, or increase the minor version |
 | Restore does not find an `ABox.*` version | The scan of the dependency is not complete | Wait, then run it again |
